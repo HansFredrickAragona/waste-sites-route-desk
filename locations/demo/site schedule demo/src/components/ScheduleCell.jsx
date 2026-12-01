@@ -57,12 +57,7 @@ export default function ScheduleCell({ areas, areaNames = [], driverName, day, c
           const areaWarnings = isQrt
             ? []
             : [...new Set(matchingGroups.map((group) => group.warning).filter(Boolean))];
-          const groupStatuses = [...new Set(matchingGroups.map((group) => group.status))];
-          const status = groupStatuses.includes("mixed") ||
-            (groupStatuses.includes("mapped") && groupStatuses.includes("unmapped"))
-            ? "mixed"
-            : groupStatuses[0] ?? "unmapped";
-          const statusClass = isQrt ? "area-entry--qrt" : `area-entry--${status}`;
+          const statusClass = isQrt ? "area-entry--qrt" : "area-entry--barangay";
 
           return (
             <span className={`area-entry ${statusClass}`} key={name}>

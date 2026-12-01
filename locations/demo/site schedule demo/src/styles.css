@@ -149,7 +149,7 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .section-copy { margin: 0; color: #819087; font-size: 11px; }
 .schedule-key { display: flex; align-items: center; gap: 7px; padding-bottom: 3px; color: #738279; font-size: 10px; white-space: nowrap; }
 .schedule-key-item { display: inline-flex; align-items: center; gap: 7px; }
-.key-dot { width: 8px; height: 8px; border-radius: 50%; background: #4f9c74; box-shadow: 0 0 0 3px #e9f4ec; }
+.key-dot { width: 8px; height: 8px; border-radius: 50%; background: #7b827e; box-shadow: 0 0 0 3px #eef0ee; }
 .key-dot--qrt { background: #2878cf; box-shadow: 0 0 0 3px #eaf2ff; }
 .table-scroll { overflow: auto; border: 1px solid #e6ece7; border-radius: 10px; }
 .schedule-table { width: 100%; min-width: 1510px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
@@ -159,15 +159,18 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .schedule-table thead th { position: sticky; top: 0; z-index: 2; background: #f7f9f6; padding: 12px 10px; color: #66776d; font-size: 10px; font-weight: 800; text-align: left; }
 .schedule-table thead .driver-heading { left: 0; z-index: 4; width: 220px; }
 .schedule-table tbody th { text-align: left; }
-.schedule-table td { padding: 4px; height: 78px; vertical-align: top; }
+.schedule-table td { position: relative; padding: 4px; height: 78px; vertical-align: top; }
 .driver-cell { position: sticky; left: 0; z-index: 1; width: 220px; background: white; padding: 11px 12px; color: #304239; font-size: 11px; font-weight: 700; line-height: 1.4; }
 .driver-number { display: block; margin-bottom: 3px; color: #9aa79e; font-size: 9px; letter-spacing: .08em; }
 .driver-cell-name { display: block; overflow-wrap: anywhere; }
 .driver-cell-meta { display: grid; gap: 2px; margin-top: 5px; color: #829087; font-size: 8px; font-weight: 600; line-height: 1.35; }
 .driver-cell-meta > span:first-child { color: #54705f; text-transform: capitalize; }
-.schedule-cell { position: relative; display: flex; flex-direction: column; align-items: stretch; width: 100%; min-height: 67px; padding: 6px 18px 6px 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; text-align: left; cursor: pointer; }
-.schedule-cell:hover { border-color: #cae1d1; background: #f7fbf7; }
-.schedule-cell:focus-visible { position: relative; z-index: 1; }
+.schedule-cell { position: static; display: flex; flex-direction: column; align-items: stretch; width: 100%; min-height: 67px; padding: 6px 18px 6px 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; text-align: left; cursor: pointer; }
+.schedule-day-cell { cursor: pointer; }
+.schedule-cell::after { content: ""; position: absolute; inset: 0; border: 1px solid transparent; pointer-events: none; }
+.schedule-day-cell:hover .schedule-cell::after { border-color: #aeb9b2; }
+.schedule-cell:focus-visible { outline: none; }
+.schedule-cell:focus-visible::after { border: 3px solid #68796e; }
 .area-list { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-height: 160px; overflow: auto; padding-right: 2px; }
 .area-day-name { display: block; max-width: 100%; color: #24523d; background: #e7f1e8; border: 1px solid #d5e6d8; border-radius: 4px; padding: 4px 5px; font-size: 9px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
 .area-entry { display: flex; align-items: flex-start; flex-direction: column; max-width: 100%; }
@@ -175,12 +178,8 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
 .area-tag--detail { color: #344b3d; background: #fbfcfa; border-color: #e7ece7; }
 .area-detail-meta { display: block; margin-top: 2px; color: #758278; font-size: 8px; line-height: 1.25; }
 .selected-cell-route-name { margin: 0 0 10px; color: #24523d; font-size: 12px; font-weight: 700; line-height: 1.4; }
-.area-entry--unmapped .area-tag { color: #a9442d; background: #fff1ec; border-color: #f0c5b8; cursor: help; }
-.area-entry--unmapped .area-tag:hover { color: #922f1a; background: #fbe0d7; border-color: #df765a; }
-.area-entry--mixed .area-tag { color: #795714; background: #fff6d9; border-color: #e9d080; cursor: help; }
-.area-entry--mixed .area-tag:hover { color: #62440c; background: #ffefbd; border-color: #d9bc5c; }
-.area-warning-mark { margin-left: 3px; color: #c94d2e; font-weight: 800; }
-.area-entry--mixed .area-warning-mark { color: #9d741f; }
+.area-entry--barangay .area-tag { color: #4e5952; background: #f0f2f0; border-color: #dce1dc; }
+.area-warning-mark { margin-left: 3px; color: inherit; font-weight: 800; }
 .area-entry--qrt .area-tag { color: #1d4f91; background: #eaf2ff; border-color: #c8daf6; }
 .area-entry--qrt .area-tag:hover { color: #153d73; background: #dceaff; border-color: #a9c5ef; }
 .map-warning-tooltip {

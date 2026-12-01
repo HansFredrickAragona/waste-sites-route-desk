@@ -35,7 +35,7 @@ export default function WeeklySchedule({
         </div>
         {!emptyCalendar && (
           <div className="schedule-key">
-            <span className="schedule-key-item"><span className="key-dot" /> Assigned areas</span>
+            <span className="schedule-key-item"><span className="key-dot" /> Barangay areas</span>
             {hasQrtAssignments && <span className="schedule-key-item"><span className="key-dot key-dot--qrt" /> QRT relief team</span>}
           </div>
         )}
@@ -87,7 +87,15 @@ export default function WeeklySchedule({
                       ? [...new Set(areas.map((area) => area.areaName).filter(Boolean))]
                       : [...new Set((driver.days[day] ?? []).map((entry) => entry.areaName).filter(Boolean))];
                     return (
-                      <td key={day}>
+                      <td
+                        key={day}
+                        className={areas.length > 0 ? "schedule-day-cell" : undefined}
+                        onClick={(event) => {
+                          if (areas.length > 0 && event.target === event.currentTarget) {
+                            onSelectCell({ driverId: driver.id, day });
+                          }
+                        }}
+                      >
                         <ScheduleCell
                           areas={areas}
                           areaNames={areaNames}
