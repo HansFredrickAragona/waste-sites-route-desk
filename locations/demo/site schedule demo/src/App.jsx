@@ -1133,15 +1133,6 @@ export default function App() {
       }
     }
 
-    for (const feature of undefinedFiringLines) {
-      if (feature.kind === "route") {
-        const routeName = feature.name || feature.areaName || "Unnamed route";
-        notes.push(`Route segment “${routeName}” needs at least two map nodes.`);
-      } else {
-        notes.push(`${feature.areaName}: a schedule firing-line record has no map coordinates.`);
-      }
-    }
-
     if (!selectedCellConfirmed) notes.push("This schedule cell has not been confirmed.");
     return notes;
   }, [
@@ -1323,7 +1314,7 @@ export default function App() {
             removedSiteCount={allCellRemovedSiteCount}
             fallbackCenter={fallbackMapCenter}
             firingLines={selectedFiringLines}
-            undefinedFiringLines={undefinedFiringLines}
+            undefinedFiringLines={[]}
             saveMessage={editMessage}
             cellNotes={selectedCellNotes}
             activityEntries={selectedCellActivityEntries}

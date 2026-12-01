@@ -990,25 +990,6 @@ export default function SiteMap({
               >
                 {showConfirmedPinPicker ? "Cancel pin selection" : "Add collection pin"}
               </button>
-              {[
-                { mode: "draw-line", label: "Add firing line" },
-                { mode: "draw-area", label: "Add bounded area" },
-              ].map(({ mode, label }) => (
-                <button
-                  key={mode}
-                  type="button"
-                  className={`tool-button${toolMode === mode ? " tool-button--active" : ""}`}
-                  disabled={!centerPoint || Boolean(pendingPin || editingSiteId || pendingFiringLine)}
-                  aria-pressed={toolMode === mode}
-                  onClick={() => handleToolModeChange(toolMode === mode ? "browse" : mode)}
-                >
-                  {toolMode === mode
-                    ? mode === "draw-line" && pendingRouteTarget
-                      ? "Mapping route…"
-                      : `Drawing ${mode === "draw-line" ? "firing line" : "bounded area"}…`
-                    : label}
-                </button>
-              ))}
               {(toolMode === "draw-line" || toolMode === "draw-area") && (
                 <>
                   <button type="button" className="primary-small-button" disabled={draftPoints.length < (toolMode === "draw-area" ? 3 : 2)} onClick={handleFinishDraft}>
@@ -1063,7 +1044,7 @@ export default function SiteMap({
       )}
 
       <div className="map-layout">
-        <div className="map-frame" aria-label={`Map of ${displayedSites.length} collection sites, ${visibleFiringLines.length} saved firing-line features, and ${visibleUndefinedFiringLines.length} firing-line records without coordinates`}>
+        <div className="map-frame" aria-label={`Map of ${displayedSites.length} collection sites and ${visibleFiringLines.length} saved line/area references`}>
           {centerPoint ? (
             <MapContainer
               center={centerPoint}

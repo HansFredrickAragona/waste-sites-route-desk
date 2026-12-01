@@ -963,14 +963,6 @@ export default function Dashboard({ scheduleModel, mapFeatures, scheduleName }) 
       tone: "orange",
     },
     {
-      key: "undefined-firing-lines",
-      icon: "lines",
-      value: stats.undefinedFiringLines,
-      label: "Undefined firing lines",
-      description: "Route segments and firing-line placeholders in the selected JSON",
-      tone: "violet",
-    },
-    {
       key: "scheduled-areas",
       icon: "areas",
       value: stats.areaCount,
@@ -1051,14 +1043,6 @@ export default function Dashboard({ scheduleModel, mapFeatures, scheduleName }) 
             tone="green"
             description="Distinct areas with at least one active mapped site"
             unit="unique areas"
-          />
-          <CoverageMeter
-            label="Area groups with firing lines"
-            value={stats.areasWithLines}
-            total={stats.totalAreaGroups}
-            tone="violet"
-            description="Scheduled area groups with a saved firing line"
-            unit="area groups"
           />
         </div>
       </section>
