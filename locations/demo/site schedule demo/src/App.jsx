@@ -8,6 +8,8 @@ import QrtHistoryView from "./components/QrtHistoryView.jsx";
 import ScheduleVersionControl from "./components/ScheduleVersionControl.jsx";
 import SiteMap from "./components/SiteMap.jsx";
 import WeeklySchedule from "./components/WeeklySchedule.jsx";
+import { getSectorFiringLines } from "./data/sectorFiringLines.js";
+import { getAvailableReviewedPins } from "./data/reviewPinMatching.js";
 import {
   ALL_BARANGAYS,
   buildScheduleModel,
@@ -690,6 +692,9 @@ export default function App() {
   }
 
   function handleAddSite(area, coordinates, values = {}) {
+    const reviewedPin = getAvailableReviewedPins(activeConfirmedSiteUpdate?.barangays, area.barangay, allCellSites)
+      .find((pin) => pin.id === values.review_pin_id);
+    if (!reviewedPin) return null;
     const ref = area.sourceRef;
     if (!ref) return null;
     let siteIndex = -1;
@@ -697,16 +702,23 @@ export default function App() {
     editSchedule((nextSchedule) => {
       const rawArea = readRawArea(nextSchedule, ref);
       if (!rawArea) return;
+      if (Array.isArray(rawArea.previous_sites)) {
+        rawArea.superseded_site_update_sites = rawArea.sites;
+        rawArea.sites = JSON.parse(JSON.stringify(rawArea.previous_sites));
+        delete rawArea.previous_sites;
+      }
       previouslyHadSiteArray = Array.isArray(rawArea.sites);
       if (!Array.isArray(rawArea.sites)) rawArea.sites = [];
       siteIndex = rawArea.sites.length;
       rawArea.sites.push({
-        site_name: values.site_name ?? "",
-        map_label: values.map_label ?? "",
-        barangay: values.barangay ?? area.barangay,
-        latitude: values.latitude ?? coordinates[0],
-        longitude: values.longitude ?? coordinates[1],
-        Status: values.pinStatus ?? "Unverified / For Checking",
+        ...reviewedPin,
+        review_pin_id: reviewedPin.id,
+        site_name: reviewedPin.name || reviewedPin.site_name || "",
+        map_label: reviewedPin.name || reviewedPin.site_name || "",
+        barangay: area.barangay,
+        latitude: reviewedPin.latitude,
+        longitude: reviewedPin.longitude,
+        Status: reviewedPin.statusType ?? "Unverified / For Checking",
         manual_override: true,
       });
     });
@@ -1065,12 +1077,15 @@ export default function App() {
   const selectedFiringLines = useMemo(() => {
     if (!selectedDriver || !selectedCell) return [];
     const cellMapFeatures = activeMapFeatures.filter((feature) => {
+      if (feature.feature_type !== "bounded_area") return false;
       const featureDriverId = feature.driver_id ||
         scheduleModel?.drivers.find((driver) => driver.name === feature.driver)?.id;
       return featureDriverId === selectedDriver.id && feature.day === selectedCell.day;
     });
-    return [...cellMapFeatures, ...scheduleRouteFiringLines];
-  }, [activeMapFeatures, scheduleModel, scheduleRouteFiringLines, selectedCell, selectedDriver]);
+    return [...cellMapFeatures, ...getSectorFiringLines(
+      scheduleModel.drivers, activeConfirmedSiteUpdate?.barangays, selectedDriver.id, selectedCell.day,
+    )];
+  }, [activeMapFeatures, scheduleModel, activeConfirmedSiteUpdate, selectedCell, selectedDriver]);
   function findScheduleRouteFeature(featureId) {
     return [...selectedFiringLines, ...undefinedFiringLines].find((feature) =>
       feature.id === featureId && feature.sourceRef?.segmentIndex !== undefined,
@@ -1301,6 +1316,7 @@ export default function App() {
             barangays={filterBarangays}
             qrtPreviousAreas={qrtPreviousAreas}
             sites={allCellMapSites}
+            confirmedBarangays={activeConfirmedSiteUpdate?.barangays ?? []}
             areaLocationSites={siteIndex?.sourceSites ?? []}
             siteRecords={allCellActiveSiteRecordCount}
             unmappedCount={allCellUnmappedCount}

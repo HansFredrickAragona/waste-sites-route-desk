@@ -20,6 +20,9 @@ import GoogleStreetViewEditor from "./GoogleStreetViewEditor.jsx";
 import MapEditingTools from "./MapEditingTools.jsx";
 import QrtPreviousRoutePanel from "./QrtPreviousRoutePanel.jsx";
 import SiteDetailsCard from "./SiteDetailsCard.jsx";
+import ConfirmedPinPicker from "./ConfirmedPinPicker.jsx";
+import { reviewedScheduleText } from "../data/reviewSchedules.js";
+import { getAvailableReviewedPins } from "../data/reviewPinMatching.js";
 
 const tileUrl = import.meta.env.VITE_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const emptyCoordinateList = [];
@@ -131,6 +134,7 @@ function MapClickHandler({ toolMode, isAddingFeatureNode, onPlaceSite, onAddPoin
 
 function MapContents({
   sites,
+  confirmedBarangays = [],
   firingLines,
   estimatedAreaPoints,
   fallbackCenter,
@@ -394,6 +398,7 @@ export default function SiteMap({
 }) {
   const [selectedSiteId, setSelectedSiteId] = useState(null);
   const [hoveredSiteId, setHoveredSiteId] = useState(null);
+  const [showConfirmedPinPicker, setShowConfirmedPinPicker] = useState(false);
   const fixedAssignmentAreas = useMemo(
     () => cellAreas.filter((area) => !isQrtAreaName(
       area.areaName || area.sourceAreaName || area.barangay || area.dayAreaName,
@@ -437,7 +442,8 @@ export default function SiteMap({
     [fixedAssignmentAreas, selectedMapBarangay],
   );
   const addableAreas = useMemo(
-    () => fixedAssignmentAreas.map((area) => {
+    () => fixedAssignmentAreas.filter((area) => confirmedBarangays.some((barangay) =>
+      normalizedLabel(barangay.name) === normalizedLabel(area.barangay))).map((area) => {
       const duplicateBarangayCount = fixedAssignmentAreas.filter((candidate) =>
         normalizedLabel(candidate.barangay) === normalizedLabel(area.barangay),
       ).length;
@@ -451,7 +457,7 @@ export default function SiteMap({
           : area.barangay || area.sourceAreaName || area.areaName || "Barangay not provided",
       };
     }),
-    [fixedAssignmentAreas],
+    [fixedAssignmentAreas, confirmedBarangays],
   );
   const visibleSourceSites = useMemo(() => {
     if (selectedMapBarangay === ALL_BARANGAYS) return sites;
@@ -967,7 +973,7 @@ export default function SiteMap({
                 <select
                   aria-label="Schedule assignment for new collection pin"
                   value={addSiteAreaId}
-                  disabled={!centerPoint || addableAreas.length === 0 || Boolean(pendingPin || editingSiteId || pendingFiringLine)}
+                  disabled={addableAreas.length === 0 || Boolean(pendingPin || editingSiteId || pendingFiringLine)}
                   onChange={(event) => setAddSiteAreaId(event.target.value)}
                 >
                   {addableAreas.length === 0
@@ -977,12 +983,12 @@ export default function SiteMap({
               </label>
               <button
                 type="button"
-                className={`tool-button${toolMode === "add-site" ? " tool-button--active" : ""}`}
-                disabled={!centerPoint || addableAreas.length === 0 || Boolean(pendingPin || editingSiteId || pendingFiringLine)}
-                aria-pressed={toolMode === "add-site"}
-                onClick={() => handleToolModeChange(toolMode === "add-site" ? "browse" : "add-site")}
+                className={`tool-button${showConfirmedPinPicker ? " tool-button--active" : ""}`}
+                disabled={addableAreas.length === 0 || Boolean(pendingPin || editingSiteId || pendingFiringLine)}
+                aria-pressed={showConfirmedPinPicker}
+                onClick={() => setShowConfirmedPinPicker(!showConfirmedPinPicker)}
               >
-                {toolMode === "add-site" ? "Cancel pin placement" : "Add collection pin"}
+                {showConfirmedPinPicker ? "Cancel pin selection" : "Add collection pin"}
               </button>
               {[
                 { mode: "draw-line", label: "Add firing line" },
@@ -1031,6 +1037,17 @@ export default function SiteMap({
         </div>
       </section>
 
+      {showConfirmedPinPicker && (() => {
+        const area = addableAreas.find((item) => item.groupId === addSiteAreaId);
+        const pins = getAvailableReviewedPins(confirmedBarangays, area?.barangay, cellAreas.flatMap((item) => item.sites));
+        return <ConfirmedPinPicker area={area} pins={pins} onCancel={() => setShowConfirmedPinPicker(false)} onSelect={(pin) => {
+          if (!area) return;
+          const id = onAddSite(area, [pin.latitude, pin.longitude], { site_name: pin.name || pin.site_name,
+            map_label: pin.name || pin.site_name, barangay: area.barangay,
+            latitude: pin.latitude, longitude: pin.longitude, review_pin_id: pin.id });
+          if (id) { setSelectedSiteId(id); setShowConfirmedPinPicker(false); }
+        }} />;
+      })()}
       {displayedSites.length === 0 && (
         <p className="map-empty-inline" role="status">
           {hasQrtAssignment && !hasFixedAssignment
@@ -1262,6 +1279,23 @@ export default function SiteMap({
               }}
               saveMessage={saveMessage}
             />
+          )}
+          {visibleFiringLines.some((feature) => feature.reference_only) && (
+            <section className="map-feature-list-panel" aria-label="Saved firing lines in this sector">
+              <h3>Saved firing lines in this sector</h3>
+              <p>Matched to this original sector by saved place name. Maintained in Barangay Sites; no line editing here.</p>
+              {visibleFiringLines.filter((feature) => feature.reference_only).map((feature) => <div key={feature.id}>
+                <button type="button" className="quiet-small-button" aria-pressed={selectedFeatureId === feature.id}
+                  onClick={() => { setSelectedSiteId(null); setSelectedFeatureId(selectedFeatureId === feature.id ? null : feature.id); }}>
+                  {feature.name}
+                </button>
+                {selectedFeatureId === feature.id && <>
+                  <p>Pick-up: {reviewedScheduleText(feature, "pick-up") || "Not recorded"}</p>
+                  <p>Drop-off: {reviewedScheduleText(feature, "drop-off") || "Not recorded"}</p>
+                  {feature.notes && <p>{feature.notes}</p>}
+                </>}
+              </div>)}
+            </section>
           )}
           {toolMode === "browse" && !editingSiteId && !pendingPin &&
             (!hasQrtAssignment || hasFixedAssignment) && (
