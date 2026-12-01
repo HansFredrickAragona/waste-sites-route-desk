@@ -16,6 +16,13 @@
   --paper: #ffffff;
 }
 
+.confirmed-site-update { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 14px; }
+.confirmed-site-update p { margin: 8px 0; line-height: 1.5; }
+.confirmed-site-update summary { cursor: pointer; font-weight: 600; }
+.confirmed-site-update input { margin: 8px; max-width: 100%; padding: 6px; font: inherit; }
+.assignment-review-scroll { overflow: auto; max-height: 360px; }
+.assignment-review-scroll table { width: 100%; border-collapse: collapse; text-align: left; }
+.assignment-review-scroll th, .assignment-review-scroll td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 * { box-sizing: border-box; }
 
 body { margin: 0; min-width: 320px; background: #f4f6f2; }

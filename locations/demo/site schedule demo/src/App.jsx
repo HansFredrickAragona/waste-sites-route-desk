@@ -8,6 +8,7 @@ import QrtHistoryView from "./components/QrtHistoryView.jsx";
 import ScheduleVersionControl from "./components/ScheduleVersionControl.jsx";
 import SiteMap from "./components/SiteMap.jsx";
 import WeeklySchedule from "./components/WeeklySchedule.jsx";
+import ConfirmedSiteUpdate from "./components/ConfirmedSiteUpdate.jsx";
 import { getSectorFiringLines } from "./data/sectorFiringLines.js";
 import { getAvailableReviewedPins } from "./data/reviewPinMatching.js";
 import {
@@ -1262,6 +1263,9 @@ export default function App() {
         )}
       </div>
 
+      {activeConfirmedSiteUpdate && !selectedCell && (
+        <ConfirmedSiteUpdate update={activeConfirmedSiteUpdate} />
+      )}
       <div
         id="app-tab-panel"
         className="app-tab-panel"
