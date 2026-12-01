@@ -1,3 +1,6 @@
+import { reviewedScheduleText } from "./reviewSchedules.js";
+import { matchReviewedPin } from "./reviewPinMatching.js";
+
 export const DAYS = [
   "Monday",
   "Tuesday",
@@ -99,7 +102,10 @@ function describeIssues(counts) {
   return messages;
 }
 
-export function buildScheduleModel(source, siteIndex, version = "v3", dayAreaLabels = {}) {
+export function buildScheduleModel(source, siteIndex, version = "v3", dayAreaLabels = {}, confirmedBarangays = []) {
+  const confirmedNames = new Set(confirmedBarangays.map((barangay) => normalizedLabel(barangay.name)).filter(Boolean));
+  const reviewedByName = new Map(confirmedBarangays.map((barangay) => [normalizedLabel(barangay.name), barangay]));
+  const useReviewedPins = confirmedBarangays.some((barangay) => Array.isArray(barangay.pins));
   const issueCounts = createIssueCounts();
   const drivers = [];
   const scheduleAreaLabels = new Set();
@@ -213,7 +219,7 @@ export function buildScheduleModel(source, siteIndex, version = "v3", dayAreaLab
               if (!areaName) issueCounts.missingAreaNames += 1;
               if (barangay) scheduleAreaLabels.add(barangay);
 
-              let rawSites = area.sites;
+              let rawSites = area.previous_sites ?? area.sites;
               if (rawSites !== undefined && !Array.isArray(rawSites)) {
                 issueCounts.missingSiteArrays += 1;
                 rawSites = [];
@@ -227,6 +233,24 @@ export function buildScheduleModel(source, siteIndex, version = "v3", dayAreaLab
                 if (!site || typeof site !== "object" || Array.isArray(site)) {
                   issueCounts.malformedSites += 1;
                   return [];
+                }
+
+                const original = site.original_schedule_site ?? site;
+                const reviewedBarangay = reviewedByName.get(normalizedLabel(site.barangay || barangay));
+                const matched = useReviewedPins ? matchReviewedPin(original, reviewedBarangay?.pins) : null;
+                if (matched) {
+                  site = {
+                    ...site, ...matched,
+                    original_schedule_site: original,
+                    site_name: matched.name || matched.site_name,
+                    map_label: matched.name || matched.site_name,
+                    source_purok: matched.purok,
+                    google_maps_url: matched.googleMapsUrl || matched.location?.google_maps_url,
+                    Status: matched.sourceStatus === "removed" ? "Removed collection point" : matched.statusType,
+                    manual_override: true,
+                    review_pin_id: matched.id,
+                    isBarangayReference: true,
+                  };
                 }
 
                 siteCount += 1;
@@ -288,14 +312,18 @@ export function buildScheduleModel(source, siteIndex, version = "v3", dayAreaLab
                     pinStatus: pinStatus.value,
                     pinStatusKey: pinStatus.key,
                     barangay: explicitBarangay || barangay,
+                    barangayConfirmed: confirmedNames.has(normalizedLabel(explicitBarangay || barangay)),
                     hasExplicitBarangay: Object.prototype.hasOwnProperty.call(site, "barangay"),
+                    isRouteSnapshot: Array.isArray(area.previous_sites),
                     assignedBarangay: barangay,
                     areaName,
                     sourceAreaName,
                     dayAreaName,
                     driverName,
                     day,
-                    pickupTime: textValue(area["pick up time"]),
+                    pickupTime: site.review_pin_id
+                      ? reviewedScheduleText(site, "pick-up", site.isBarangayReference ? null : day)
+                      : textValue(area["pick up time"]),
                     sourceRef: { driverIndex, day, entryIndex, areaIndex, siteIndex },
                   },
                 ];

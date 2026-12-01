@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { parseMapCoordinates } from "../data/mapCoordinates.js";
 import { PIN_STATUS_OPTIONS } from "../data/scheduleModel.js";
 import GoogleStreetViewEditor from "./GoogleStreetViewEditor.jsx";
+import { reviewedScheduleText } from "../data/reviewSchedules.js";
 
 function toDraft(site) {
   return {
@@ -204,7 +205,7 @@ export default function SiteDetailsCard({
   const displayLongitude = isEditing ? Number(draft.longitude) : site.longitude;
 
   return (
-    <aside className={`site-details${readOnly ? " site-details--reference" : ""}`} aria-label={isEditing ? "Edit site details" : readOnly ? "Previous route site details" : "Site details"}>
+    <aside className={`site-details${readOnly ? " site-details--reference" : ""}`} aria-label={isEditing ? "Edit site details" : site?.isBarangayReference ? "Confirmed barangay site details" : readOnly ? "Previous route site details" : "Site details"}>
       <div className="details-topline">
         <p className="eyebrow">{isNew ? "New collection pin" : "Site pin"}</p>
         {validPosition(displayLatitude, displayLongitude) && (
@@ -270,6 +271,14 @@ export default function SiteDetailsCard({
         <>
           <dl className="site-detail-list">
             <div><dt>Pickup time</dt><dd>{site.pickupTime || "No pickup time provided"}</dd></div>
+            {site.review_pin_id && <>
+              <div><dt>Reviewed pickup schedule</dt><dd>{reviewedScheduleText(site, "pick-up") || "Not recorded"}</dd></div>
+              <div><dt>Reviewed drop-off schedule</dt><dd>{reviewedScheduleText(site, "drop-off") || "Not recorded"}</dd></div>
+              <div><dt>Purok</dt><dd>{site.purok || "Not recorded"}</dd></div>
+              <div><dt>Site remarks</dt><dd>{site.remarks || "None recorded"}</dd></div>
+              <div><dt>Review note</dt><dd>{site.notes || "None recorded"}</dd></div>
+              <div><dt>Pin confirmation</dt><dd>{site.review?.is_brgy_confirmed === true ? "Confirmed" : "Not confirmed"}</dd></div>
+            </>}
             <div><dt>Map label</dt><dd>{site.mapLabel || "No map label provided"}</dd></div>
             <div><dt>Barangay</dt><dd>{site.barangay || site.assignedBarangay || "No barangay provided"}</dd></div>
             <div>
@@ -287,7 +296,9 @@ export default function SiteDetailsCard({
           </dl>
           {readOnly ? (
             <p className="source-match-note">
-              Previous route reference · {site.referenceDriverName} · {site.referenceDay}
+              {site.isBarangayReference || site.isRouteSnapshot
+                ? "Original route stop retained. Matched corrected pin details are maintained in Barangay Sites; the driver/day assignment still needs its own confirmation."
+                : `Previous route reference · ${site.referenceDriverName} · ${site.referenceDay}`}
             </p>
           ) : (
             <div className="site-edit-actions site-view-actions">

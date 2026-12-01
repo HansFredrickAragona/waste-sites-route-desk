@@ -66,13 +66,15 @@ export function parseScheduleFile(parsed) {
       schedule: parsed.schedule,
       mapFeatures,
       cellStatuses: normalizeCellStatuses(parsed.cell_statuses),
+      confirmedSiteUpdate: parsed.confirmed_site_update && typeof parsed.confirmed_site_update === "object"
+        ? parsed.confirmed_site_update : null,
     };
   }
 
   throw new Error("expected a driver-record array or an exported schedule object with a schedule array");
 }
 
-export function createScheduleExport({ version, basedOn, schedule, mapFeatures, cellStatuses = {} }) {
+export function createScheduleExport({ version, basedOn, schedule, mapFeatures, cellStatuses = {}, confirmedSiteUpdate = null }) {
   return {
     format: "baguio-driver-schedule",
     version,
@@ -81,5 +83,6 @@ export function createScheduleExport({ version, basedOn, schedule, mapFeatures, 
     schedule,
     map_features: mapFeatures,
     cell_statuses: normalizeCellStatuses(cellStatuses),
+    ...(confirmedSiteUpdate ? { confirmed_site_update: confirmedSiteUpdate } : {}),
   };
 }

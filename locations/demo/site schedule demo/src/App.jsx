@@ -154,6 +154,8 @@ function loadActiveVersion() {
 export default function App() {
   const [builtInSchedules, setBuiltInSchedules] = useState({});
   const [siteIndex, setSiteIndex] = useState(null);
+  const [confirmedSiteCatalog, setConfirmedSiteCatalog] = useState(null);
+  const [confirmedSiteCatalogError, setConfirmedSiteCatalogError] = useState("");
   const [activityLog, setActivityLog] = useState(loadActivityLog);
   const [uploadedSchedules, setUploadedSchedules] = useState(loadSavedSchedules);
   const [scheduleEdits, setScheduleEdits] = useState(loadScheduleEdits);
@@ -202,17 +204,39 @@ export default function App() {
       ? activeUploadedSchedule.mapFeatures
       : [];
   const activeCellStatuses = activeEdit?.cellStatuses ?? activeUploadedSchedule?.cellStatuses ?? {};
+  const activeConfirmedSiteUpdate = confirmedSiteCatalog ?? activeEdit?.confirmedSiteUpdate ?? activeUploadedSchedule?.confirmedSiteUpdate ?? null;
   const scheduleModel = useMemo(
-    () => activeSchedule && siteIndex
+    () => activeSchedule && siteIndex && activeConfirmedSiteUpdate
       ? buildScheduleModel(
         activeSchedule,
         siteIndex,
         activeVersion,
         activeVersion === "v4" ? cleanedDriverAreaLabels : {},
+        activeConfirmedSiteUpdate?.barangays ?? [],
       )
       : null,
-    [activeSchedule, activeVersion, siteIndex],
+    [activeSchedule, activeVersion, siteIndex, activeConfirmedSiteUpdate],
   );
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(`${import.meta.env.BASE_URL}data/maps/confirmed_barangay_sites_nov26.json`, { cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((catalog) => {
+        if (!Array.isArray(catalog.barangays) || !catalog.barangays.every((barangay) => Array.isArray(barangay.pins))) {
+          throw new Error("Invalid confirmed-site data");
+        }
+        if (!cancelled) setConfirmedSiteCatalog(catalog);
+      })
+      .catch((error) => {
+        if (!cancelled) setConfirmedSiteCatalogError(`Could not load latest confirmed pins: ${error.message}. Refresh to retry.`);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -328,7 +352,7 @@ export default function App() {
     for (const file of files) {
       try {
         const parsed = JSON.parse(await file.text());
-        const { schedule, mapFeatures, cellStatuses } = parseScheduleFile(parsed);
+        const { schedule, mapFeatures, cellStatuses, confirmedSiteUpdate } = parseScheduleFile(parsed);
         if (!schedule.some((record) => record && typeof record === "object" && Array.isArray(record.schedule))) {
           throw new Error("no driver record with a schedule array was found");
         }
@@ -340,7 +364,7 @@ export default function App() {
         }
         usedIds.add(id);
         nextVersionNumber += 1;
-        addedSchedules.push({ id, name: file.name, data: schedule, mapFeatures, cellStatuses });
+        addedSchedules.push({ id, name: file.name, data: schedule, mapFeatures, cellStatuses, confirmedSiteUpdate });
       } catch (error) {
         const reason = error instanceof Error ? error.message : "could not read this JSON file";
         rejectedFiles.push(`${file.name}: ${reason}`);
@@ -446,6 +470,7 @@ export default function App() {
       schedule: nextSchedule,
       mapFeatures: nextMapFeatures,
       cellStatuses: nextCellStatuses,
+      confirmedSiteUpdate: activeConfirmedSiteUpdate,
       updatedAt: new Date().toISOString(),
     };
     setScheduleEdits((current) => ({ ...current, [activeVersion]: edit }));
@@ -895,6 +920,7 @@ export default function App() {
       schedule: activeSchedule,
       mapFeatures: activeMapFeatures,
       cellStatuses: activeCellStatuses,
+      confirmedSiteUpdate: activeConfirmedSiteUpdate,
     });
     const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -1237,8 +1263,8 @@ export default function App() {
           <section className={`data-load-state${loadError ? " data-load-state--error" : ""}`} role="status">
             <span className="data-load-symbol" aria-hidden="true">{loadError ? "!" : "…"}</span>
             <div>
-              <h2>{loadError ? "Schedule data could not be loaded" : activeVersion ? "Loading schedules" : "No schedule files available"}</h2>
-              <p>{loadError || (activeVersion ? "Reading the selected schedule and SWMD site index." : "Add a JSON file or restore bundled files to continue.")}</p>
+              <h2>{loadError || confirmedSiteCatalogError ? "Schedule data could not be loaded" : activeVersion ? "Loading schedules" : "No schedule files available"}</h2>
+              <p>{loadError || confirmedSiteCatalogError || (activeVersion ? "Reading the selected schedule and latest confirmed barangay pins." : "Add a JSON file or restore bundled files to continue.")}</p>
             </div>
           </section>
         ) : activeTab === "dashboard" ? (

@@ -1245,7 +1245,7 @@ export default function SiteMap({
             (activeSite || !hasQrtAssignment || hasFixedAssignment) && (
             <SiteDetailsCard
               site={activeSite}
-              readOnly={Boolean(activeSite?.isPreviousRoute)}
+              readOnly={Boolean(activeSite?.isPreviousRoute || activeSite?.isBarangayReference || activeSite?.isRouteSnapshot)}
               isNew={pendingPin?.id === activeSite?.id}
               positionUpdate={draftPinPosition}
               onDraftPosition={handleDraftSitePosition}
