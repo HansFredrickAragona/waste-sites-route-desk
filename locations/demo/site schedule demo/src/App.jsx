@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import ActivityLog from "./components/ActivityLog.jsx";
 import Dashboard from "./components/Dashboard.jsx";
 import DriverFilter, { ALL_DRIVERS } from "./components/DriverFilter.jsx";
+import BarangayScheduleFilter from "./components/BarangayScheduleFilter.jsx";
+import { getAssignedBarangays } from "./data/barangayScheduleFilter.js";
 import QrtHistoryView from "./components/QrtHistoryView.jsx";
 import ScheduleVersionControl from "./components/ScheduleVersionControl.jsx";
 import SiteMap from "./components/SiteMap.jsx";
@@ -168,6 +170,7 @@ export default function App() {
   const [uploadMessage, setUploadMessage] = useState("");
   const [editMessage, setEditMessage] = useState("");
   const [selectedDriverId, setSelectedDriverId] = useState(ALL_DRIVERS);
+  const [calendarBarangay, setCalendarBarangay] = useState(ALL_BARANGAYS);
   const [selectedCell, setSelectedCell] = useState(null);
   const [activeTab, setActiveTab] = useState("schedule");
   const loadError = siteIndexError || scheduleLoadError;
@@ -336,6 +339,13 @@ export default function App() {
     if (scheduleModel.drivers.some((driver) => driver.id === selectedDriverId)) return;
     setSelectedDriverId(ALL_DRIVERS);
   }, [scheduleModel, selectedDriverId]);
+
+  const assignedBarangays = useMemo(() => getAssignedBarangays(scheduleModel?.drivers ?? []), [scheduleModel]);
+  useEffect(() => {
+    if (scheduleModel && calendarBarangay !== ALL_BARANGAYS && !assignedBarangays.includes(calendarBarangay)) {
+      setCalendarBarangay(ALL_BARANGAYS);
+    }
+  }, [scheduleModel, assignedBarangays, calendarBarangay]);
 
   async function handleScheduleUpload(files) {
     setUploadError("");
@@ -1220,6 +1230,9 @@ export default function App() {
               onRestoreBuiltInSchedules={handleRestoreBuiltInSchedules}
             />
             {scheduleModel && scheduleModel.drivers.length > 0 && activeTab === "schedule" && !selectedCell && (
+              <BarangayScheduleFilter barangays={assignedBarangays} value={calendarBarangay} onChange={setCalendarBarangay} />
+            )}
+            {scheduleModel && scheduleModel.drivers.length > 0 && activeTab === "schedule" && !selectedCell && (
               <DriverFilter
                 drivers={scheduleModel.drivers}
                 value={selectedDriverId}
@@ -1314,6 +1327,7 @@ export default function App() {
           <WeeklySchedule
             drivers={scheduleModel.drivers}
             selectedDriverId={selectedDriverId}
+            selectedBarangay={calendarBarangay}
             cellStatuses={activeCellStatuses}
             version={activeVersion}
             onSelectCell={setSelectedCell}

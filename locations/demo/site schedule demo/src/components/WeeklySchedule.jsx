@@ -1,4 +1,5 @@
-import { DAYS, getAreasForCell } from "../data/scheduleModel.js";
+import { ALL_BARANGAYS, DAYS, getAreasForCell } from "../data/scheduleModel.js";
+import { driverMatchesBarangay, getCalendarAreas } from "../data/barangayScheduleFilter.js";
 import { cellReviewKey } from "../data/cellReview.js";
 import { isQrtAreaName } from "../data/scheduleCellPresentation.js";
 import { ALL_DRIVERS } from "./DriverFilter.jsx";
@@ -7,6 +8,7 @@ import ScheduleCell from "./ScheduleCell.jsx";
 export default function WeeklySchedule({
   drivers,
   selectedDriverId = ALL_DRIVERS,
+  selectedBarangay = ALL_BARANGAYS,
   cellStatuses = {},
   version = "v4",
   emptyCalendar = false,
@@ -14,7 +16,8 @@ export default function WeeklySchedule({
 }) {
   const visibleDrivers = drivers
     .map((driver, driverIndex) => ({ driver, driverIndex }))
-    .filter(({ driver }) => selectedDriverId === ALL_DRIVERS || driver.id === selectedDriverId);
+    .filter(({ driver }) => (selectedDriverId === ALL_DRIVERS || driver.id === selectedDriverId) &&
+      driverMatchesBarangay(driver, selectedBarangay));
   const hasQrtAssignments = drivers.some((driver) =>
     DAYS.some((day) => getAreasForCell(driver, day).some((area) =>
       isQrtAreaName(area.areaName || area.sourceAreaName || area.barangay),
@@ -51,7 +54,7 @@ export default function WeeklySchedule({
         <div className="empty-schedule" role="status">
           <span className="empty-icon" aria-hidden="true">⌕</span>
           <h3>No scheduled rows for these filters</h3>
-          <p>No driver matches the selected filter.</p>
+          <p>No driver matches the selected driver and barangay filters.</p>
         </div>
       ) : (
         <div className="table-scroll" role="region" aria-label="Weekly driver schedule" tabIndex={0}>
@@ -82,10 +85,12 @@ export default function WeeklySchedule({
                     )}
                   </th>
                   {DAYS.map((day) => {
-                    const areas = getAreasForCell(driver, day);
+                    const areas = getCalendarAreas(driver, day, selectedBarangay);
                     const areaNames = areas.length > 0
                       ? [...new Set(areas.map((area) => area.areaName).filter(Boolean))]
-                      : [...new Set((driver.days[day] ?? []).map((entry) => entry.areaName).filter(Boolean))];
+                      : selectedBarangay === ALL_BARANGAYS
+                        ? [...new Set((driver.days[day] ?? []).map((entry) => entry.areaName).filter(Boolean))]
+                        : [];
                     return (
                       <td
                         key={day}
@@ -115,7 +120,9 @@ export default function WeeklySchedule({
       )}
       {!emptyCalendar && (
         <p className="table-footnote">
-          {selectedDriverId !== ALL_DRIVERS
+          {selectedBarangay !== ALL_BARANGAYS
+            ? `${visibleDrivers.length} driver${visibleDrivers.length === 1 ? "" : "s"} matching ${selectedBarangay}${selectedDriverId !== ALL_DRIVERS ? " and the driver filter" : ""}. Only matching day assignments are shown; original routes are unchanged.`
+            : selectedDriverId !== ALL_DRIVERS
             ? `Showing ${visibleDrivers.length ? "the selected driver" : "no rows"} from ${version.toUpperCase()}.`
             : `Showing all ${drivers.length} driver records from the ${version.toUpperCase()} schedule.`}
         </p>
