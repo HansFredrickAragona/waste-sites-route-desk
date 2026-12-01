@@ -11,7 +11,7 @@ import {
   useMapEvents,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { ALL_BARANGAYS, PIN_STATUS_OPTIONS } from "../data/scheduleModel.js";
+import { ALL_BARANGAYS } from "../data/scheduleModel.js";
 import { isQrtAreaName } from "../data/scheduleCellPresentation.js";
 import ActivityLog from "./ActivityLog.jsx";
 import CellReviewToggle from "./CellReviewToggle.jsx";
@@ -62,10 +62,10 @@ function FitMapContent({ sites, firingLines, estimatedAreaPoints = emptyCoordina
   return null;
 }
 
-function markerIcon(index, active, statusKey = "unchecked", isPreviousRoute = false) {
+function markerIcon(index, active, confirmed = false, isPreviousRoute = false) {
   return L.divIcon({
     className: "site-marker-shell",
-    html: `<span class="site-marker site-marker--${statusKey || "unchecked"}${active ? " site-marker--active" : ""}${isPreviousRoute ? " site-marker--previous" : ""}"><span>${index + 1}</span></span>`,
+    html: `<span class="site-marker site-marker--${confirmed ? "confirmed" : "not-confirmed"}${active ? " site-marker--active" : ""}${isPreviousRoute ? " site-marker--previous" : ""}"><span>${index + 1}</span></span>`,
     iconSize: [32, 38],
     iconAnchor: [16, 36],
   });
@@ -192,9 +192,9 @@ function MapContents({
           <Marker
             key={site.id}
             position={[site.latitude, site.longitude]}
-            icon={markerIcon(index, isActive, site.pinStatusKey, site.isPreviousRoute)}
-            title={`${markerName} · ${site.pinStatus || "Unverified / For Checking"}${site.isPreviousRoute ? ` · Previous route: ${site.referenceDriverName}, ${site.referenceDay}, ${site.referenceAreaName}` : ""} · ${site.barangay || site.assignedBarangay || "Barangay not provided"}`}
-            alt={`${markerName}, ${site.pinStatus || "Unverified / For Checking"}, ${site.barangay || site.assignedBarangay || "barangay not provided"}`}
+            icon={markerIcon(index, isActive, site.barangayConfirmed, site.isPreviousRoute)}
+            title={`${markerName} · ${site.barangayConfirmed ? "Barangay confirmed" : "Barangay not confirmed"}${site.isPreviousRoute ? ` · Previous route: ${site.referenceDriverName}, ${site.referenceDay}, ${site.referenceAreaName}` : ""} · ${site.barangay || site.assignedBarangay || "Barangay not provided"}`}
+            alt={`${markerName}, ${site.barangayConfirmed ? "Barangay confirmed" : "Barangay not confirmed"}, ${site.barangay || site.assignedBarangay || "barangay not provided"}`}
             keyboard
             interactive={toolMode === "browse" && !isAddingFeatureNode}
             draggable={!site.isPreviousRoute && editableSiteId === site.id}
@@ -210,7 +210,7 @@ function MapContents({
               } } : {}),
             }}
           >
-            <Tooltip direction="top" offset={[0, -30]}>{markerName} · {site.pinStatus || "Unverified / For Checking"}</Tooltip>
+            <Tooltip direction="top" offset={[0, -30]}>{markerName} · {site.barangayConfirmed ? "Barangay confirmed" : "Barangay not confirmed"}</Tooltip>
           </Marker>
         );
       })}
@@ -1019,8 +1019,8 @@ export default function SiteMap({
             {toolMode === "draw-area" && (
               <p className="map-action-status" role="status">Click the map to add points, then finish the bounded area.</p>
             )}
-            <div className="map-pin-status-legend" role="group" aria-label="Pin status colors">
-              {PIN_STATUS_OPTIONS.map((status) => (
+            <div className="map-pin-status-legend" role="group" aria-label="Barangay confirmation colors">
+              {[{ key: "confirmed", value: "Barangay confirmed" }, { key: "not-confirmed", value: "Barangay not confirmed" }].map((status) => (
                 <span className="map-pin-status-key" key={status.key}>
                   <i className={`map-pin-status-swatch map-pin-status-swatch--${status.key}`} aria-hidden="true" />
                   {status.value}

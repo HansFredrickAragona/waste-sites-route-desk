@@ -281,11 +281,16 @@ export default function SiteDetailsCard({
             </>}
             <div><dt>Map label</dt><dd>{site.mapLabel || "No map label provided"}</dd></div>
             <div><dt>Barangay</dt><dd>{site.barangay || site.assignedBarangay || "No barangay provided"}</dd></div>
+            <div><dt>Barangay confirmation</dt><dd>
+              <span className="pin-status-label">
+                <i className={`map-pin-status-swatch map-pin-status-swatch--${site.barangayConfirmed ? "confirmed" : "not-confirmed"}`} aria-hidden="true" />
+                {site.barangayConfirmed ? "Barangay confirmed" : "Barangay not confirmed"}
+              </span>
+            </dd></div>
             <div>
               <dt>Pin status</dt>
               <dd>
                 <span className={`pin-status-label pin-status-label--${site.pinStatusKey || "unchecked"}`}>
-                  <i className={`map-pin-status-swatch map-pin-status-swatch--${site.pinStatusKey || "unchecked"}`} aria-hidden="true" />
                   {site.pinStatus || "Unverified / For Checking"}
                 </span>
               </dd>

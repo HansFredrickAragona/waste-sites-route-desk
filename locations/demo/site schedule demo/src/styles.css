@@ -298,11 +298,8 @@ h1, h2, h3 { font-family: "Manrope", "Segoe UI", sans-serif; }
   transition: transform .12s ease, background .12s ease;
 }
 .site-marker span { transform: rotate(45deg); font: 700 9px "DM Sans", sans-serif; }
-.site-marker--existing, .map-pin-status-swatch--existing { background: #277953; color: #fff; }
-.site-marker--remarks, .map-pin-status-swatch--remarks { background: #f1c84b; color: #5e4a10; }
-.site-marker--unchecked, .map-pin-status-swatch--unchecked { background: #fff; color: #48594e; border-color: #87948b; }
-.site-marker--removed, .map-pin-status-swatch--removed { background: #c9403b; color: #fff; }
-.site-marker--corrected, .map-pin-status-swatch--corrected { background: #2878cf; color: #fff; }
+.site-marker--confirmed, .map-pin-status-swatch--confirmed { background: #277953; color: #fff; }
+.site-marker--not-confirmed, .map-pin-status-swatch--not-confirmed { background: #778079; color: #fff; }
 .site-marker--previous { border-color: #2878cf; border-style: dashed; box-shadow: 0 0 0 3px #2878cf40, 0 2px 6px #2033296b; }
 .site-marker--active { z-index: 500; transform: rotate(-45deg) scale(1.17); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #e47746, 0 2px 6px #2033296b; }
 .site-marker--active.site-marker--previous { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #2878cf, 0 2px 6px #2033296b; }
