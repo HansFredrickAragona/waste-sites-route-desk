@@ -1,5 +1,17 @@
 # PROJECT HANDOFF
 
+## Official PSGC barangay names applied — 2026-12-02
+
+Owner directed using the PSGC source at `https://yng-me.github.io/psgc/` to establish final barangay names, extract them to a separate JSON, and update all systems in place. The official Q3 2026 table was read from the package's bundled data and saved as **locations/data/jsons/barangays/baguio_barangays_psgc_q3_2026.json** (129 names). The mapping used is **locations/data/jsons/barangays/barangay_name_mapping.json**.
+
+The system data contains **128** barangays. PSGC's 129th name, **Bagong Lipunan**, has no site record or outreach roster row; it is retained in the official extract but was not invented into the apps. Old `Upper Magsaysay` records were merged into `Magsaysay, Upper` because their coordinates and Site 1–3 sequence identify the same barangay. Review workspaces consequently moved from 129 to 128 barangay entries while preserving all pins and lines. The roster's missing Greenwater Village and misparsed Session Road Area rows were repaired.
+
+Names were applied to source site JSON, review exports, schedules v2–v8 and public copies, site-index/confirmed-pin references, Barangay Sites cluster data, outreach CSVs, derived mapping/summary CSVs, and generator alias values. Original route descriptions that mention an old label were preserved as route text; barangay fields were renamed. Verification found non-name data unchanged, 670 source records preserved, 660/681 review pins and 25 lines preserved, both targeted test suites passing, and both Vite builds passing with the existing chunk advisory. Local only; no commit, push or deployment.
+
+A first browser check exposed one expected but important gap: the Barangay Sites app showed old names because it prefers browser-local saved review state over the renamed bundled source. `reviewRepository.js` now applies the mapping on load and import, and merges entries that collapse to one name, without discarding pins, lines, notes or confirmation. This keeps existing per-device review work while bringing it onto the PSGC names. The rendered result after reload still needs the owner's confirmation.
+
+An audit then found three correctly encoded old names that the mojibake mapping keys did not match: `Slaughter House Area (Santo Niño Slaughter)`, `Palma-Urbano (Cariño-Palma)` and `General Emilio F. Aguinaldo (Quirino‑Magsaysay, Lower)`. They remained in `swmd_map.json`, `driver_schedule.json`, `summaries/barangay_sites.csv` and the generator alias targets. All `barangay` fields now use the PSGC names; original route/area wording in the mapping audit CSVs is preserved. Tests and builds pass.
+
 ## Schedule calendar filters by assigned barangay — 2026-11-27
 
 Owner requested finding drivers assigned to a barangay. Weekly calendar now has Barangay beside Driver, with options derived only from recorded schedule `area.barangay` labels. Both filters intersect; matching drivers and only their matching day/area assignments are displayed, with an honest count in the footer and a combined-filter empty state. No site-coordinate aliases, proximity or assumed QRT coverage establish an assignment. Original schedule data/cell-open behavior remain unchanged. Valid filter state survives map navigation in memory; changing schedules resets a now-unavailable barangay. Rendered regression verifies Camp 7's 5 assigned drivers including Eric and tests aliases/assignments without pins. Build and regressions passed with existing chunk advisory; browser interaction is pending. Local only.
