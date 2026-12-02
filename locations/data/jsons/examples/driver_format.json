@@ -11,7 +11,7 @@
           "name": "Sto. Niño-Slaughter, Lower P. Burgos, Andres Bonifacio,incld. BPI Compd.",
           "details": [
             {
-              "barangay": "Slaughter House Area (Santo NiÃ±o Slaughter)",
+              "barangay": "Slaughter House Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -141,7 +141,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -606,7 +606,7 @@
               ],
               "pick up time": "Friday",
               "source_areas": [
-                "Happy Hallow"
+                "Happy Hollow"
               ]
             }
           ]

@@ -2,7 +2,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "name": "A. Bonifacio-Caguioa-Rimando",
             "purok": "4 Puroks"
         },
         "schedule": [
@@ -33,7 +33,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "name": "A. Bonifacio-Caguioa-Rimando",
             "purok": ""
         },
         "schedule": [
@@ -64,7 +64,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "name": "A. Bonifacio-Caguioa-Rimando",
             "purok": ""
         },
         "schedule": [
@@ -95,7 +95,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "name": "A. Bonifacio-Caguioa-Rimando",
             "purok": ""
         },
         "schedule": [
@@ -126,7 +126,7 @@
     {
         "site_name": "Site 5",
         "barangay": {
-            "name": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "name": "A. Bonifacio-Caguioa-Rimando",
             "purok": ""
         },
         "schedule": [
@@ -157,7 +157,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "name": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "purok": "5 Puroks"
         },
         "schedule": [
@@ -188,7 +188,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "name": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "purok": ""
         },
         "schedule": [
@@ -219,7 +219,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "name": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "purok": ""
         },
         "schedule": [
@@ -250,7 +250,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "name": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "purok": ""
         },
         "schedule": [
@@ -467,7 +467,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Andres Bonifacio (Lower Bokawkan)",
+            "name": "Andres Bonifacio",
             "purok": "5 Puroks"
         },
         "schedule": [
@@ -498,7 +498,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Andres Bonifacio (Lower Bokawkan)",
+            "name": "Andres Bonifacio",
             "purok": ""
         },
         "schedule": [
@@ -529,7 +529,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Andres Bonifacio (Lower Bokawkan)",
+            "name": "Andres Bonifacio",
             "purok": ""
         },
         "schedule": [
@@ -560,7 +560,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Andres Bonifacio (Lower Bokawkan)",
+            "name": "Andres Bonifacio",
             "purok": ""
         },
         "schedule": [
@@ -1180,7 +1180,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+            "name": "Aurora Hill Proper",
             "purok": "3 puroks"
         },
         "schedule": [
@@ -1211,7 +1211,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+            "name": "Aurora Hill Proper",
             "purok": ""
         },
         "schedule": [
@@ -1242,7 +1242,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+            "name": "Aurora Hill Proper",
             "purok": ""
         },
         "schedule": [
@@ -1273,7 +1273,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+            "name": "Aurora Hill Proper",
             "purok": ""
         },
         "schedule": [
@@ -1304,7 +1304,7 @@
     {
         "site_name": "Site 5",
         "barangay": {
-            "name": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+            "name": "Aurora Hill Proper",
             "purok": ""
         },
         "schedule": [
@@ -1428,7 +1428,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "name": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "purok": "0 Purok"
         },
         "schedule": [
@@ -1490,7 +1490,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Upper Magsaysay",
+            "name": "Magsaysay, Upper",
             "purok": ""
         },
         "schedule": [
@@ -2854,7 +2854,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Bal-Marcoville (Marcoville)",
+            "name": "Bal-Marcoville",
             "purok": "4 Puroks"
         },
         "schedule": [
@@ -3133,7 +3133,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3164,7 +3164,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3195,7 +3195,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3226,7 +3226,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3257,7 +3257,7 @@
     {
         "site_name": "Site 5",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3288,7 +3288,7 @@
     {
         "site_name": "Site 6",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3319,7 +3319,7 @@
     {
         "site_name": "Site 7",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3350,7 +3350,7 @@
     {
         "site_name": "Site 8",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -3381,7 +3381,7 @@
     {
         "site_name": "Site 9",
         "barangay": {
-            "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "name": "Bayan Park West",
             "purok": ""
         },
         "schedule": [
@@ -5890,7 +5890,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "DPS Compound",
+            "name": "DPS Area",
             "purok": "7 Puroks"
         },
         "schedule": [
@@ -6169,7 +6169,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Ferdinand (Happy Homes-Campo Sioco)",
+            "name": "Ferdinand",
             "purok": "4 Puroks"
         },
         "schedule": [
@@ -6200,7 +6200,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Ferdinand (Happy Homes-Campo Sioco)",
+            "name": "Ferdinand",
             "purok": ""
         },
         "schedule": [
@@ -6231,7 +6231,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Ferdinand (Happy Homes-Campo Sioco)",
+            "name": "Ferdinand",
             "purok": ""
         },
         "schedule": [
@@ -6386,7 +6386,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)",
+            "name": "General Emilio F. Aguinaldo",
             "purok": "Purok 1"
         },
         "schedule": [
@@ -6417,7 +6417,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)",
+            "name": "General Emilio F. Aguinaldo",
             "purok": ""
         },
         "schedule": [
@@ -8060,7 +8060,7 @@
     {
         "site_name": "Site1",
         "barangay": {
-            "name": "Happy Homes (Happy Homes-Lucban)",
+            "name": "Happy Homes",
             "purok": "Purok 1"
         },
         "schedule": [
@@ -8091,7 +8091,7 @@
     {
         "site_name": "Site2",
         "barangay": {
-            "name": "Happy Homes (Happy Homes-Lucban)",
+            "name": "Happy Homes",
             "purok": "Purok 2"
         },
         "schedule": [
@@ -8122,7 +8122,7 @@
     {
         "site_name": "Site3",
         "barangay": {
-            "name": "Happy Homes (Happy Homes-Lucban)",
+            "name": "Happy Homes",
             "purok": "Purok 3"
         },
         "schedule": [
@@ -8556,7 +8556,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Honeymoon (Honeymoon-Holy Ghost)",
+            "name": "Honeymoon",
             "purok": "8 Puroks"
         },
         "schedule": [
@@ -8587,7 +8587,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Honeymoon (Honeymoon-Holy Ghost)",
+            "name": "Honeymoon",
             "purok": ""
         },
         "schedule": [
@@ -8618,7 +8618,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Honeymoon (Honeymoon-Holy Ghost)",
+            "name": "Honeymoon",
             "purok": ""
         },
         "schedule": [
@@ -8649,7 +8649,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Imelda R. Marcos (La Salle)",
+            "name": "Imelda R. Marcos",
             "purok": "5 Puroks"
         },
         "schedule": [
@@ -8680,7 +8680,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Imelda R. Marcos (La Salle)",
+            "name": "Imelda R. Marcos",
             "purok": ""
         },
         "schedule": [
@@ -8711,7 +8711,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Imelda R. Marcos (La Salle)",
+            "name": "Imelda R. Marcos",
             "purok": ""
         },
         "schedule": [
@@ -8742,7 +8742,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Imelda R. Marcos (La Salle)",
+            "name": "Imelda R. Marcos",
             "purok": ""
         },
         "schedule": [
@@ -8773,7 +8773,7 @@
     {
         "site_name": "Site 5",
         "barangay": {
-            "name": "Imelda R. Marcos (La Salle)",
+            "name": "Imelda R. Marcos",
             "purok": ""
         },
         "schedule": [
@@ -8804,7 +8804,7 @@
     {
         "site_name": "Site 6",
         "barangay": {
-            "name": "Imelda R. Marcos (La Salle)",
+            "name": "Imelda R. Marcos",
             "purok": ""
         },
         "schedule": [
@@ -14043,7 +14043,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "name": "Malcolm Square-Perfecto",
             "purok": "Purok 1"
         },
         "schedule": [
@@ -14074,7 +14074,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "name": "Malcolm Square-Perfecto",
             "purok": "Purok 2"
         },
         "schedule": [
@@ -14198,7 +14198,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+            "name": "Middle Quezon Hill Subdivision",
             "purok": "7 Puroks"
         },
         "schedule": [
@@ -14229,7 +14229,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+            "name": "Middle Quezon Hill Subdivision",
             "purok": ""
         },
         "schedule": [
@@ -14260,7 +14260,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+            "name": "Middle Quezon Hill Subdivision",
             "purok": ""
         },
         "schedule": [
@@ -14291,7 +14291,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+            "name": "Middle Quezon Hill Subdivision",
             "purok": ""
         },
         "schedule": [
@@ -14322,7 +14322,7 @@
     {
         "site_name": "Site 5",
         "barangay": {
-            "name": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+            "name": "Middle Quezon Hill Subdivision",
             "purok": ""
         },
         "schedule": [
@@ -15035,7 +15035,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "MRR-Queen of Peace",
+            "name": "MRR-Queen Of Peace",
             "purok": "Purok 1"
         },
         "schedule": [
@@ -15066,7 +15066,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "MRR-Queen of Peace",
+            "name": "MRR-Queen Of Peace",
             "purok": "Purok 2"
         },
         "schedule": [
@@ -15097,7 +15097,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "MRR-Queen of Peace",
+            "name": "MRR-Queen Of Peace",
             "purok": "Purok 3"
         },
         "schedule": [
@@ -15128,7 +15128,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "MRR-Queen of Peace",
+            "name": "MRR-Queen Of Peace",
             "purok": "Purok 4"
         },
         "schedule": [
@@ -16430,7 +16430,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Palma-Urbano (CariÃ±o-Palma)",
+            "name": "Palma-Urbano",
             "purok": "Purok 1"
         },
         "schedule": [
@@ -16461,7 +16461,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Palma-Urbano (CariÃ±o-Palma)",
+            "name": "Palma-Urbano",
             "purok": "Purok 2"
         },
         "schedule": [
@@ -16492,7 +16492,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Palma-Urbano (CariÃ±o-Palma)",
+            "name": "Palma-Urbano",
             "purok": "Purok 3"
         },
         "schedule": [
@@ -16523,7 +16523,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Palma-Urbano (CariÃ±o-Palma)",
+            "name": "Palma-Urbano",
             "purok": "Purok 4"
         },
         "schedule": [
@@ -17701,7 +17701,7 @@
     {
         "site_name": "Site 2",
         "barangay": {
-            "name": "Quirino-Magsaysay, Upper (Upper QM)",
+            "name": "Quirino-Magsaysay, Upper",
             "purok": "Purok 2"
         },
         "schedule": [
@@ -17732,7 +17732,7 @@
     {
         "site_name": "Site 3",
         "barangay": {
-            "name": "Quirino-Magsaysay, Upper (Upper QM)",
+            "name": "Quirino-Magsaysay, Upper",
             "purok": "Purok 3"
         },
         "schedule": [
@@ -17763,7 +17763,7 @@
     {
         "site_name": "Site 4",
         "barangay": {
-            "name": "Quirino-Magsaysay, Upper (Upper QM)",
+            "name": "Quirino-Magsaysay, Upper",
             "purok": "Purok 4"
         },
         "schedule": [
@@ -20279,7 +20279,7 @@
     {
         "site_name": "Site 1",
         "barangay": {
-            "name": "Slaughter House Area (Santo NiÃ±o Slaughter)",
+            "name": "Slaughter House Area",
             "purok": "1 Purok"
         },
         "schedule": [

@@ -1,21 +1,21 @@
 [
     {
         "site_name": "Site 1",
-        "barangay":{
-            "name":"A. Bonifacio-Caguioa-Rimando (ABCR)",
-            "purok":""
+        "barangay": {
+            "name": "A. Bonifacio-Caguioa-Rimando",
+            "purok": ""
         },
         "schedule": [
             {
                 "pick-up": {
-                    "day":"Monday",
-                    "time":"5:00AM - 7:00AM"
+                    "day": "Monday",
+                    "time": "5:00AM - 7:00AM"
                 }
             },
             {
                 "drop-off": {
-                    "day":"",
-                    "time":""
+                    "day": "",
+                    "time": ""
                 }
             }
         ],

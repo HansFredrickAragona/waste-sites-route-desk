@@ -11,7 +11,7 @@
   "barangays": [
     {
       "id": "barangay-001-a-bonifacio-caguioa-rimando-abcr",
-      "name": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+      "name": "A. Bonifacio-Caguioa-Rimando",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -334,7 +334,7 @@
     },
     {
       "id": "barangay-002-abanao-zandueta-kayong-chugum-otek-azkco",
-      "name": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+      "name": "Abanao-Zandueta-Kayong-Chugum-Otek",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "barangay-005-andres-bonifacio-lower-bokawkan",
-      "name": "Andres Bonifacio (Lower Bokawkan)",
+      "name": "Andres Bonifacio",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -2546,7 +2546,7 @@
     },
     {
       "id": "barangay-009-aurora-hill-proper-malvar-sgt-floresca",
-      "name": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+      "name": "Aurora Hill Proper",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -5671,7 +5671,7 @@
     },
     {
       "id": "barangay-014-bal-marcoville-marcoville",
-      "name": "Bal-Marcoville (Marcoville)",
+      "name": "Bal-Marcoville",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -6281,7 +6281,7 @@
     },
     {
       "id": "barangay-018-bayan-park-west-bayan-park-leonila-hill",
-      "name": "Bayan Park West (Bayan Park, Leonila Hill)",
+      "name": "Bayan Park West",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -12130,7 +12130,7 @@
     },
     {
       "id": "barangay-037-dps-compound",
-      "name": "DPS Compound",
+      "name": "DPS Area",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -12727,7 +12727,7 @@
     },
     {
       "id": "barangay-040-ferdinand-happy-homes-campo-sioco",
-      "name": "Ferdinand (Happy Homes-Campo Sioco)",
+      "name": "Ferdinand",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -13198,7 +13198,7 @@
     },
     {
       "id": "barangay-043-general-emilio-f-aguinaldo-quirinoa-magsaysay-lower",
-      "name": "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)",
+      "name": "General Emilio F. Aguinaldo",
       "puroks": [
         "Purok 1"
       ],
@@ -16778,7 +16778,7 @@
     },
     {
       "id": "barangay-051-happy-homes-happy-homes-lucban",
-      "name": "Happy Homes (Happy Homes-Lucban)",
+      "name": "Happy Homes",
       "puroks": [
         "Purok 1",
         "Purok 2",
@@ -17841,7 +17841,7 @@
     },
     {
       "id": "barangay-056-honeymoon-honeymoon-holy-ghost",
-      "name": "Honeymoon (Honeymoon-Holy Ghost)",
+      "name": "Honeymoon",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -18040,7 +18040,7 @@
     },
     {
       "id": "barangay-057-imelda-r-marcos-la-salle",
-      "name": "Imelda R. Marcos (La Salle)",
+      "name": "Imelda R. Marcos",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -28482,13 +28482,75 @@
             "is_brgy_confirmed": false
           },
           "notes": ""
+        },
+        {
+          "id": "site-upper-magsaysay-001",
+          "name": "Site 3",
+          "sourceNames": [
+            "Site 3"
+          ],
+          "latitude": 16.41674,
+          "longitude": 120.595316,
+          "site_name": "Site 3",
+          "location": {
+            "latitude": 16.41674,
+            "longitude": 120.595316,
+            "google_maps_url": "https://www.google.com/maps?q=16.41674,120.595316"
+          },
+          "googleMapsUrl": "https://www.google.com/maps?q=16.41674,120.595316",
+          "purok": "",
+          "sourcePuroks": [],
+          "sourceStatus": "active",
+          "sourceStatusLabel": "Corrected/Adjusted",
+          "sourceRowCount": 1,
+          "statusType": "Corrected/Adjusted",
+          "statusLastUpdated": "26/10/2026 10:06 AM",
+          "status": {
+            "type": "Corrected/Adjusted",
+            "last_updated": "26/10/2026 10:06 AM"
+          },
+          "schedule": [
+            {
+              "pick-up": {
+                "day": "Everyday",
+                "time": ""
+              }
+            },
+            {
+              "drop-off": {
+                "day": "",
+                "time": ""
+              }
+            }
+          ],
+          "sourceSchedule": [
+            {
+              "pick-up": {
+                "day": "Everyday",
+                "time": ""
+              }
+            },
+            {
+              "drop-off": {
+                "day": "",
+                "time": ""
+              }
+            }
+          ],
+          "remarks": "",
+          "sourceRemarks": "",
+          "reviewStatus": "needs_review",
+          "review": {
+            "is_brgy_confirmed": false
+          },
+          "notes": ""
         }
       ],
       "firingLines": []
     },
     {
       "id": "barangay-077-malcolm-square-perfecto-jose-abad-santos",
-      "name": "Malcolm Square-Perfecto (Jose Abad Santos)",
+      "name": "Malcolm Square-Perfecto",
       "puroks": [
         "Purok 1",
         "Purok 2"
@@ -28840,7 +28902,7 @@
     },
     {
       "id": "barangay-080-middle-quezon-hill-subdivision-quezon-hill-middle",
-      "name": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+      "name": "Middle Quezon Hill Subdivision",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -30590,7 +30652,7 @@
     },
     {
       "id": "barangay-085-mrr-queen-of-peace",
-      "name": "MRR-Queen of Peace",
+      "name": "MRR-Queen Of Peace",
       "puroks": [
         "Purok 1",
         "Purok 2",
@@ -33506,7 +33568,7 @@
     },
     {
       "id": "barangay-091-palma-urbano-caria-o-palma",
-      "name": "Palma-Urbano (CariÃ±o-Palma)",
+      "name": "Palma-Urbano",
       "puroks": [
         "Purok 1",
         "Purok 2",
@@ -36231,7 +36293,7 @@
     },
     {
       "id": "barangay-104-quirino-magsaysay-upper-upper-qm",
-      "name": "Quirino-Magsaysay, Upper (Upper QM)",
+      "name": "Quirino-Magsaysay, Upper",
       "puroks": [
         "Purok 2",
         "Purok 3",
@@ -41680,7 +41742,7 @@
     },
     {
       "id": "barangay-123-slaughter-house-area-santo-nia-o-slaughter",
-      "name": "Slaughter House Area (Santo NiÃ±o Slaughter)",
+      "name": "Slaughter House Area",
       "puroks": [],
       "notes": "",
       "confirmed": false,
@@ -42727,79 +42789,6 @@
               "pick-up": {
                 "day": "Tuesday",
                 "time": "4:00AM - 6:00AM"
-              }
-            },
-            {
-              "drop-off": {
-                "day": "",
-                "time": ""
-              }
-            }
-          ],
-          "remarks": "",
-          "sourceRemarks": "",
-          "reviewStatus": "needs_review",
-          "review": {
-            "is_brgy_confirmed": false
-          },
-          "notes": ""
-        }
-      ],
-      "firingLines": []
-    },
-    {
-      "id": "barangay-128-upper-magsaysay",
-      "name": "Upper Magsaysay",
-      "puroks": [],
-      "notes": "",
-      "confirmed": false,
-      "confirmationContact": null,
-      "pins": [
-        {
-          "id": "site-upper-magsaysay-001",
-          "name": "Site 3",
-          "sourceNames": [
-            "Site 3"
-          ],
-          "latitude": 16.41674,
-          "longitude": 120.595316,
-          "site_name": "Site 3",
-          "location": {
-            "latitude": 16.41674,
-            "longitude": 120.595316,
-            "google_maps_url": "https://www.google.com/maps?q=16.41674,120.595316"
-          },
-          "googleMapsUrl": "https://www.google.com/maps?q=16.41674,120.595316",
-          "purok": "",
-          "sourcePuroks": [],
-          "sourceStatus": "active",
-          "sourceStatusLabel": "Corrected/Adjusted",
-          "sourceRowCount": 1,
-          "statusType": "Corrected/Adjusted",
-          "statusLastUpdated": "26/10/2026 10:06 AM",
-          "status": {
-            "type": "Corrected/Adjusted",
-            "last_updated": "26/10/2026 10:06 AM"
-          },
-          "schedule": [
-            {
-              "pick-up": {
-                "day": "Everyday",
-                "time": ""
-              }
-            },
-            {
-              "drop-off": {
-                "day": "",
-                "time": ""
-              }
-            }
-          ],
-          "sourceSchedule": [
-            {
-              "pick-up": {
-                "day": "Everyday",
-                "time": ""
               }
             },
             {
