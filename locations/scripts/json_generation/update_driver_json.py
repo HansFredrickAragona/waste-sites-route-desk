@@ -123,7 +123,7 @@ FULL_ALIASES = {
     'market 1 (magsaysay, abanao, kayang hilltop, baguio central school, lower mabini calderon, upper session rd., north drive, km.0, igorot park':
         [(None, 'Market 1 Magsaysay'), (None, 'Abanao'), ('Kayang-Hilltop', 'Kayang Hilltop'), (None, 'Baguio Central School'), (None, 'Lower Mabini Calderon'), (None, 'Upper Session rd.'), (None, 'North Drive'), (None, 'Km.0'), ('Rizal Monument Area', 'Igorot Park')],
     'market 2 hangar, upper magsaysay, maharlika abanao, empire, veniz hotel':
-        [(None, 'Market 2 Hangar'), ('Upper Magsaysay', 'Upper Magsaysay'), (None, 'Maharlika Abanao'), (None, 'Empire'), (None, 'Veniz Hotel')],
+        [(None, 'Market 2 Hangar'), ('Magsaysay, Upper', 'Magsaysay, Upper'), (None, 'Maharlika Abanao'), (None, 'Empire'), (None, 'Veniz Hotel')],
     'market 3 dian huat, otek st., kisad st.':
         [(None, 'Market 3 Dian Huat'), (None, 'Otek st.'), ('Legarda-Burnham-Kisad', 'Kisad st.')],
     'market 3 dian huat, otek st., kisad st., montinola st.':
@@ -147,7 +147,7 @@ FULL_ALIASES = {
     'south/north sanitary camp-yap st., lower malvar/quisumbing':
         [('Sanitary Camp, North', 'South/North Sanitary Camp-Yap St.'), ('Sanitary Camp, South', 'South/North Sanitary Camp-Yap St.'), (None, 'Lower Malvar/Quisumbing')],
     'outlook drive (highway and interior), magsaysay drive (tesda), happy hallow':
-        [('Outlook Drive', 'Outlook Drive (Highway and Interior)'), (None, 'Magsaysay Drive (Tesda)'), ('Happy Hollow', 'Happy Hallow')],
+        [('Outlook Drive', 'Outlook Drive (Highway and Interior)'), (None, 'Magsaysay Drive (Tesda)'), ('Happy Hollow', 'Happy Hollow')],
     'campo filipino to petron ferguson rd., upper market, camp allen, kayang extn. (labsan) (3am-12nn)':
         [(None, 'Campo Filipino to Petron Ferguson rd.'), ('Market Subdivision, Upper', 'Upper Market'), ('Camp Allen', 'Camp Allen'), ('Kayang Extension', 'Kayang Extn. (Labsan)')],
     'quirino hill, (upper/mid, east/ west)':
@@ -191,13 +191,13 @@ FULL_ALIASES = {
     'st. patrick rd., upper/lower cypress, up village, balenben':
         [(None, 'St. Patrick Rd.'), (None, 'Upper/Lower Cypress'), (None, 'UP Village'), (None, 'Balenben')],
     'east/west bayan park, leonila hill':
-        [('Bayan Park East', 'East Bayan Park'), ('Bayan Park West (Bayan Park, Leonila Hill)', 'Leonila Hill')],
+        [('Bayan Park East', 'East Bayan Park'), ('Bayan Park West', 'Leonila Hill')],
     'east/west modernsite':
         [(None, 'East/West Modernsite')],
     'east/west modernsite, guevarra st., upper malvar st.':
         [(None, 'East/West Modernsite'), (None, 'Guevarra St.'), (None, 'Upper Malvar St.')],
     'east/west bayan park':
-        [('Bayan Park East', 'East Bayan Park'), ('Bayan Park West (Bayan Park, Leonila Hill)', 'West Bayan Park')],
+        [('Bayan Park East', 'East Bayan Park'), ('Bayan Park West', 'West Bayan Park')],
     'san vicente, sarok, woodsville (3am-12nn)':
         [('San Vicente', 'San Vicente'), (None, 'Sarok'), (None, 'Woodsville')],
     'st. joseph brgy. (navy base), siapno rd.,amsing, liteng (3am-12nn)':
@@ -205,7 +205,7 @@ FULL_ALIASES = {
     'victoria village, quezon hill, (road 1 to 3), mercury/ silver/ copper/ ponce st.':
         [('Victoria Village', 'Victoria Village'), ('Quezon Hill Proper', 'Quezon Hill'), (None, 'Road 1 to 3'), (None, 'Mercury/ Silver/ Copper/ Ponce St.')],
     'upper/lower qm, gefa-aguinaldo':
-        [('Quirino-Magsaysay, Upper (Upper QM)', 'Upper/Lower QM'), ('General Emilio F. Aguinaldo (Quirino\u2011Magsaysay, Lower)', 'GEFA-Aguinaldo')],
+        [('Quirino-Magsaysay, Upper', 'Upper/Lower QM'), ('General Emilio F. Aguinaldo (Quirino\u2011Magsaysay, Lower)', 'GEFA-Aguinaldo')],
     'upper rock quarry, palma-urbano, dr. cari\u00f1o st.':
         [('Rock Quarry, Upper', 'Upper Rock Quarry'), ('Palma-Urbano (Cari\u00f1o-Palma)', 'Palma-Urbano'), ('Palma-Urbano (Cari\u00f1o-Palma)', 'Dr. Cari\u00f1o St.')],
     'legarda, naguilian road, paraan, avelino fairview,':
@@ -225,21 +225,21 @@ FULL_ALIASES = {
     'burnham, rimando bridge to aurora hill (rimando road) (3am-12nn)':
         [('Legarda-Burnham-Kisad', 'Burnham'), (None, 'Rimando Bridge to Aurora Hill (Rimando road)')],
     'burnham-legarda, ferdinand brgy. happy homes':
-        [('Legarda-Burnham-Kisad', 'Burnham-Legarda'), ('Ferdinand (Happy Homes-Campo Sioco)', 'Ferdinand Brgy. Happy Homes')],
+        [('Legarda-Burnham-Kisad', 'Burnham-Legarda'), ('Ferdinand', 'Ferdinand Brgy. Happy Homes')],
     'burnham (3am-12nn)':
         [('Legarda-Burnham-Kisad', 'Burnham')],
     'burnham':
         [('Legarda-Burnham-Kisad', 'Burnham')],
     'guisad surong, cresencia, andres bonifacio':
-        [('Guisad Sorong', 'Guisad Surong'), ('Cresencia Village', 'Cresencia'), ('Andres Bonifacio (Lower Bokawkan)', 'Andres Bonifacio')],
+        [('Guisad Sorong', 'Guisad Sorong'), ('Cresencia Village', 'Cresencia'), ('Andres Bonifacio', 'Andres Bonifacio')],
     'guisad central, easter, pucay st.,richwood square, manzanillo subdivision':
         [('Guisad Central', 'Guisad Central'), (None, 'Easter'), (None, 'Pucay St.'), (None, 'Richwood Square'), (None, 'Manzanillo Subdivision')],
     'imelda marcos, phil-am, sto. rosario':
-        [('Imelda R. Marcos (La Salle)', 'Imelda Marcos'), ('Phil-Am', 'Phil-am'), ('Santo Rosario', 'Sto. Rosario')],
+        [('Imelda R. Marcos', 'Imelda Marcos'), ('Phil-Am', 'Phil-am'), ('Santo Rosario', 'Sto. Rosario')],
     'imelda village, m. roxas, sumulong':
         [('Imelda Village', 'Imelda Village'), ('Manuel A. Roxas', 'M. Roxas'), (None, 'Sumulong')],
     'lourdes proper, lower lourdes, sn roque extn.mrr-queen of peace':
-        [('Lourdes Subdivision, Proper', 'Lourdes Proper'), ('Lourdes Subdivision, Lower', 'Lower Lourdes'), ('MRR-Queen of Peace', 'Sn Roque Extn.MRR-Queen of Peace')],
+        [('Lourdes Subdivision, Proper', 'Lourdes Proper'), ('Lourdes Subdivision, Lower', 'Lower Lourdes'), ('MRR-Queen Of Peace', 'Sn Roque Extn.MRR-Queen of Peace')],
     'lower/upper brookside, east modernsite':
         [('Brookside', 'Lower/Upper Brookside'), ('Modern Site, East', 'East Modernsite')],
     'mines view, gibraltar interior, pucsusan':
@@ -251,11 +251,11 @@ FULL_ALIASES = {
     'atok trail, loakan-apugan':
         [('Atok Trail', 'Atok Trail'), ('Apugan-Loakan', 'Loakan-Apugan')],
     'engineers hill, marcoville':
-        [("Engineers' Hill", 'Engineers Hill'), ('Bal-Marcoville (Marcoville)', 'Marcoville')],
+        [("Engineers' Hill", 'Engineers Hill'), ('Bal-Marcoville', 'Marcoville')],
     'gabriela silang, lower dagsian, hillside':
         [('Gabriela Silang', 'Gabriela Silang'), ('Dagsian, Lower', 'Lower Dagsian'), ('Hillside', 'Hillside')],
     'honeymoon-holyghost, holyghost ext.':
-        [('Honeymoon (Honeymoon-Holy Ghost)', 'Honeymoon-Holyghost'), ('Holy Ghost Extension', 'Holyghost Ext.')],
+        [('Honeymoon', 'Honeymoon-Holyghost'), ('Holy Ghost Extension', 'Holyghost Ext.')],
     'city camp proper, city camp central':
         [('City Camp Proper', 'City Camp Proper'), ('City Camp Central', 'City Camp Central')],
     'country club, lucnab':
@@ -273,9 +273,9 @@ FULL_ALIASES = {
     'cabinet hill, south drive, green water':
         [("Cabinet Hill-Teacher's Camp", 'Cabinet Hill'), ('South Drive', 'South Drive'), ('Greenwater Village', 'Green Water')],
     'sto. ni\u00f1o-slaughter, lower p. burgos, andres bonifacio,incld. bpi compd.':
-        [('Slaughter House Area (Santo Ni\u00f1o Slaughter)', 'Sto. Ni\u00f1o-Slaughter'), ('Padre Burgos', 'Lower P. Burgos'), ('Andres Bonifacio (Lower Bokawkan)', 'Andres Bonifacio'), (None, 'incld. BPI Compd.')],
+        [('Slaughter House Area', 'Sto. Ni\u00f1o-Slaughter'), ('Padre Burgos', 'Lower P. Burgos'), ('Andres Bonifacio', 'Andres Bonifacio'), (None, 'incld. BPI Compd.')],
     'dizon subdv., camdas, lower quirino hill, happy homes-old lucban, pines hospital':
-        [('Dizon Subdivision', 'Dizon Subdv.'), ('Camdas Subdivision', 'Camdas'), ('Quirino Hill, Lower', 'Lower Quirino Hill'), ('Happy Homes (Happy Homes-Lucban)', 'Happy Homes-Old Lucban'), (None, 'Pines Hospital')],
+        [('Dizon Subdivision', 'Dizon Subdv.'), ('Camdas Subdivision', 'Camdas'), ('Quirino Hill, Lower', 'Lower Quirino Hill'), ('Happy Homes', 'Happy Homes-Old Lucban'), (None, 'Pines Hospital')],
     'crystal dale subdivision, sto. ni\u00f1o, bengao, greenvalley':
         [(None, 'Crystal Dale Subdivision'), (None, 'Sto. Ni\u00f1o'), (None, 'Bengao'), ('Greenwater Village', 'Greenvalley')],
     'camp 8, sta escolastica, milton-highway, genesis':
@@ -301,24 +301,24 @@ PART_ALIASES = {
     'cresencia': 'Cresencia Village', 'atok trail': 'Atok Trail', 'loakan-apugan': 'Apugan-Loakan',
     'loakan proper': 'Loakan Proper', 'fort del pilar': 'Fort del Pilar',
     'dizon subdv.': 'Dizon Subdivision', 'camdas': 'Camdas Subdivision',
-    'imelda village': 'Imelda Village', 'imelda marcos': 'Imelda R. Marcos (La Salle)',
+    'imelda village': 'Imelda Village', 'imelda marcos': 'Imelda R. Marcos',
     'm. roxas': 'Manuel A. Roxas', 'sto. rosario': 'Santo Rosario',
-    'andres bonifacio': 'Andres Bonifacio (Lower Bokawkan)',
+    'andres bonifacio': 'Andres Bonifacio',
     'lower p. burgos': 'Padre Burgos', 'p. burgos': 'Padre Burgos', 'padre burgos': 'Padre Burgos',
-    'sto. ni\u00f1o-slaughter': 'Slaughter House Area (Santo Ni\u00f1o Slaughter)',
+    'sto. ni\u00f1o-slaughter': 'Slaughter House Area',
     'happy hallow': 'Happy Hollow', 't. alonzo': 'Teodora Alonzo',
     'lourdes extension': 'Lourdes Subdivision Extension', 'lourdes proper': 'Lourdes Subdivision, Proper',
-    'lower lourdes': 'Lourdes Subdivision, Lower', 'mrr-queen of peace': 'MRR-Queen of Peace',
+    'lower lourdes': 'Lourdes Subdivision, Lower', 'mrr-queen of peace': 'MRR-Queen Of Peace',
     'holyghost ext.': 'Holy Ghost Extension', 'holy ghost extension': 'Holy Ghost Extension',
     'holyghost': 'Holy Ghost Proper', 'holy ghost': 'Holy Ghost Proper',
-    'honeymoon-holyghost': 'Honeymoon (Honeymoon-Holy Ghost)', 'country club': 'Country Club Village',
+    'honeymoon-holyghost': 'Honeymoon', 'country club': 'Country Club Village',
     'burnham': 'Legarda-Burnham-Kisad', 'burnham-legarda': 'Legarda-Burnham-Kisad',
     'legarda': 'Legarda-Burnham-Kisad', 'kisad st.': 'Legarda-Burnham-Kisad',
     'fairview': 'Fairview Village', 'east modernsite': 'Modern Site, East',
     'west modernsite': 'Modern Site, West', 'lower/upper brookside': 'Brookside',
     'cabinet hill': "Cabinet Hill-Teacher's Camp", "teacher's camp": "Cabinet Hill-Teacher's Camp",
     'mines view': 'Mines View Park', 'gibraltar interior': 'Gibraltar',
-    'engineers hill': "Engineers' Hill", 'marcoville': 'Bal-Marcoville (Marcoville)',
+    'engineers hill': "Engineers' Hill", 'marcoville': 'Bal-Marcoville',
     'upper dagsian': 'Dagsian, Upper', 'lower dagsian': 'Dagsian, Lower', 'scout barrio': 'Scout Barrio',
     'santa escolastica': 'Santa Escolastica', 'sta escolastica': 'Santa Escolastica',
     'sta. escolastica': 'Santa Escolastica', 'sto. tomas central': 'Santo Tomas Proper',
@@ -327,7 +327,7 @@ PART_ALIASES = {
     'bakakeng norte': 'Bakakeng North', 'bakakeng old site': 'Bakakeng Central',
     'dominican/mirador hill (st. theresa st.)': 'Dominican Hill-Mirador',
     'a. tabora': 'Alfonso Tabora', 'trancoville': 'Trancoville', 'victoria village': 'Victoria Village',
-    'quezon hill': 'Quezon Hill Proper', 'upper qm': 'Quirino-Magsaysay, Upper (Upper QM)',
+    'quezon hill': 'Quezon Hill Proper', 'upper qm': 'Quirino-Magsaysay, Upper',
     'lower qm': 'General Emilio F. Aguinaldo (Quirino\u2011Magsaysay, Lower)',
     'gefa-aguinaldo': 'General Emilio F. Aguinaldo (Quirino\u2011Magsaysay, Lower)',
     'upper rock quarry': 'Rock Quarry, Upper', 'lower rock quarry': 'Rock Quarry, Lower',
@@ -336,7 +336,7 @@ PART_ALIASES = {
     'san roque village': 'San Roque Village', 'san luis': 'San Luis Village',
     'north sanitary camp': 'Sanitary Camp, North', 'south sanitary camp': 'Sanitary Camp, South',
     'military cut-off': 'Military Cut-off', 'bgh hospital': 'BGH Compound',
-    'pacdal circle': 'Pacdal', 'salud mitra': 'Salud Mitra', 'upper magsaysay': 'Upper Magsaysay',
+    'pacdal circle': 'Pacdal', 'salud mitra': 'Salud Mitra', 'upper magsaysay': 'Magsaysay, Upper',
     'san antonio village': 'San Antonio Village', 'kayang hilltop': 'Kayang-Hilltop',
     'kayang extn. (labsan)': 'Kayang Extension', 'camp allen': 'Camp Allen',
     'upper market': 'Market Subdivision, Upper', 'campo filipino': 'Campo Filipino',
@@ -344,13 +344,13 @@ PART_ALIASES = {
     'lower gen. luna': 'General Luna, Lower', 'upper gen. luna': 'General Luna, Upper',
     'cbd session road': 'Session Road Area', 'south central aurora hill': 'Aurora Hill, South Central',
     'west bayan park village': 'Bayan Park Village', 'east bayan park': 'Bayan Park East',
-    'west bayan park': 'Bayan Park West (Bayan Park, Leonila Hill)',
-    'leonila hill': 'Bayan Park West (Bayan Park, Leonila Hill)',
+    'west bayan park': 'Bayan Park West',
+    'leonila hill': 'Bayan Park West',
     'gabriela silang': 'Gabriela Silang', 'upper quezon hill': 'Quezon Hill, Upper',
-    'middle quezon hill': 'Middle Quezon Hill Subdivision (Quezon Hill Middle)',
+    'middle quezon hill': 'Middle Quezon Hill Subdivision',
     'new lucban-interior': 'New Lucban', 'purok 1 to 6 irisan': 'Irisan',
     'purok 16,17,18 irisan': 'Irisan', 'purok 12 (irisan)': 'Irisan',
-    'happy homes-old lucban': 'Happy Homes (Happy Homes-Lucban)', 'magsaysay': 'Magsaysay, Lower',
+    'happy homes-old lucban': 'Happy Homes', 'magsaysay': 'Magsaysay, Lower',
     'igorot park': 'Rizal Monument Area', 'pinget': 'Pinget', 'lower pinget': 'Pinget',
     'slu-svp': 'SLU-SVP Housing Village',
 }
@@ -940,13 +940,13 @@ def resolve_area_sites(area_str):
     # Previously unmapped route phrases with direct word or location support.
     if any(label in key for label in ('market 1', 'market 2', 'market 3')):
         include_group(
-            'Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)',
+            'Abanao-Zandueta-Kayong-Chugum-Otek',
             'AZKCO is the SWMD barangay whose name includes Abanao, Kayong and Otek; the Market collection labels name Abanao/Kayang/Otek and its coordinates fall within the central market block range. The SWMD rows do not identify which market subroute serves each stop.',
             'Medium',
         )
     if 'market 1' in key:
         include_group(
-            'Malcolm Square-Perfecto (Jose Abad Santos)',
+            'Malcolm Square-Perfecto',
             'The coordinates are in the Malcolm Square/Kilometer 0 block, explicitly included as Km.0 and Igorot Park in the Market 1 collection.',
             'Medium',
         )
@@ -980,7 +980,7 @@ def resolve_area_sites(area_str):
             'Medium',
         )
     if 'rimando bridge to aurora hill' in key:
-        for barangay in ('Aurora Hill Proper (Malvar-Sgt. Floresca)', 'Aurora Hill, North Central'):
+        for barangay in ('Aurora Hill Proper', 'Aurora Hill, North Central'):
             include_group(
                 barangay,
                 f'{barangay} coordinates are within the named Rimando Road/Aurora Hill corridor; BWD road references list Rimando, Malvar, Sgt. Floresca and Yap Street connections. The corridor boundary needs review.',
@@ -992,7 +992,7 @@ def resolve_area_sites(area_str):
             'Medium',
         )
     if 'lamug st.' in key:
-        for barangay in ('Middle Quezon Hill Subdivision (Quezon Hill Middle)', 'Quezon Hill, Upper'):
+        for barangay in ('Middle Quezon Hill Subdivision', 'Quezon Hill, Upper'):
             include_group(
                 barangay,
                 f'The schedule explicitly says Lamug Street and Upper/Middle Quezon Hill; the source barangay qualifier matches {barangay!r}.',
@@ -1027,7 +1027,7 @@ def resolve_area_sites(area_str):
         )
     if 'ric 1 military cut-off' in key:
         include_group(
-            'DPS Compound',
+            'DPS Area',
             'DPS Compound coordinates are near the named BGH/Leonard Wood/Teacher’s Camp route; this corridor association is approximate and needs route confirmation.',
             'Low',
         )
@@ -1088,7 +1088,7 @@ def resolve_area_sites(area_str):
     # The Overpass-to-Rimando wording names Kalkalan (Pinget); the ABCR points
     # cluster around the bridge and are included as corridor stops.
     if 'overpass slu left side to rimando bridge' in key:
-        for site in get_sites('A. Bonifacio-Caguioa-Rimando (ABCR)'):
+        for site in get_sites('A. Bonifacio-Caguioa-Rimando'):
             if site['coordinates_valid']:
                 source_id = site['source_row']
                 selected[source_id] = site
@@ -1102,7 +1102,7 @@ def resolve_area_sites(area_str):
     # barangay anchors are included. Unlisted intervening blocks remain marked.
     if key.startswith('ric 2'):
         for barangay in (
-            'Andres Bonifacio (Lower Bokawkan)',
+            'Andres Bonifacio',
             'Magsaysay, Lower',
             'Magsaysay, Upper',
         ):
