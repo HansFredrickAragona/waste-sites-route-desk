@@ -1,0 +1,36 @@
+{
+  "source": "PSGC Q3_2026 (via yng-me/psgc)",
+  "note": "Exact old-name to final-name mapping used for the in-place barangay rename.",
+  "official_count": 129,
+  "mapped_from_count": 150,
+  "unmapped": [
+    "917969939",
+    "Quirino-Magsaysay, Upper qm"
+  ],
+  "mapping": {
+    "A. Bonifacio-Caguioa-Rimando (ABCR)": "A. Bonifacio-Caguioa-Rimando",
+    "Abanao-Zandueta-Kayong-Chugum -Otek": "Abanao-Zandueta-Kayong-Chugum-Otek",
+    "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)": "Abanao-Zandueta-Kayong-Chugum-Otek",
+    "Andres Bonifacio (Lower Bokawkan)": "Andres Bonifacio",
+    "Aurora Hill Proper (Malvar-Sgt. Floresca)": "Aurora Hill Proper",
+    "Bal-Marcoville (Marcoville)": "Bal-Marcoville",
+    "Bayan Park West (Bayan Park, Leonila Hill)": "Bayan Park West",
+    "DPS Compound": "DPS Area",
+    "Ferdinand (Happy Homes-Campo Sioco)": "Ferdinand",
+    "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)": "General Emilio F. Aguinaldo",
+    "Guisad Surong": "Guisad Sorong",
+    "Happy Hallow": "Happy Hollow",
+    "Happy Homes (Happy Homes-Lucban)": "Happy Homes",
+    "Happy Homes (Old Lucban)": "Happy Homes",
+    "Honeymoon (Holyghost)": "Honeymoon",
+    "Honeymoon (Honeymoon-Holy Ghost)": "Honeymoon",
+    "Imelda R. Marcos (La Salle)": "Imelda R. Marcos",
+    "MRR-Queen of Peace": "MRR-Queen Of Peace",
+    "Malcolm Square-Perfecto (Jose Abad Santos)": "Malcolm Square-Perfecto",
+    "Middle Quezon Hill Subdivision (Quezon Hill Middle)": "Middle Quezon Hill Subdivision",
+    "Palma-Urbano (CariÃ±o-Palma)": "Palma-Urbano",
+    "Quirino-Magsaysay, Upper (Upper QM)": "Quirino-Magsaysay, Upper",
+    "Slaughter House Area (Santo NiÃ±o Slaughter)": "Slaughter House Area",
+    "Upper Magsaysay": "Magsaysay, Upper"
+  }
+}
