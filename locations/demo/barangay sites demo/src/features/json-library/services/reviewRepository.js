@@ -1,4 +1,5 @@
 import { normalizeAssignedPuroks } from "../../../shared/utils/purokAssignments.js";
+import barangayNameMapping from "../../../../../../data/jsons/barangays/barangay_name_mapping.json" with { type: "json" };
 
 const REVIEW_STORAGE_KEY = "baguio-barangay-site-review-v2";
 const REVIEW_DATA_STORAGE_PREFIX = `${REVIEW_STORAGE_KEY}:`;
@@ -13,6 +14,38 @@ const BUNDLED_JSON_SOURCE = { name: "barangay_sites_v2.json", kind: "Bundled sou
 function slug(value) {
   return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("en-US").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const BARANGAY_NAME_RENAMES = barangayNameMapping?.mapping ?? {};
+
+// Apply the PSGC Q3 2026 rename to saved reviews and imported exports without
+// touching pins, firing lines, notes, or confirmation state. Idempotent.
+function normalizeBarangayName(name) {
+  const trimmed = String(name ?? "").trim();
+  return BARANGAY_NAME_RENAMES[trimmed] ?? trimmed;
+}
+
+function mergeBarangaysByName(barangays) {
+  const merged = new Map();
+  barangays.forEach((item) => {
+    const existing = merged.get(item.name);
+    if (!existing) {
+      merged.set(item.name, item);
+      return;
+    }
+    const pinIds = new Set(existing.pins.map((pin) => pin.id));
+    const lineIds = new Set(existing.firingLines.map((line) => line.id));
+    merged.set(item.name, {
+      ...existing,
+      puroks: [...new Set([...existing.puroks, ...item.puroks])],
+      notes: [existing.notes, item.notes].filter(Boolean).join("\n"),
+      confirmed: existing.confirmed || item.confirmed,
+      confirmationContact: existing.confirmationContact ?? item.confirmationContact,
+      pins: [...existing.pins, ...item.pins.filter((pin) => !pinIds.has(pin.id))],
+      firingLines: [...existing.firingLines, ...item.firingLines.filter((line) => !lineIds.has(line.id))],
+    });
+  });
+  return [...merged.values()];
 }
 
 function explicitPurokNames(value) {
@@ -157,7 +190,7 @@ export function normalizeReviewData(value) {
 
   const barangays = source.barangays.filter((item) => item && typeof item.name === "string").map((item, index) => ({
     id: typeof item.id === "string" ? item.id : `barangay-import-${index + 1}-${slug(item.name)}`,
-    name: item.name.trim(),
+    name: normalizeBarangayName(item.name),
     puroks: Array.isArray(item.puroks) ? [...new Set(item.puroks.filter((name) => typeof name === "string" && name.trim()).map((name) => name.trim()))] : [],
     notes: typeof item.notes === "string" ? item.notes : "",
     confirmed: item.confirmed === true,
@@ -246,7 +279,7 @@ export function normalizeReviewData(value) {
     ...source,
     schemaVersion: 1,
     jsonSource,
-    barangays,
+    barangays: mergeBarangaysByName(barangays),
     activityLog: Array.isArray(source.activityLog) ? source.activityLog.filter((entry) => entry && typeof entry.id === "string").slice(0, 500) : [],
   };
 }
