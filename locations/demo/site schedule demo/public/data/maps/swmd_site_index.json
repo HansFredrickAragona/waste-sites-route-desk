@@ -4,24 +4,24 @@
   "activeSourceCoordinateLocationCount": 655,
   "removedSourceCoordinateLocationCount": 1,
   "barangays": [
-    "A. Bonifacio-Caguioa-Rimando (ABCR)",
-    "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+    "A. Bonifacio-Caguioa-Rimando",
+    "Abanao-Zandueta-Kayong-Chugum-Otek",
     "Alfonso Tabora",
     "Ambiong",
-    "Andres Bonifacio (Lower Bokawkan)",
+    "Andres Bonifacio",
     "Apugan-Loakan",
     "Asin Road",
     "Atok Trail",
-    "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+    "Aurora Hill Proper",
     "Aurora Hill, North Central",
     "Aurora Hill, South Central",
     "Bakakeng Central",
     "Bakakeng North",
-    "Bal-Marcoville (Marcoville)",
+    "Bal-Marcoville",
     "Balsigan",
     "Bayan Park East",
     "Bayan Park Village",
-    "Bayan Park West (Bayan Park, Leonila Hill)",
+    "Bayan Park West",
     "BGH Compound",
     "Brookside",
     "Brookspoint",
@@ -40,13 +40,13 @@
     "Dizon Subdivision",
     "Dominican Hill-Mirador",
     "Dontogan",
-    "DPS Compound",
+    "DPS Area",
     "Engineers' Hill",
     "Fairview Village",
-    "Ferdinand (Happy Homes-Campo Sioco)",
+    "Ferdinand",
     "Fort del Pilar",
     "Gabriela Silang",
-    "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)",
+    "General Emilio F. Aguinaldo",
     "General Luna, Lower",
     "General Luna, Upper",
     "Gibraltar",
@@ -54,13 +54,13 @@
     "Guisad Central",
     "Guisad Sorong",
     "Happy Hollow",
-    "Happy Homes (Happy Homes-Lucban)",
+    "Happy Homes",
     "Harrison-Claudio Carantes",
     "Hillside",
     "Holy Ghost Extension",
     "Holy Ghost Proper",
-    "Honeymoon (Honeymoon-Holy Ghost)",
-    "Imelda R. Marcos (La Salle)",
+    "Honeymoon",
+    "Imelda R. Marcos",
     "Imelda Village",
     "Irisan",
     "Kabayanihan",
@@ -80,21 +80,21 @@
     "Magsaysay Private Road",
     "Magsaysay, Lower",
     "Magsaysay, Upper",
-    "Malcolm Square-Perfecto (Jose Abad Santos)",
+    "Malcolm Square-Perfecto",
     "Manuel A. Roxas",
     "Market Subdivision, Upper",
-    "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+    "Middle Quezon Hill Subdivision",
     "Military Cut-off",
     "Mines View Park",
     "Modern Site, East",
     "Modern Site, West",
-    "MRR-Queen of Peace",
+    "MRR-Queen Of Peace",
     "New Lucban",
     "Outlook Drive",
     "Pacdal",
     "Padre Burgos",
     "Padre Zamora",
-    "Palma-Urbano (CariÃ±o-Palma)",
+    "Palma-Urbano",
     "Phil-Am",
     "Pinget",
     "Pinsao Pilot Project",
@@ -107,7 +107,7 @@
     "Quirino Hill, Lower",
     "Quirino Hill, Middle",
     "Quirino Hill, West",
-    "Quirino-Magsaysay, Upper (Upper QM)",
+    "Quirino-Magsaysay, Upper",
     "Rizal Monument Area",
     "Rock Quarry, Lower",
     "Rock Quarry, Middle",
@@ -126,12 +126,12 @@
     "Santo Tomas School Area",
     "Scout Barrio",
     "Session Road Area",
-    "Slaughter House Area (Santo NiÃ±o Slaughter)",
+    "Slaughter House Area",
     "SLU-SVP Housing Village",
     "South Drive",
     "Teodora Alonzo",
     "Trancoville",
-    "Upper Magsaysay",
+    "Magsaysay, Upper",
     "Victoria Village"
   ],
   "sourceSites": [
@@ -2486,7 +2486,7 @@
       "latitude": 16.399435,
       "longitude": 120.586497,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 4"
@@ -2514,7 +2514,7 @@
       "latitude": 16.399982,
       "longitude": 120.586824,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 2"
@@ -2542,7 +2542,7 @@
       "latitude": 16.40005,
       "longitude": 120.584805,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 3"
@@ -2570,7 +2570,7 @@
       "latitude": 16.400214,
       "longitude": 120.587673,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 1"
@@ -2642,7 +2642,7 @@
       "latitude": 16.400567,
       "longitude": 120.590434,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 6"
@@ -2656,7 +2656,7 @@
       "latitude": 16.400588,
       "longitude": 120.589726,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 5"
@@ -2842,7 +2842,7 @@
       "latitude": 16.402044,
       "longitude": 120.590313,
       "barangays": [
-        "Ferdinand (Happy Homes-Campo Sioco)"
+        "Ferdinand"
       ],
       "siteNames": [
         "Site 1"
@@ -2930,7 +2930,7 @@
       "latitude": 16.402662,
       "longitude": 120.591526,
       "barangays": [
-        "Ferdinand (Happy Homes-Campo Sioco)"
+        "Ferdinand"
       ],
       "siteNames": [
         "Site 2"
@@ -3000,7 +3000,7 @@
       "latitude": 16.403217,
       "longitude": 120.591777,
       "barangays": [
-        "Ferdinand (Happy Homes-Campo Sioco)"
+        "Ferdinand"
       ],
       "siteNames": [
         "Site 3"
@@ -3105,7 +3105,7 @@
       "latitude": 16.403844,
       "longitude": 120.590001,
       "barangays": [
-        "Quirino-Magsaysay, Upper (Upper QM)"
+        "Quirino-Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 3"
@@ -3207,7 +3207,7 @@
       "latitude": 16.405295,
       "longitude": 120.604095,
       "barangays": [
-        "DPS Compound"
+        "DPS Area"
       ],
       "siteNames": [
         "Site 1"
@@ -3237,7 +3237,7 @@
       "latitude": 16.405595,
       "longitude": 120.60393,
       "barangays": [
-        "Bal-Marcoville (Marcoville)"
+        "Bal-Marcoville"
       ],
       "siteNames": [
         "Site 1"
@@ -3283,7 +3283,7 @@
       "latitude": 16.40585,
       "longitude": 120.59108,
       "barangays": [
-        "Quirino-Magsaysay, Upper (Upper QM)"
+        "Quirino-Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 2"
@@ -3447,7 +3447,7 @@
       "latitude": 16.407243,
       "longitude": 120.586977,
       "barangays": [
-        "Quirino-Magsaysay, Upper (Upper QM)"
+        "Quirino-Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 4"
@@ -3794,7 +3794,7 @@
       "latitude": 16.409293,
       "longitude": 120.58997,
       "barangays": [
-        "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)"
+        "General Emilio F. Aguinaldo"
       ],
       "siteNames": [
         "Site 1"
@@ -4482,7 +4482,7 @@
       "latitude": 16.411149,
       "longitude": 120.584918,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 2"
@@ -4718,7 +4718,7 @@
       "latitude": 16.411952,
       "longitude": 120.590187,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 4"
@@ -4792,7 +4792,7 @@
       "latitude": 16.412519,
       "longitude": 120.589142,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 1"
@@ -4896,7 +4896,7 @@
       "latitude": 16.412763,
       "longitude": 120.58886,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 2"
@@ -4912,7 +4912,7 @@
       "latitude": 16.412801,
       "longitude": 120.593432,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 3"
@@ -4954,7 +4954,7 @@
       "latitude": 16.412843,
       "longitude": 120.587307,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 3"
@@ -4984,7 +4984,7 @@
       "latitude": 16.412856,
       "longitude": 120.585654,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 1"
@@ -5044,7 +5044,7 @@
       "latitude": 16.412929,
       "longitude": 120.592496,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 4"
@@ -5156,7 +5156,7 @@
       "latitude": 16.413202,
       "longitude": 120.589451,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 3"
@@ -5200,7 +5200,7 @@
       "latitude": 16.413381,
       "longitude": 120.595087,
       "barangays": [
-        "Malcolm Square-Perfecto (Jose Abad Santos)"
+        "Malcolm Square-Perfecto"
       ],
       "siteNames": [
         "Site 1"
@@ -5230,7 +5230,7 @@
       "latitude": 16.413423,
       "longitude": 120.594675,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 1"
@@ -5359,7 +5359,7 @@
       "latitude": 16.413655,
       "longitude": 120.588113,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 4"
@@ -5517,7 +5517,7 @@
       "latitude": 16.413904,
       "longitude": 120.592962,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 2"
@@ -5767,7 +5767,7 @@
       "latitude": 16.414634,
       "longitude": 120.596181,
       "barangays": [
-        "Malcolm Square-Perfecto (Jose Abad Santos)"
+        "Malcolm Square-Perfecto"
       ],
       "siteNames": [
         "Site 2"
@@ -6113,7 +6113,7 @@
       "latitude": 16.415731,
       "longitude": 120.575037,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 5"
@@ -6169,7 +6169,7 @@
       "latitude": 16.41594,
       "longitude": 120.571809,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 1"
@@ -6185,7 +6185,7 @@
       "latitude": 16.415946,
       "longitude": 120.599502,
       "barangays": [
-        "Honeymoon (Honeymoon-Holy Ghost)"
+        "Honeymoon"
       ],
       "siteNames": [
         "Site 2"
@@ -6243,7 +6243,7 @@
       "latitude": 16.416142,
       "longitude": 120.574279,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 4"
@@ -6375,7 +6375,7 @@
       "latitude": 16.416439,
       "longitude": 120.573222,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 3"
@@ -6533,7 +6533,7 @@
       "latitude": 16.41674,
       "longitude": 120.595316,
       "barangays": [
-        "Upper Magsaysay"
+        "Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 3"
@@ -6547,7 +6547,7 @@
       "latitude": 16.416875,
       "longitude": 120.586154,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 3"
@@ -6633,7 +6633,7 @@
       "latitude": 16.41731,
       "longitude": 120.571851,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 2"
@@ -6801,7 +6801,7 @@
       "latitude": 16.41786,
       "longitude": 120.586632,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 2"
@@ -7005,7 +7005,7 @@
       "latitude": 16.418315,
       "longitude": 120.584684,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 4"
@@ -7151,7 +7151,7 @@
       "latitude": 16.418687,
       "longitude": 120.585901,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 1"
@@ -7297,7 +7297,7 @@
       "latitude": 16.41906,
       "longitude": 120.598779,
       "barangays": [
-        "Honeymoon (Honeymoon-Holy Ghost)"
+        "Honeymoon"
       ],
       "siteNames": [
         "Site 1"
@@ -7357,7 +7357,7 @@
       "latitude": 16.419219,
       "longitude": 120.592186,
       "barangays": [
-        "Honeymoon (Honeymoon-Holy Ghost)"
+        "Honeymoon"
       ],
       "siteNames": [
         "Site 3"
@@ -7479,7 +7479,7 @@
       "latitude": 16.419791,
       "longitude": 120.597443,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 2"
@@ -7521,7 +7521,7 @@
       "latitude": 16.419911,
       "longitude": 120.597603,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 3"
@@ -7653,7 +7653,7 @@
       "latitude": 16.420337,
       "longitude": 120.593627,
       "barangays": [
-        "Slaughter House Area (Santo NiÃ±o Slaughter)"
+        "Slaughter House Area"
       ],
       "siteNames": [
         "Site 1"
@@ -7685,7 +7685,7 @@
       "latitude": 16.42037,
       "longitude": 120.597694,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 4"
@@ -7699,7 +7699,7 @@
       "latitude": 16.42052,
       "longitude": 120.59828,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 5"
@@ -7771,7 +7771,7 @@
       "latitude": 16.420712,
       "longitude": 120.59923,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 1"
@@ -8367,7 +8367,7 @@
       "latitude": 16.423212,
       "longitude": 120.602472,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 3"
@@ -8425,7 +8425,7 @@
       "latitude": 16.423754,
       "longitude": 120.603713,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 4"
@@ -8485,7 +8485,7 @@
       "latitude": 16.424163,
       "longitude": 120.603145,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 1"
@@ -8533,7 +8533,7 @@
       "latitude": 16.424275,
       "longitude": 120.602159,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 2"
@@ -8561,7 +8561,7 @@
       "latitude": 16.424756,
       "longitude": 120.603736,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 5"
@@ -8967,7 +8967,7 @@
       "latitude": 16.42672,
       "longitude": 120.599964,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 1"
@@ -9011,7 +9011,7 @@
       "latitude": 16.427079,
       "longitude": 120.601405,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 4"
@@ -9087,7 +9087,7 @@
       "latitude": 16.427327,
       "longitude": 120.604936,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 2"
@@ -9101,7 +9101,7 @@
       "latitude": 16.42737,
       "longitude": 120.602501,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 3"
@@ -9161,7 +9161,7 @@
       "latitude": 16.427496,
       "longitude": 120.599314,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 9"
@@ -9207,7 +9207,7 @@
       "latitude": 16.427827,
       "longitude": 120.595125,
       "barangays": [
-        "Happy Homes (Happy Homes-Lucban)"
+        "Happy Homes"
       ],
       "siteNames": [
         "Site3"
@@ -9251,7 +9251,7 @@
       "latitude": 16.428063,
       "longitude": 120.599967,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 8"
@@ -9295,7 +9295,7 @@
       "latitude": 16.428441,
       "longitude": 120.601448,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 5"
@@ -9309,7 +9309,7 @@
       "latitude": 16.42857,
       "longitude": 120.594363,
       "barangays": [
-        "Happy Homes (Happy Homes-Lucban)"
+        "Happy Homes"
       ],
       "siteNames": [
         "Site2"
@@ -9341,7 +9341,7 @@
       "latitude": 16.428647,
       "longitude": 120.600569,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 6"
@@ -9369,7 +9369,7 @@
       "latitude": 16.428779,
       "longitude": 120.602651,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 7"
@@ -9511,7 +9511,7 @@
       "latitude": 16.430266,
       "longitude": 120.59633,
       "barangays": [
-        "Happy Homes (Happy Homes-Lucban)"
+        "Happy Homes"
       ],
       "siteNames": [
         "Site1"
@@ -12023,7 +12023,7 @@
       "latitude": 16.399435,
       "longitude": 120.586497,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 4"
@@ -12051,7 +12051,7 @@
       "latitude": 16.399982,
       "longitude": 120.586824,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 2"
@@ -12079,7 +12079,7 @@
       "latitude": 16.40005,
       "longitude": 120.584805,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 3"
@@ -12107,7 +12107,7 @@
       "latitude": 16.400214,
       "longitude": 120.587673,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 1"
@@ -12179,7 +12179,7 @@
       "latitude": 16.400567,
       "longitude": 120.590434,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 6"
@@ -12193,7 +12193,7 @@
       "latitude": 16.400588,
       "longitude": 120.589726,
       "barangays": [
-        "Imelda R. Marcos (La Salle)"
+        "Imelda R. Marcos"
       ],
       "siteNames": [
         "Site 5"
@@ -12379,7 +12379,7 @@
       "latitude": 16.402044,
       "longitude": 120.590313,
       "barangays": [
-        "Ferdinand (Happy Homes-Campo Sioco)"
+        "Ferdinand"
       ],
       "siteNames": [
         "Site 1"
@@ -12467,7 +12467,7 @@
       "latitude": 16.402662,
       "longitude": 120.591526,
       "barangays": [
-        "Ferdinand (Happy Homes-Campo Sioco)"
+        "Ferdinand"
       ],
       "siteNames": [
         "Site 2"
@@ -12537,7 +12537,7 @@
       "latitude": 16.403217,
       "longitude": 120.591777,
       "barangays": [
-        "Ferdinand (Happy Homes-Campo Sioco)"
+        "Ferdinand"
       ],
       "siteNames": [
         "Site 3"
@@ -12642,7 +12642,7 @@
       "latitude": 16.403844,
       "longitude": 120.590001,
       "barangays": [
-        "Quirino-Magsaysay, Upper (Upper QM)"
+        "Quirino-Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 3"
@@ -12744,7 +12744,7 @@
       "latitude": 16.405295,
       "longitude": 120.604095,
       "barangays": [
-        "DPS Compound"
+        "DPS Area"
       ],
       "siteNames": [
         "Site 1"
@@ -12774,7 +12774,7 @@
       "latitude": 16.405595,
       "longitude": 120.60393,
       "barangays": [
-        "Bal-Marcoville (Marcoville)"
+        "Bal-Marcoville"
       ],
       "siteNames": [
         "Site 1"
@@ -12820,7 +12820,7 @@
       "latitude": 16.40585,
       "longitude": 120.59108,
       "barangays": [
-        "Quirino-Magsaysay, Upper (Upper QM)"
+        "Quirino-Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 2"
@@ -12984,7 +12984,7 @@
       "latitude": 16.407243,
       "longitude": 120.586977,
       "barangays": [
-        "Quirino-Magsaysay, Upper (Upper QM)"
+        "Quirino-Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 4"
@@ -13331,7 +13331,7 @@
       "latitude": 16.409293,
       "longitude": 120.58997,
       "barangays": [
-        "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)"
+        "General Emilio F. Aguinaldo"
       ],
       "siteNames": [
         "Site 1"
@@ -14019,7 +14019,7 @@
       "latitude": 16.411149,
       "longitude": 120.584918,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 2"
@@ -14255,7 +14255,7 @@
       "latitude": 16.411952,
       "longitude": 120.590187,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 4"
@@ -14329,7 +14329,7 @@
       "latitude": 16.412519,
       "longitude": 120.589142,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 1"
@@ -14405,7 +14405,7 @@
       "latitude": 16.412763,
       "longitude": 120.58886,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 2"
@@ -14421,7 +14421,7 @@
       "latitude": 16.412801,
       "longitude": 120.593432,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 3"
@@ -14449,7 +14449,7 @@
       "latitude": 16.412843,
       "longitude": 120.587307,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 3"
@@ -14479,7 +14479,7 @@
       "latitude": 16.412856,
       "longitude": 120.585654,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 1"
@@ -14495,7 +14495,7 @@
       "latitude": 16.412929,
       "longitude": 120.592496,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 4"
@@ -14593,7 +14593,7 @@
       "latitude": 16.413202,
       "longitude": 120.589451,
       "barangays": [
-        "Palma-Urbano (CariÃ±o-Palma)"
+        "Palma-Urbano"
       ],
       "siteNames": [
         "Site 3"
@@ -14623,7 +14623,7 @@
       "latitude": 16.413381,
       "longitude": 120.595087,
       "barangays": [
-        "Malcolm Square-Perfecto (Jose Abad Santos)"
+        "Malcolm Square-Perfecto"
       ],
       "siteNames": [
         "Site 1"
@@ -14639,7 +14639,7 @@
       "latitude": 16.413423,
       "longitude": 120.594675,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 1"
@@ -14726,7 +14726,7 @@
       "latitude": 16.413655,
       "longitude": 120.588113,
       "barangays": [
-        "MRR-Queen of Peace"
+        "MRR-Queen Of Peace"
       ],
       "siteNames": [
         "Site 4"
@@ -14800,7 +14800,7 @@
       "latitude": 16.413904,
       "longitude": 120.592962,
       "barangays": [
-        "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)"
+        "Abanao-Zandueta-Kayong-Chugum-Otek"
       ],
       "siteNames": [
         "Site 2"
@@ -15008,7 +15008,7 @@
       "latitude": 16.414634,
       "longitude": 120.596181,
       "barangays": [
-        "Malcolm Square-Perfecto (Jose Abad Santos)"
+        "Malcolm Square-Perfecto"
       ],
       "siteNames": [
         "Site 2"
@@ -15298,7 +15298,7 @@
       "latitude": 16.415731,
       "longitude": 120.575037,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 5"
@@ -15354,7 +15354,7 @@
       "latitude": 16.41594,
       "longitude": 120.571809,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 1"
@@ -15370,7 +15370,7 @@
       "latitude": 16.415946,
       "longitude": 120.599502,
       "barangays": [
-        "Honeymoon (Honeymoon-Holy Ghost)"
+        "Honeymoon"
       ],
       "siteNames": [
         "Site 2"
@@ -15428,7 +15428,7 @@
       "latitude": 16.416142,
       "longitude": 120.574279,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 4"
@@ -15560,7 +15560,7 @@
       "latitude": 16.416439,
       "longitude": 120.573222,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 3"
@@ -15718,7 +15718,7 @@
       "latitude": 16.41674,
       "longitude": 120.595316,
       "barangays": [
-        "Upper Magsaysay"
+        "Magsaysay, Upper"
       ],
       "siteNames": [
         "Site 3"
@@ -15732,7 +15732,7 @@
       "latitude": 16.416875,
       "longitude": 120.586154,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 3"
@@ -15818,7 +15818,7 @@
       "latitude": 16.41731,
       "longitude": 120.571851,
       "barangays": [
-        "Middle Quezon Hill Subdivision (Quezon Hill Middle)"
+        "Middle Quezon Hill Subdivision"
       ],
       "siteNames": [
         "Site 2"
@@ -15972,7 +15972,7 @@
       "latitude": 16.41786,
       "longitude": 120.586632,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 2"
@@ -16162,7 +16162,7 @@
       "latitude": 16.418315,
       "longitude": 120.584684,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 4"
@@ -16308,7 +16308,7 @@
       "latitude": 16.418687,
       "longitude": 120.585901,
       "barangays": [
-        "Andres Bonifacio (Lower Bokawkan)"
+        "Andres Bonifacio"
       ],
       "siteNames": [
         "Site 1"
@@ -16454,7 +16454,7 @@
       "latitude": 16.41906,
       "longitude": 120.598779,
       "barangays": [
-        "Honeymoon (Honeymoon-Holy Ghost)"
+        "Honeymoon"
       ],
       "siteNames": [
         "Site 1"
@@ -16514,7 +16514,7 @@
       "latitude": 16.419219,
       "longitude": 120.592186,
       "barangays": [
-        "Honeymoon (Honeymoon-Holy Ghost)"
+        "Honeymoon"
       ],
       "siteNames": [
         "Site 3"
@@ -16620,7 +16620,7 @@
       "latitude": 16.419791,
       "longitude": 120.597443,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 2"
@@ -16662,7 +16662,7 @@
       "latitude": 16.419911,
       "longitude": 120.597603,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 3"
@@ -16794,7 +16794,7 @@
       "latitude": 16.420337,
       "longitude": 120.593627,
       "barangays": [
-        "Slaughter House Area (Santo NiÃ±o Slaughter)"
+        "Slaughter House Area"
       ],
       "siteNames": [
         "Site 1"
@@ -16826,7 +16826,7 @@
       "latitude": 16.42037,
       "longitude": 120.597694,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 4"
@@ -16840,7 +16840,7 @@
       "latitude": 16.42052,
       "longitude": 120.59828,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 5"
@@ -16912,7 +16912,7 @@
       "latitude": 16.420712,
       "longitude": 120.59923,
       "barangays": [
-        "A. Bonifacio-Caguioa-Rimando (ABCR)"
+        "A. Bonifacio-Caguioa-Rimando"
       ],
       "siteNames": [
         "Site 1"
@@ -17508,7 +17508,7 @@
       "latitude": 16.423212,
       "longitude": 120.602472,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 3"
@@ -17552,7 +17552,7 @@
       "latitude": 16.423754,
       "longitude": 120.603713,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 4"
@@ -17612,7 +17612,7 @@
       "latitude": 16.424163,
       "longitude": 120.603145,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 1"
@@ -17660,7 +17660,7 @@
       "latitude": 16.424275,
       "longitude": 120.602159,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 2"
@@ -17688,7 +17688,7 @@
       "latitude": 16.424756,
       "longitude": 120.603736,
       "barangays": [
-        "Aurora Hill Proper (Malvar-Sgt. Floresca)"
+        "Aurora Hill Proper"
       ],
       "siteNames": [
         "Site 5"
@@ -18094,7 +18094,7 @@
       "latitude": 16.42672,
       "longitude": 120.599964,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 1"
@@ -18138,7 +18138,7 @@
       "latitude": 16.427079,
       "longitude": 120.601405,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 4"
@@ -18214,7 +18214,7 @@
       "latitude": 16.427327,
       "longitude": 120.604936,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 2"
@@ -18228,7 +18228,7 @@
       "latitude": 16.42737,
       "longitude": 120.602501,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 3"
@@ -18288,7 +18288,7 @@
       "latitude": 16.427496,
       "longitude": 120.599314,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 9"
@@ -18334,7 +18334,7 @@
       "latitude": 16.427827,
       "longitude": 120.595125,
       "barangays": [
-        "Happy Homes (Happy Homes-Lucban)"
+        "Happy Homes"
       ],
       "siteNames": [
         "Site3"
@@ -18378,7 +18378,7 @@
       "latitude": 16.428063,
       "longitude": 120.599967,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 8"
@@ -18422,7 +18422,7 @@
       "latitude": 16.428441,
       "longitude": 120.601448,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 5"
@@ -18436,7 +18436,7 @@
       "latitude": 16.42857,
       "longitude": 120.594363,
       "barangays": [
-        "Happy Homes (Happy Homes-Lucban)"
+        "Happy Homes"
       ],
       "siteNames": [
         "Site2"
@@ -18468,7 +18468,7 @@
       "latitude": 16.428647,
       "longitude": 120.600569,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 6"
@@ -18496,7 +18496,7 @@
       "latitude": 16.428779,
       "longitude": 120.602651,
       "barangays": [
-        "Bayan Park West (Bayan Park, Leonila Hill)"
+        "Bayan Park West"
       ],
       "siteNames": [
         "Site 7"
@@ -18638,7 +18638,7 @@
       "latitude": 16.430266,
       "longitude": 120.59633,
       "barangays": [
-        "Happy Homes (Happy Homes-Lucban)"
+        "Happy Homes"
       ],
       "siteNames": [
         "Site1"

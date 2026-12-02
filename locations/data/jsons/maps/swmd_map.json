@@ -1,7 +1,7 @@
 [
   {
     "site_name": "Site 1",
-    "barangay": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+    "barangay": "A. Bonifacio-Caguioa-Rimando",
     "purok": "4 Puroks",
     "remarks": null,
     "latitude": 16.420712,
@@ -9,7 +9,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+    "barangay": "A. Bonifacio-Caguioa-Rimando",
     "purok": null,
     "remarks": null,
     "latitude": 16.419791,
@@ -17,7 +17,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+    "barangay": "A. Bonifacio-Caguioa-Rimando",
     "purok": null,
     "remarks": null,
     "latitude": 16.42037,
@@ -25,7 +25,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+    "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
     "purok": "5 Puroks",
     "remarks": "For Maharlika Building Only",
     "latitude": 16.413423,
@@ -33,7 +33,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+    "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
     "purok": null,
     "remarks": null,
     "latitude": 16.413904,
@@ -89,7 +89,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Andres Bonifacio (Lower Bokawkan)",
+    "barangay": "Andres Bonifacio",
     "purok": "5 Puroks",
     "remarks": null,
     "latitude": 16.418687,
@@ -97,7 +97,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Andres Bonifacio (Lower Bokawkan)",
+    "barangay": "Andres Bonifacio",
     "purok": null,
     "remarks": null,
     "latitude": 16.41786,
@@ -105,7 +105,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Andres Bonifacio (Lower Bokawkan)",
+    "barangay": "Andres Bonifacio",
     "purok": null,
     "remarks": null,
     "latitude": 16.416875,
@@ -113,7 +113,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Andres Bonifacio (Lower Bokawkan)",
+    "barangay": "Andres Bonifacio",
     "purok": null,
     "remarks": null,
     "latitude": 16.418315,
@@ -233,7 +233,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+    "barangay": "Aurora Hill Proper",
     "purok": "3 puroks",
     "remarks": null,
     "latitude": 16.424163,
@@ -241,7 +241,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+    "barangay": "Aurora Hill Proper",
     "purok": null,
     "remarks": "16.4243041,120.6022274",
     "latitude": 16.424275,
@@ -249,7 +249,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+    "barangay": "Aurora Hill Proper",
     "purok": null,
     "remarks": null,
     "latitude": 16.423212,
@@ -257,7 +257,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+    "barangay": "Aurora Hill Proper",
     "purok": null,
     "remarks": null,
     "latitude": 16.423754,
@@ -265,7 +265,7 @@
   },
   {
     "site_name": "Site 5",
-    "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+    "barangay": "Aurora Hill Proper",
     "purok": null,
     "remarks": null,
     "latitude": 16.424756,
@@ -297,7 +297,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+    "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
     "purok": "0 Purok",
     "remarks": null,
     "latitude": 16.413423,
@@ -313,7 +313,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Upper Magsaysay",
+    "barangay": "Magsaysay, Upper",
     "purok": null,
     "remarks": null,
     "latitude": 16.41674,
@@ -665,7 +665,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Bal-Marcoville (Marcoville)",
+    "barangay": "Bal-Marcoville",
     "purok": "4 Puroks",
     "remarks": null,
     "latitude": 16.405595,
@@ -737,7 +737,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.42672,
@@ -745,7 +745,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.427327,
@@ -753,7 +753,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.42737,
@@ -761,7 +761,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.427079,
@@ -769,7 +769,7 @@
   },
   {
     "site_name": "Site 5",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.428441,
@@ -777,7 +777,7 @@
   },
   {
     "site_name": "Site 6",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.428647,
@@ -785,7 +785,7 @@
   },
   {
     "site_name": "Site 7",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.428779,
@@ -793,7 +793,7 @@
   },
   {
     "site_name": "Site 8",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.428063,
@@ -801,7 +801,7 @@
   },
   {
     "site_name": "Site 9",
-    "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+    "barangay": "Bayan Park West",
     "purok": null,
     "remarks": null,
     "latitude": 16.427496,
@@ -1385,7 +1385,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "DPS Compound",
+    "barangay": "DPS Area",
     "purok": "7 Puroks",
     "remarks": null,
     "latitude": 16.405295,
@@ -1457,7 +1457,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Ferdinand (Happy Homes-Campo Sioco)",
+    "barangay": "Ferdinand",
     "purok": "4 Puroks",
     "remarks": null,
     "latitude": 16.402044,
@@ -1465,7 +1465,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Ferdinand (Happy Homes-Campo Sioco)",
+    "barangay": "Ferdinand",
     "purok": null,
     "remarks": null,
     "latitude": 16.402662,
@@ -1473,7 +1473,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Ferdinand (Happy Homes-Campo Sioco)",
+    "barangay": "Ferdinand",
     "purok": null,
     "remarks": null,
     "latitude": 16.403217,
@@ -1513,7 +1513,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "General Emilio F. Aguinaldo (Quirino‑Magsaysay, Lower)",
+    "barangay": "General Emilio F. Aguinaldo",
     "purok": "Purok 1",
     "remarks": null,
     "latitude": 16.409293,
@@ -1929,7 +1929,7 @@
   },
   {
     "site_name": "Site1",
-    "barangay": "Happy Homes (Happy Homes-Lucban)",
+    "barangay": "Happy Homes",
     "purok": "Purok 1",
     "remarks": null,
     "latitude": 16.430266,
@@ -1937,7 +1937,7 @@
   },
   {
     "site_name": "Site2",
-    "barangay": "Happy Homes (Happy Homes-Lucban)",
+    "barangay": "Happy Homes",
     "purok": "Purok 2",
     "remarks": null,
     "latitude": 16.42857,
@@ -1945,7 +1945,7 @@
   },
   {
     "site_name": "Site3",
-    "barangay": "Happy Homes (Happy Homes-Lucban)",
+    "barangay": "Happy Homes",
     "purok": "Purok 3",
     "remarks": "Closed",
     "latitude": 16.427827,
@@ -2057,7 +2057,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Honeymoon (Honeymoon-Holy Ghost)",
+    "barangay": "Honeymoon",
     "purok": "8 Puroks",
     "remarks": null,
     "latitude": 16.41906,
@@ -2065,7 +2065,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Honeymoon (Honeymoon-Holy Ghost)",
+    "barangay": "Honeymoon",
     "purok": null,
     "remarks": "Bonifacio?",
     "latitude": 16.415946,
@@ -2073,7 +2073,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Honeymoon (Honeymoon-Holy Ghost)",
+    "barangay": "Honeymoon",
     "purok": null,
     "remarks": "Padre zamor",
     "latitude": 16.419219,
@@ -2081,7 +2081,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Imelda R. Marcos (La Salle)",
+    "barangay": "Imelda R. Marcos",
     "purok": "5 Puroks",
     "remarks": null,
     "latitude": 16.400214,
@@ -2089,7 +2089,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Imelda R. Marcos (La Salle)",
+    "barangay": "Imelda R. Marcos",
     "purok": null,
     "remarks": null,
     "latitude": 16.399982,
@@ -2097,7 +2097,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Imelda R. Marcos (La Salle)",
+    "barangay": "Imelda R. Marcos",
     "purok": null,
     "remarks": null,
     "latitude": 16.40005,
@@ -2105,7 +2105,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Imelda R. Marcos (La Salle)",
+    "barangay": "Imelda R. Marcos",
     "purok": null,
     "remarks": null,
     "latitude": 16.399435,
@@ -2113,7 +2113,7 @@
   },
   {
     "site_name": "Site 6",
-    "barangay": "Imelda R. Marcos (La Salle)",
+    "barangay": "Imelda R. Marcos",
     "purok": null,
     "remarks": null,
     "latitude": 16.400567,
@@ -3321,7 +3321,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+    "barangay": "Malcolm Square-Perfecto",
     "purok": "Purok 1",
     "remarks": null,
     "latitude": 16.413381,
@@ -3329,7 +3329,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+    "barangay": "Malcolm Square-Perfecto",
     "purok": "Purok 2",
     "remarks": null,
     "latitude": 16.414634,
@@ -3361,7 +3361,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+    "barangay": "Middle Quezon Hill Subdivision",
     "purok": "7 Puroks",
     "remarks": null,
     "latitude": 16.41594,
@@ -3369,7 +3369,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+    "barangay": "Middle Quezon Hill Subdivision",
     "purok": null,
     "remarks": null,
     "latitude": 16.41731,
@@ -3377,7 +3377,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+    "barangay": "Middle Quezon Hill Subdivision",
     "purok": null,
     "remarks": null,
     "latitude": 16.416439,
@@ -3385,7 +3385,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+    "barangay": "Middle Quezon Hill Subdivision",
     "purok": null,
     "remarks": null,
     "latitude": 16.416142,
@@ -3393,7 +3393,7 @@
   },
   {
     "site_name": "Site 5",
-    "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+    "barangay": "Middle Quezon Hill Subdivision",
     "purok": null,
     "remarks": null,
     "latitude": 16.415731,
@@ -3577,7 +3577,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "MRR-Queen of Peace",
+    "barangay": "MRR-Queen Of Peace",
     "purok": "Purok 1",
     "remarks": null,
     "latitude": 16.412856,
@@ -3585,7 +3585,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "MRR-Queen of Peace",
+    "barangay": "MRR-Queen Of Peace",
     "purok": "Purok 2",
     "remarks": null,
     "latitude": 16.411149,
@@ -3593,7 +3593,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "MRR-Queen of Peace",
+    "barangay": "MRR-Queen Of Peace",
     "purok": "Purok 3",
     "remarks": null,
     "latitude": 16.412843,
@@ -3601,7 +3601,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "MRR-Queen of Peace",
+    "barangay": "MRR-Queen Of Peace",
     "purok": "Purok 4",
     "remarks": null,
     "latitude": 16.413655,
@@ -3937,7 +3937,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Palma-Urbano (Cariño-Palma)",
+    "barangay": "Palma-Urbano",
     "purok": "Purok 1",
     "remarks": null,
     "latitude": 16.412519,
@@ -3945,7 +3945,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Palma-Urbano (Cariño-Palma)",
+    "barangay": "Palma-Urbano",
     "purok": "Purok 2",
     "remarks": null,
     "latitude": 16.412763,
@@ -3953,7 +3953,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Palma-Urbano (Cariño-Palma)",
+    "barangay": "Palma-Urbano",
     "purok": "Purok 3",
     "remarks": null,
     "latitude": 16.413202,
@@ -3961,7 +3961,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Palma-Urbano (Cariño-Palma)",
+    "barangay": "Palma-Urbano",
     "purok": "Purok 4",
     "remarks": null,
     "latitude": 16.411952,
@@ -4265,7 +4265,7 @@
   },
   {
     "site_name": "Site 2",
-    "barangay": "Quirino-Magsaysay, Upper (Upper QM)",
+    "barangay": "Quirino-Magsaysay, Upper",
     "purok": "Purok 2",
     "remarks": null,
     "latitude": 16.40585,
@@ -4273,7 +4273,7 @@
   },
   {
     "site_name": "Site 3",
-    "barangay": "Quirino-Magsaysay, Upper (Upper QM)",
+    "barangay": "Quirino-Magsaysay, Upper",
     "purok": "Purok 3",
     "remarks": null,
     "latitude": 16.403844,
@@ -4281,7 +4281,7 @@
   },
   {
     "site_name": "Site 4",
-    "barangay": "Quirino-Magsaysay, Upper (Upper QM)",
+    "barangay": "Quirino-Magsaysay, Upper",
     "purok": "Purok 4",
     "remarks": null,
     "latitude": 16.407243,
@@ -4905,7 +4905,7 @@
   },
   {
     "site_name": "Site 1",
-    "barangay": "Slaughter House Area (Santo Niño Slaughter)",
+    "barangay": "Slaughter House Area",
     "purok": "1 Purok",
     "remarks": null,
     "latitude": 16.420337,

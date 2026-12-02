@@ -6,7 +6,7 @@
         "day": "Monday",
         "area": [
           {
-            "barangay": "Slaughter House Area (Santo NiÃ±o Slaughter)",
+            "barangay": "Slaughter House Area",
             "area_name": "Sto. Niño-Slaughter",
             "sites": [
               {
@@ -116,7 +116,7 @@
             "pick up time": "Sunday 8:00PM - Monday 4:00AM"
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Andres Bonifacio",
             "sites": [
               {
@@ -535,7 +535,7 @@
         "area": [
           {
             "barangay": "Guisad Sorong",
-            "area_name": "Guisad Surong",
+            "area_name": "Guisad Sorong",
             "sites": [
               {
                 "site_name": "Site 1",
@@ -626,7 +626,7 @@
             "pick up time": "Sunday 5:00PM - 8:00AM Wednesday 5:00PM - 8:00AM"
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Andres Bonifacio",
             "sites": [
               {
@@ -1166,7 +1166,7 @@
         "day": "Thursday",
         "area": [
           {
-            "barangay": "Honeymoon (Honeymoon-Holy Ghost)",
+            "barangay": "Honeymoon",
             "area_name": "Honeymoon-Holyghost",
             "sites": [
               {
@@ -1413,7 +1413,7 @@
         "day": "Monday",
         "area": [
           {
-            "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+            "barangay": "Middle Quezon Hill Subdivision",
             "area_name": "Lamug St.-Upper/Middle Quezon Hill",
             "sites": [
               {
@@ -1574,7 +1574,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+            "barangay": "Bayan Park West",
             "area_name": " Leonila Hill",
             "sites": [
               {
@@ -2244,7 +2244,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -2420,7 +2420,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -2490,7 +2490,7 @@
         "day": "Friday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -2572,7 +2572,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -2665,7 +2665,7 @@
         "day": "Saturday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -2747,7 +2747,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -2967,7 +2967,7 @@
             "pick up time": "Monday 4:00AM - 6:00AM"
           },
           {
-            "barangay": "Happy Homes (Happy Homes-Lucban)",
+            "barangay": "Happy Homes",
             "area_name": " Happy Homes-Old Lucban",
             "sites": [
               {
@@ -4621,7 +4621,7 @@
         "day": "Wednesday",
         "area": [
           {
-            "barangay": "Imelda R. Marcos (La Salle)",
+            "barangay": "Imelda R. Marcos",
             "area_name": "Imelda Marcos",
             "sites": [
               {
@@ -6190,7 +6190,7 @@
         "day": "Monday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -6528,7 +6528,7 @@
         "day": "Tuesday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -6847,7 +6847,7 @@
         "day": "Wednesday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -7166,7 +7166,7 @@
         "day": "Thursday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -7552,7 +7552,7 @@
         "day": "Friday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -7994,7 +7994,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -8170,7 +8170,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -8346,7 +8346,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -8522,7 +8522,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -8710,7 +8710,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Andres Bonifacio (Lower Bokawkan)",
+            "barangay": "Andres Bonifacio",
             "area_name": " Lower Bonifacio",
             "sites": [
               {
@@ -8785,7 +8785,7 @@
         "day": "Monday",
         "area": [
           {
-            "barangay": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "barangay": "A. Bonifacio-Caguioa-Rimando",
             "area_name": "Overpass SLU left side to Rimando Bridge",
             "sites": [
               {
@@ -8848,7 +8848,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+            "barangay": "A. Bonifacio-Caguioa-Rimando",
             "area_name": "Overpass SLU left side to Rimando Bridge",
             "sites": [
               {
@@ -9038,7 +9038,7 @@
             "pick up time": "Tuesday 5:00PM - 8:00PM Wednesday 6:00AM - 8:00AM"
           },
           {
-            "barangay": "Palma-Urbano (CariÃ±o-Palma)",
+            "barangay": "Palma-Urbano",
             "area_name": " Palma-Urbano",
             "sites": [
               {
@@ -10674,7 +10674,7 @@
         "day": "Wednesday",
         "area": [
           {
-            "barangay": "Quirino-Magsaysay, Upper (Upper QM)",
+            "barangay": "Quirino-Magsaysay, Upper",
             "area_name": "Upper/Lower QM",
             "sites": [
               {
@@ -10718,7 +10718,7 @@
             "pick up time": "Tuesday 6:00PM - 8:00PM"
           },
           {
-            "barangay": "Quirino-Magsaysay, Upper (Upper QM)",
+            "barangay": "Quirino-Magsaysay, Upper",
             "area_name": "Upper/Lower QM",
             "sites": [
               {
@@ -10730,7 +10730,7 @@
             "pick up time": "Tuesday 6:00PM - 8:00PM"
           },
           {
-            "barangay": "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)",
+            "barangay": "General Emilio F. Aguinaldo",
             "area_name": " GEFA-Aguinaldo",
             "sites": [
               {
@@ -11548,7 +11548,7 @@
         "day": "Saturday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -11867,7 +11867,7 @@
         "day": "Sunday",
         "area": [
           {
-            "barangay": "DPS Compound",
+            "barangay": "DPS Area",
             "area_name": "RIC 1 Military Cut-off",
             "sites": [
               {
@@ -12209,7 +12209,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -12227,7 +12227,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -12292,7 +12292,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -12335,7 +12335,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -12353,7 +12353,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -12418,7 +12418,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -12461,7 +12461,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -12479,7 +12479,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -12544,7 +12544,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -12587,7 +12587,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -12605,7 +12605,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -12670,7 +12670,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -12713,7 +12713,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -12731,7 +12731,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -12796,7 +12796,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -13686,7 +13686,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+            "barangay": "Aurora Hill Proper",
             "area_name": " Rimando Bridge to Aurora Hill (Rimando road) (3am-12nn)",
             "sites": [
               {
@@ -15175,7 +15175,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -15224,7 +15224,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -15273,7 +15273,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -15322,7 +15322,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -15371,7 +15371,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -16033,7 +16033,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Ferdinand (Happy Homes-Campo Sioco)",
+            "barangay": "Ferdinand",
             "area_name": " Ferdinand Brgy. Happy Homes",
             "sites": [
               {
@@ -16434,7 +16434,7 @@
         "day": "Monday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -16516,7 +16516,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -16609,7 +16609,7 @@
         "day": "Tuesday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -16691,7 +16691,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -16784,7 +16784,7 @@
         "day": "Wednesday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -16866,7 +16866,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -16959,7 +16959,7 @@
         "day": "Thursday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -17041,7 +17041,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -17144,7 +17144,7 @@
         "day": "Sunday",
         "area": [
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -17226,7 +17226,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+            "barangay": "Malcolm Square-Perfecto",
             "area_name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
             "sites": [
               {
@@ -19213,7 +19213,7 @@
             "pick up time": "Tuesday"
           },
           {
-            "barangay": "Bal-Marcoville (Marcoville)",
+            "barangay": "Bal-Marcoville",
             "area_name": " Marcoville",
             "sites": [
               {
@@ -19688,7 +19688,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -19936,7 +19936,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -19954,7 +19954,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -20019,7 +20019,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -20062,7 +20062,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Upper Magsaysay",
+            "barangay": "Magsaysay, Upper",
             "area_name": " Upper Magsaysay",
             "sites": [
               {
@@ -20080,7 +20080,7 @@
             "pick up time": "Everyday"
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Maharlika Abanao",
             "sites": [
               {
@@ -20145,7 +20145,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Veniz Hotel",
             "sites": [
               {
@@ -20189,7 +20189,7 @@
             "pick up time": ""
           },
           {
-            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+            "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
             "area_name": " Otek st.",
             "sites": [
               {
@@ -20534,7 +20534,7 @@
             "pick up time": "Tuesday 3:00PM - 4:00PM"
           },
           {
-            "barangay": "MRR-Queen of Peace",
+            "barangay": "MRR-Queen Of Peace",
             "area_name": " Sn Roque Extn.MRR-Queen of Peace",
             "sites": [
               {

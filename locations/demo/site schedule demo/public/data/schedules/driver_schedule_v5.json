@@ -8,7 +8,7 @@
           "name": "Sto. Niño-Slaughter, Lower P. Burgos, Andres Bonifacio,incld. BPI Compd.",
           "details": [
             {
-              "barangay": "Slaughter House Area (Santo NiÃ±o Slaughter)",
+              "barangay": "Slaughter House Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -130,7 +130,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -572,7 +572,7 @@
               ],
               "pick up time": "Friday",
               "source_areas": [
-                "Happy Hallow"
+                "Happy Hollow"
               ]
             }
           ]
@@ -620,7 +620,7 @@
               ],
               "pick up time": "Monday 4:00AM - 6:00AM",
               "source_areas": [
-                "Guisad Surong"
+                "Guisad Sorong"
               ]
             },
             {
@@ -693,7 +693,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -1335,7 +1335,7 @@
           "name": "Honeymoon-Holyghost, Holyghost Ext.",
           "details": [
             {
-              "barangay": "Honeymoon (Honeymoon-Holy Ghost)",
+              "barangay": "Honeymoon",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -1613,7 +1613,7 @@
           "name": "Lamug St.-Upper/Middle Quezon Hill",
           "details": [
             {
-              "barangay": "Middle Quezon Hill Subdivision (Quezon Hill Middle)",
+              "barangay": "Middle Quezon Hill Subdivision",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -1796,7 +1796,7 @@
               ]
             },
             {
-              "barangay": "Bayan Park West (Bayan Park, Leonila Hill)",
+              "barangay": "Bayan Park West",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -2516,7 +2516,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -2719,7 +2719,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -2801,7 +2801,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -2893,7 +2893,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -3001,7 +3001,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -3093,7 +3093,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -3343,7 +3343,7 @@
               ]
             },
             {
-              "barangay": "Happy Homes (Happy Homes-Lucban)",
+              "barangay": "Happy Homes",
               "sites": [
                 {
                   "site_name": "Site1",
@@ -5190,7 +5190,7 @@
           "name": "Imelda Marcos, Phil-am, Sto. Rosario",
           "details": [
             {
-              "barangay": "Imelda R. Marcos (La Salle)",
+              "barangay": "Imelda R. Marcos",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -6998,7 +6998,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA, Salud Mitra",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -7384,7 +7384,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -7748,7 +7748,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -8112,7 +8112,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA, Ma. Basa, Regidor st.",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -8537,7 +8537,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -9042,7 +9042,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -9245,7 +9245,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -9448,7 +9448,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -9651,7 +9651,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -9869,7 +9869,7 @@
               ]
             },
             {
-              "barangay": "Andres Bonifacio (Lower Bokawkan)",
+              "barangay": "Andres Bonifacio",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -9956,7 +9956,7 @@
           "name": "Overpass SLU left side to Rimando Bridge, Kalkalan (Pinget)",
           "details": [
             {
-              "barangay": "A. Bonifacio-Caguioa-Rimando (ABCR)",
+              "barangay": "A. Bonifacio-Caguioa-Rimando",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -10229,7 +10229,7 @@
               ]
             },
             {
-              "barangay": "Palma-Urbano (CariÃ±o-Palma)",
+              "barangay": "Palma-Urbano",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -11986,7 +11986,7 @@
           "name": "Upper/Lower QM, GEFA-Aguinaldo",
           "details": [
             {
-              "barangay": "Quirino-Magsaysay, Upper (Upper QM)",
+              "barangay": "Quirino-Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -12041,7 +12041,7 @@
               ]
             },
             {
-              "barangay": "General Emilio F. Aguinaldo (Quirinoâ€‘Magsaysay, Lower)",
+              "barangay": "General Emilio F. Aguinaldo",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -12903,7 +12903,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -13267,7 +13267,7 @@
           "name": "RIC 1 Military Cut-off, BGH Hospital, Leonard Wood rd., Teacher's Camp, Pacdal Circle, YMCA",
           "details": [
             {
-              "barangay": "DPS Compound",
+              "barangay": "DPS Area",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -13657,7 +13657,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -13674,11 +13674,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -13796,7 +13796,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -13813,11 +13813,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -13935,7 +13935,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -13952,11 +13952,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -14074,7 +14074,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -14091,11 +14091,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -14213,7 +14213,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -14230,11 +14230,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -15273,7 +15273,7 @@
               ]
             },
             {
-              "barangay": "Aurora Hill Proper (Malvar-Sgt. Floresca)",
+              "barangay": "Aurora Hill Proper",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -16906,7 +16906,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -16965,7 +16965,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -17024,7 +17024,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -17083,7 +17083,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -17142,7 +17142,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -17872,7 +17872,7 @@
               ]
             },
             {
-              "barangay": "Ferdinand (Happy Homes-Campo Sioco)",
+              "barangay": "Ferdinand",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -18286,7 +18286,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -18378,7 +18378,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -18486,7 +18486,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -18578,7 +18578,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -18686,7 +18686,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -18778,7 +18778,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -18886,7 +18886,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -18978,7 +18978,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -19102,7 +19102,7 @@
           "name": "Market 1 (Magsaysay, Abanao, Kayang Hilltop, Baguio Central School, Lower Mabini Calderon, Upper Session rd., North Drive, Km.0, Igorot Park",
           "details": [
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -19194,7 +19194,7 @@
               ]
             },
             {
-              "barangay": "Malcolm Square-Perfecto (Jose Abad Santos)",
+              "barangay": "Malcolm Square-Perfecto",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -21262,7 +21262,7 @@
               ]
             },
             {
-              "barangay": "Bal-Marcoville (Marcoville)",
+              "barangay": "Bal-Marcoville",
               "sites": [
                 {
                   "site_name": "Site 1",
@@ -21766,7 +21766,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -22062,7 +22062,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -22079,11 +22079,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -22201,7 +22201,7 @@
               ]
             },
             {
-              "barangay": "Upper Magsaysay",
+              "barangay": "Magsaysay, Upper",
               "sites": [
                 {
                   "site_name": "Site 3",
@@ -22218,11 +22218,11 @@
               ],
               "pick up time": "Everyday",
               "source_areas": [
-                "Upper Magsaysay"
+                "Magsaysay, Upper"
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [
                 {
                   "site_name": "Site 2",
@@ -22341,7 +22341,7 @@
               ]
             },
             {
-              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek (AZKCO)",
+              "barangay": "Abanao-Zandueta-Kayong-Chugum-Otek",
               "sites": [],
               "pick up time": "",
               "source_areas": [
@@ -22738,7 +22738,7 @@
               ]
             },
             {
-              "barangay": "MRR-Queen of Peace",
+              "barangay": "MRR-Queen Of Peace",
               "sites": [
                 {
                   "site_name": "Site 1",
