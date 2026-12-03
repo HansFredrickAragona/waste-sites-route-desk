@@ -1745,13 +1745,17 @@ body {
 .site-record-number { font-size: var(--review-body); }
 
 /* --- Confirmation controls --------------------------------------- */
-.confirmation-copy { white-space: normal; }
-.confirmation-copy strong,
-.site-review-confirmation .confirmation-copy strong { font-size: 14px; }
-.confirmation-copy small,
-.site-review-confirmation .confirmation-copy small { font-size: 12px; }
-.confirmation-control,
-.site-review-confirmation { min-height: 56px; }
+/* The barangay-level "Not yet confirmed" toggle keeps its original
+   compact size (9px/8px, 47px). Only the site and firing-line toggles
+   use the readable scale. */
+.site-review-confirmation,
+.line-review-confirmation { min-height: 56px; }
+.site-review-confirmation .confirmation-copy,
+.line-review-confirmation .confirmation-copy { white-space: normal; }
+.site-review-confirmation .confirmation-copy strong,
+.line-review-confirmation .confirmation-copy strong { font-size: 14px; }
+.site-review-confirmation .confirmation-copy small,
+.line-review-confirmation .confirmation-copy small { font-size: 12px; }
 
 /* --- Review buttons ---------------------------------------------- */
 .small-action,
