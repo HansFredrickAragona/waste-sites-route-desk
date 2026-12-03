@@ -1,5 +1,13 @@
 # DEVELOPMENT CONTINUATION
 
+## Review UI typography scale — 2026-12-03
+
+- Owner reported the Barangay Sites review UI was still too small: Barangay details and confirmation needed 150% browser zoom, firing-line text stayed tiny, pin entry needed a slight bump, and pin vs firing-line sizes did not match. Assessment found the base `.field-label`/input styles were 8–9px, and the previous uncommitted "readability floor" block missed the actual inputs (Barangay details 9–10px, firing-line editor inputs 9px, firing-line node/draw panels 8–10px) while higher-specificity pin/detail rules overrode parts of it.
+- Replaced that block in `locations/demo/barangay sites demo/src/styles/global.css` with one scoped scale: input text 14px desktop, field labels 13px, body/values 13px, meta/eyebrow/helper 12px, section headings 15px. Covers Barangay details dialog, confirmation contact dialog, pin editor and pin details, firing-line editor/list/node/draw panels, the confirmed-report editors (which reuse the pin/line editors), map tooltips (13px) and pin numbers (11px), and the barangay overview card.
+- Owner asked to preserve the barangay-level "Not yet confirmed" toggle at its original compact size. Left that control at 9px/8px, 47px and nowrap; only the site (`site-review-confirmation`) and firing-line (`line-review-confirmation`) toggles use the larger 14px/12px, 56px scale.
+- Phones keep 16px inputs at ≤720px; added the missing 16px floor for the Barangay details and confirmation dialogs so iOS does not auto-zoom. Map labels still do not grow with Leaflet map zoom (only browser zoom) — that remains separate behavior, not a CSS size bug.
+- Checked: `npm run build` passed with the existing >500 kB chunk advisory. Browser rendering and interaction were not verified. Local only; no commit, push or deployment.
+
 ## Official PSGC barangay names applied — 2026-12-02
 
 - Extracted the official Baguio names from PSGC Q3 2026 through the `yng-me/psgc` package data and saved `locations/data/jsons/barangays/baguio_barangays_psgc_q3_2026.json`. PSGC lists **129** barangays; the site records and outreach roster contain **128**, and `Bagong Lipunan` has no site or roster row. The extract records that difference explicitly.
