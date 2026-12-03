@@ -1634,3 +1634,174 @@ body {
 .line-manager-panel--collapsed { flex-grow: 0; padding-bottom: 12px; }
 .line-manager-panel--collapsed .tools-heading { margin-bottom: 0; }
 .barangay-map-layout--editing .line-content-size-transition:not(.card-size-transition--collapsed) { height: auto !important; overflow: visible; transition: opacity .2s ease; }
+
+/* ------------------------------------------------------------------
+   Review typography scale (2026-12-03)
+   One scale for Barangay details, confirmation, pins, firing lines,
+   the confirmed-report editors, and the barangay overview card.
+   Desktop: input 14px · label 13px · body 13px · meta 12px.
+   Phones keep 16px inputs so iOS does not auto-zoom on focus.
+   ------------------------------------------------------------------ */
+:root {
+  --review-input: 14px;
+  --review-label: 13px;
+  --review-body: 13px;
+  --review-meta: 12px;
+  --review-heading: 15px;
+}
+
+/* --- Field labels ------------------------------------------------- */
+.details-form .field-label,
+.pin-editor-form .field-label,
+.line-editor .field-label,
+.confirmation-contact-form > .field-label,
+.confirmation-contact-fields .field-label,
+.pin-editor-form .schedule-day-picker,
+.line-editor .schedule-day-picker,
+.street-view-input-label { font-size: var(--review-label); }
+
+/* --- Input text (desktop) ---------------------------------------- */
+@media (min-width: 721px) {
+  .details-form .field-label input,
+  .details-form .field-label select,
+  .details-form .field-label textarea,
+  .pin-editor-form .field-label input,
+  .pin-editor-form .field-label select,
+  .pin-editor-form .field-label textarea,
+  .line-editor .field-label input,
+  .line-editor .field-label select,
+  .line-editor .field-label textarea,
+  .confirmation-contact-fields .field-label input,
+  .confirmation-contact-form > .field-label input,
+  .pin-editor-form .schedule-day-picker select,
+  .line-editor .schedule-day-picker select,
+  .pin-editor-form .schedule-time-text-label input,
+  .line-editor .schedule-time-text-label input,
+  .pin-editor-form .schedule-time-period-label select,
+  .line-editor .schedule-time-period-label select,
+  .line-purok-entry input,
+  .street-view-handoff textarea { font-size: var(--review-input); }
+}
+
+/* --- Helper, eyebrow, and meta text ------------------------------ */
+.details-form .field-label small,
+.pin-editor-context,
+.pin-editor-header .eyebrow,
+.pin-editor-section-heading > span,
+.editor-topline .eyebrow,
+.source-aliases,
+.pin-detail-topline .eyebrow,
+.line-detail-topline .eyebrow,
+.pin-detail-list dt,
+.pin-detail-list code,
+.pin-confirmation-details dt,
+.pin-selection-prompt p,
+.line-empty-state strong,
+.line-empty-state p,
+.line-review-note,
+.sample-line-note,
+.demo-badge,
+.line-node-summary small,
+.line-purok-empty,
+.firing-line-select small,
+.firing-feature-select small,
+.firing-feature-undefined-label small,
+.firing-line-node-panel .eyebrow,
+.firing-line-node-panel > p,
+.firing-line-node-coordinates dt,
+.firing-line-draw-heading .eyebrow,
+.firing-line-draw-panel > p,
+.firing-line-draw-meta,
+.firing-line-street-view-link,
+.line-node-context-menu p,
+.field-help,
+.coordinate-help,
+.confirmation-contact-intro,
+.tool-instruction,
+.imagery-note,
+.source-match-note,
+.inline-save-status,
+.site-record-copy small,
+.site-list-empty,
+.site-search input,
+.tools-heading h2 span { font-size: var(--review-meta); }
+
+/* --- Values, body copy, and sub-headings ------------------------- */
+.line-editor h3,
+.line-detail-card h3,
+.pin-detail-card h3,
+.pin-editor-section-heading h3,
+.pin-editor-section-heading h4,
+.firing-line-node-panel h4 { font-size: var(--review-heading); }
+
+.pin-detail-list dd,
+.firing-line-node-coordinates dd,
+.pin-confirmation-details dd,
+.firing-line-select strong,
+.firing-feature-select strong,
+.firing-feature-undefined-label strong,
+.line-node-summary strong,
+.line-purok-list li,
+.site-record-number { font-size: var(--review-body); }
+
+/* --- Confirmation controls --------------------------------------- */
+.confirmation-copy { white-space: normal; }
+.confirmation-copy strong,
+.site-review-confirmation .confirmation-copy strong { font-size: 14px; }
+.confirmation-copy small,
+.site-review-confirmation .confirmation-copy small { font-size: 12px; }
+.confirmation-control,
+.site-review-confirmation { min-height: 56px; }
+
+/* --- Review buttons ---------------------------------------------- */
+.small-action,
+.small-quiet { font-size: 11px; }
+.quiet-small-button,
+.primary-small-button,
+.danger-text-button,
+.line-edit-button,
+.confirmation-contact-edit,
+.firing-line-actions .danger-text-button { font-size: 12px; }
+
+/* --- Map labels --------------------------------------------------- */
+.leaflet-tooltip { font-size: 13px; }
+.barangay-pin span,
+.site-marker span { font-size: 11px; }
+
+/* --- Barangay overview card -------------------------------------- */
+.barangays-overview-card-heading .eyebrow,
+.barangays-overview-status,
+.barangays-overview-details dt,
+.barangays-overview-notes strong,
+.barangays-overview-group-list small,
+.barangays-overview-group-records small,
+.barangays-overview-unplaced h2 span,
+.barangays-overview-unplaced p,
+.barangays-overview-unplaced-list small { font-size: var(--review-meta); }
+.barangays-overview-card-location,
+.barangays-overview-details dd,
+.barangays-overview-notes,
+.barangays-overview-group-list strong,
+.barangays-overview-group-records,
+.barangays-overview-unplaced-list strong { font-size: var(--review-body); }
+.barangays-overview-stats span,
+.barangays-overview-note,
+.barangay-row-name strong,
+.barangay-row-name small,
+.barangay-site-count small,
+.barangay-summary-strip small,
+.details-barangay-name span { font-size: var(--review-meta); }
+.details-barangay-name strong { font-size: var(--review-body); }
+.barangay-summary-strip strong { font-size: 17px; }
+
+/* --- Phone input floor (prevent iOS focus zoom) ------------------- */
+@media (max-width: 720px) {
+  .details-form .field-label input,
+  .details-form .field-label select,
+  .details-form .field-label textarea,
+  .confirmation-contact-fields .field-label input,
+  .confirmation-contact-form > .field-label input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
