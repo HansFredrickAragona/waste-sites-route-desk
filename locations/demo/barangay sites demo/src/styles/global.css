@@ -442,7 +442,9 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid #87bea4; outlin
 .barangays-overview-stats span { display: flex; align-items: baseline; gap: 5px; min-height: 33px; padding: 7px 11px; border: 1px solid #e0e8e1; border-radius: 8px; background: #fff; color: #7f8d84; font-size: 9px; }
 .barangays-overview-stats strong { color: #315c41; font: 800 13px "Manrope", sans-serif; }
 .barangays-overview-note { margin: 0 0 10px; color: #79877e; font-size: 9px; line-height: 1.45; }
-.barangays-overview-map-frame { position: relative; height: min(70vh, 720px); min-height: 460px; overflow: hidden; border: 1px solid #dfe7df; border-radius: 13px; background: #e5ece5; box-shadow: 0 6px 20px #1d372308; }
+.barangays-overview-map-frame { position: relative; isolation: isolate; height: min(70vh, 720px); min-height: 460px; overflow: hidden; border: 1px solid #dfe7df; border-radius: 13px; background: #e5ece5; box-shadow: 0 6px 20px #1d372308; }
+.barangays-overview-map-controls { position: absolute; z-index: 900; top: 14px; right: 14px; display: grid; gap: 8px; }
+.barangays-overview-map-controls .map-recenter-button { position: static; inset: auto; }
 .barangays-overview-map { width: 100%; height: 100%; background: #e5ece5; }
 .barangay-overview-marker-shell { border: 0; background: transparent; }
 .barangays-overview-marker { position: relative; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 auto; border: 2px solid #fff; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); color: #fff; background: #c48b36; box-shadow: 0 2px 6px #2033296b; transition: transform .12s ease, background .12s ease; }
