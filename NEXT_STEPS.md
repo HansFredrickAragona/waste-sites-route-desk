@@ -1,5 +1,33 @@
 # DEVELOPMENT CONTINUATION
 
+## Barangay overview groups and Baguio map bounds - 2026-12-04
+
+- Removed draft proximity clusters from the whole-barangay overview map and replaced them with three overlapping groups: Bida Barangays (the existing unassigned label), Confirmed, and Unconfirmed. The group chips, dropdown, summary card, marker/polygon colors, dimming, and tooltips now use these categories. Bida barangays also count under Confirmed or Unconfirmed; this is stated in the panel and map note.
+- Added `barangayGroups.js`, `BarangayGroupPanel.jsx`, and `BarangayGroupSummaryCard.jsx`. The old cluster data/components remain on disk but are no longer imported by the overview. No barangay records, coordinates, confirmation state, or review history were changed.
+- Added an approximate Baguio City viewport limit to all Leaflet maps in the Barangay Sites app (overview and selected-barangay map) and the driver/site schedule demo: `maxBounds` over roughly 16.34-16.47 N, 120.52-120.67 E, `maxBoundsViscosity: 1`, and `minZoom: 13`. This is a pan/zoom limit, not an official Baguio boundary polygon; mapped sites fall inside it.
+- Removed the plus/minus zoom controls (`zoomControl={false}`) from the overview map, selected-barangay map, and schedule map. Scroll/pinch and the existing recenter buttons remain.
+- Grouped the overview map's recenter/find-pin buttons in a positioned `.barangays-overview-map-controls` overlay inside the map frame, matching the selected-barangay map's placement. Fixed the remaining overlap by giving the overview map frame its own stacking context (`isolation: isolate`) and keeping the controls below the sticky header, so scrolling the map under the header no longer leaves the buttons floating outside the card.
+- Checked: Barangay Sites build passed with the existing >500 kB advisory; schedule demo build passed with its existing >500 kB advisory; confirmed-report and schedule tests passed 14/14. Browser map pan/zoom and group interaction were not verified. Local only; no commit, push, or deployment.
+
+## Confirmed Report search and firing-line filter - 2026-12-04
+
+- Added a toolbar to the Confirmed Report summary tab in the Barangay Sites app. The "Confirmed barangays" dashboard metric already opens this tab; the toolbar now places a barangay name search and a Firing Lines filter (All / Yes / No) on the left, with "Export as" on the right. The search uses a placeholder only, and the filter label is inline with its dropdown.
+- Search matches barangay names case-insensitively. The firing-line filter uses the barangay's saved `firingLines` array: Yes keeps barangays with at least one saved line, No keeps barangays with none. Filters apply only to the summary list and do not reduce the header total or the exported workbook/GeoJSON, which still cover every confirmed barangay.
+- Empty filtered results show a distinct "No confirmed barangays match your search or filter" message. Detail rows, edit menus, and the Back to Summary selection continue to work against the filtered list.
+- Added `ConfirmedReportFilters.jsx` and toolbar/filter styles in `confirmedReport.css`. Checked: `npm run build` passed with the existing >500 kB chunk advisory, and `npm run test:schedules` passed 10/10. Browser search/filter interaction was not verified. Local only; no commit, push, or deployment.
+
+## Unconfirmed barangays dashboard card - 2026-12-04
+
+- Replaced the dashboard's "Review changes" metric card with "Unconfirmed barangays". It counts barangays whose confirmation status is false and, like "Confirmed barangays", opens its own dashboard tab with the matching list.
+- The Unconfirmed barangays tab lists each unconfirmed barangay with its collection-site count, purok count, and "Needs review" label; selecting a row opens that barangay. When none remain it shows "All barangays are confirmed." Review history remains available through the existing activity-log control in the header.
+- Updated the Unconfirmed barangays tab to mirror the Confirmed Report: selecting a barangay now shows its own breakdown table (pick-up points and firing lines) with Back to Unconfirmed and Open Map actions, instead of jumping straight to the map. Shared the row-building logic through `barangayBreakdown` in `confirmedReport.js` and added `UnconfirmedReport.jsx`.
+- Checked with the Confirmed Report toolbar build: `npm run build` passed with the existing >500 kB chunk advisory. Browser interaction was not verified. Local only; no commit, push, or deployment.
+
+## Barangay map action height - 2026-12-04
+
+- Matched the "Update barangay details" button in the barangay map header to the height of the "Not yet confirmed" confirmation toggle. Scoped the change to `.barangay-review-actions > .secondary-action` with a 47px minimum height, matching the confirmation control, without changing other secondary buttons.
+- Checked: `npm run build` passed with the existing >500 kB chunk advisory. Browser rendering was not verified. Local only; no commit, push, or deployment.
+
 ## Review UI typography scale — 2026-12-03
 
 - Owner reported the Barangay Sites review UI was still too small: Barangay details and confirmation needed 150% browser zoom, firing-line text stayed tiny, pin entry needed a slight bump, and pin vs firing-line sizes did not match. Assessment found the base `.field-label`/input styles were 8–9px, and the previous uncommitted "readability floor" block missed the actual inputs (Barangay details 9–10px, firing-line editor inputs 9px, firing-line node/draw panels 8–10px) while higher-specificity pin/detail rules overrode parts of it.

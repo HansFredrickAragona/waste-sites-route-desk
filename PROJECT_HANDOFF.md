@@ -1,5 +1,11 @@
 # PROJECT HANDOFF
 
+## Barangay map groups and city map bounds - 2026-12-04
+
+Owner directed removing draft proximity clusters from the whole-barangay overview map. The map now uses three overlapping categories: **Bida Barangays** (the existing label for barangays without a draft-cluster assignment), **Confirmed**, and **Unconfirmed**. Bida barangays are also counted under Confirmed or Unconfirmed where applicable. The cluster chips/dropdown, cluster-colored markers/polygons, and cluster summary language are replaced by group equivalents (`BarangayGroupPanel`, `BarangayGroupSummaryCard`, `barangayGroups.js`). The old cluster data and components remain in the repository but are no longer used by the overview; no source records or confirmation state changed.
+
+All Leaflet maps in the Barangay Sites app and the driver/site schedule demo are clamped to an approximate Baguio City viewport (`maxBounds`, `maxBoundsViscosity: 1`, `minZoom: 13`) so users cannot pan or zoom far outside the city. This is a viewport limit, not an official administrative boundary layer. The bounding box contains the mapped site records. The default Leaflet plus/minus zoom controls are removed; scroll/pinch zoom and recenter buttons remain. Builds and targeted tests passed; browser pan/zoom behavior is not yet verified.
+
 ## Official PSGC barangay names applied — 2026-12-02
 
 Owner directed using the PSGC source at `https://yng-me.github.io/psgc/` to establish final barangay names, extract them to a separate JSON, and update all systems in place. The official Q3 2026 table was read from the package's bundled data and saved as **locations/data/jsons/barangays/baguio_barangays_psgc_q3_2026.json** (129 names). The mapping used is **locations/data/jsons/barangays/barangay_name_mapping.json**.
