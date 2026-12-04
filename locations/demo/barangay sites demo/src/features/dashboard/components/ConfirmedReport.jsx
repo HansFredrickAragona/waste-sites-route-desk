@@ -1,9 +1,10 @@
 import { downloadBlob } from "../../../shared/utils/downloadBlob.js";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { confirmedGeoJson, confirmedReport, detailColumns, summaryColumns } from "../confirmedReport.js";
 import { downloadConfirmedWorkbook } from "../confirmedWorkbook.js";
 import { DashboardDetailPage } from "./DashboardDetailPage.jsx";
 import { ConfirmedReportEditor } from "./ConfirmedReportEditor.jsx";
+import { ConfirmedReportFilters } from "./ConfirmedReportFilters.jsx";
 import { GeoJsonExportPreview } from "./GeoJsonExportPreview.jsx";
 
 function ConfirmedReport({ report, selected, onSelect, onOpenMap, canEdit, commitPinDraft, commitLineDraft }) {
@@ -16,6 +17,19 @@ function ConfirmedReport({ report, selected, onSelect, onOpenMap, canEdit, commi
   const menu = useRef(null);
   const menuTarget = useRef(null);
   const [editing, setEditing] = useState(null);
+  const [search, setSearch] = useState("");
+  const [firingLine, setFiringLine] = useState("all");
+
+  const visibleReport = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return report.filter(({ barangay }) => {
+      if (term && !barangay.name.toLowerCase().includes(term)) return false;
+      const hasFiringLines = barangay.firingLines.length > 0;
+      if (firingLine === "with" && !hasFiringLines) return false;
+      if (firingLine === "without" && hasFiringLines) return false;
+      return true;
+    });
+  }, [report, search, firingLine]);
 
   function openEditMenu(event, target) {
     event.preventDefault();
@@ -102,26 +116,39 @@ function ConfirmedReport({ report, selected, onSelect, onOpenMap, canEdit, commi
   }
 
   const columns = selected ? detailColumns : summaryColumns;
-  const rows = selected ? selected.details : report.map(({ summary }) => summary);
+  const rows = selected ? selected.details : visibleReport.map(({ summary }) => summary);
+  const emptyMessage = selected
+    ? "No pick-up points or firing lines recorded."
+    : report.length
+      ? "No confirmed barangays match your search or filter."
+      : "No barangays have been confirmed yet.";
 
   return (
     <>
       <div className="confirmed-report">
-        <div className={selected ? "confirmed-report-actions" : "confirmed-report-actions confirmed-report-exports"}>
+        <div className={selected ? "confirmed-report-actions" : "confirmed-report-actions confirmed-report-toolbar"}>
           {selected ? <>
             <button type="button" onClick={() => onSelect(null)}>‹ Back to Summary</button>
             <button type="button" onClick={() => onOpenMap(selected.barangay)}>Open Map</button>
-          </> : <details className="confirmed-report-export-menu" ref={exportMenu}>
-            <summary>Export as</summary>
-            <div className="confirmed-report-export-options" role="group" aria-label="Confirmed report export options">
-            <button type="button" onClick={exportAll} disabled={exporting || !report.length}>
-              {exporting ? "Preparing workbook…" : "Export all (.xlsx)"}
-            </button>
-            <button type="button" onClick={exportGeoJson} disabled={!report.length}>
-              Export GeoJSON
-            </button>
-            </div>
-          </details>}
+          </> : <>
+            <ConfirmedReportFilters
+              search={search}
+              onSearchChange={setSearch}
+              firingLine={firingLine}
+              onFiringLineChange={setFiringLine}
+            />
+            <details className="confirmed-report-export-menu" ref={exportMenu}>
+              <summary>Export as</summary>
+              <div className="confirmed-report-export-options" role="group" aria-label="Confirmed report export options">
+              <button type="button" onClick={exportAll} disabled={exporting || !report.length}>
+                {exporting ? "Preparing workbook…" : "Export all (.xlsx)"}
+              </button>
+              <button type="button" onClick={exportGeoJson} disabled={!report.length}>
+                Export GeoJSON
+              </button>
+              </div>
+            </details>
+          </>}
         </div>
         {error && <p role="alert">{error}</p>}
         {rows.length ? (
@@ -134,10 +161,10 @@ function ConfirmedReport({ report, selected, onSelect, onOpenMap, canEdit, commi
                 const target = selected?.detailTargets[index];
                 function activate(event) {
                   if (target) openEditor(target, event.currentTarget.closest("tr").querySelector("button"));
-                  else openDetails(report[index].barangay.id);
+                  else openDetails(visibleReport[index].barangay.id);
                 }
                 return (
-                  <tr key={target ? `${target.kind}:${target.item.id}` : report[index].barangay.id}
+                  <tr key={target ? `${target.kind}:${target.item.id}` : visibleReport[index].barangay.id}
                     onClick={activate}
                     onContextMenu={target ? (event) => openEditMenu(event, target) : undefined}>
                     <th scope="row">
@@ -152,7 +179,7 @@ function ConfirmedReport({ report, selected, onSelect, onOpenMap, canEdit, commi
               })}</tbody>
             </table>
           </div>
-        ) : <p className="kpi-detail-empty">{selected ? "No pick-up points or firing lines recorded." : "No barangays have been confirmed yet."}</p>}
+        ) : <p className="kpi-detail-empty">{emptyMessage}</p>}
         <div className="confirmed-report-edit-menu" ref={menu} popover="auto">
           <button type="button" onClick={() => {
             const { target, trigger } = menuTarget.current;

@@ -25,7 +25,7 @@ export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, a
         <MetricCard tone="green" label="Barangays" value={barangays.length} compact onClick={() => onOpenKpi("dashboard-barangays", "Barangays")} />
         <MetricCard tone="orange" label="Collection sites" value={siteCount} compact onClick={() => onOpenKpi("dashboard-sites", "Collection sites")} />
         <MetricCard tone="violet" label="Confirmed barangays" value={confirmedCount} compact onClick={() => onOpenKpi("confirmed-report", "Confirmed Report")} />
-        <MetricCard tone="teal" label="Review changes" value={activityLog.length} compact onClick={() => onOpenKpi("dashboard-changes", "Review changes")} />
+        <MetricCard tone="teal" label="Unconfirmed barangays" value={barangays.length - confirmedCount} compact onClick={() => onOpenKpi("unconfirmed-barangays", "Unconfirmed barangays")} />
       </div>
 
       <section className="dashboard-coverage-panel" aria-labelledby="coverage-title">

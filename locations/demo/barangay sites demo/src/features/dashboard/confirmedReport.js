@@ -17,6 +17,29 @@ function activePoints(barangay) {
   return barangay.pins.filter(({ sourceStatus }) => sourceStatus !== "removed");
 }
 
+export function barangayBreakdown(barangay) {
+  const points = activePoints(barangay);
+  const lines = barangay.firingLines;
+  const details = [
+    ...points.map((point) => detailRow(point, "Pick-up point", point.purok, point.googleMapsUrl ||
+      (point.latitude != null && point.longitude != null ? `${point.latitude}, ${point.longitude}` : ""))),
+    ...lines.map((line) => detailRow(line, "Firing line", line.puroks?.join(", "), line.coordinates?.map((point) => point.join(", ")).join("\n"))),
+  ];
+  const schedules = (column) => [...new Set(details.map((row) => row[column]).filter(Boolean))].join("\n");
+  const updated = Date.parse(barangay.updatedAt) || 0;
+  return {
+    barangay, details, updated,
+    detailTargets: [
+      ...points.map((item) => ({ kind: "pin", item })),
+      ...lines.map((item) => ({ kind: "line", item })),
+    ],
+    summary: [
+      barangay.name, schedules(3), schedules(4), lines.length, points.length,
+      new Set(barangay.puroks).size, updated ? dateFormat.format(updated) : "",
+    ],
+  };
+}
+
 export function confirmedReport(barangays, activityLog) {
   const updates = new Map();
   for (const { barangayId, timestamp } of activityLog) {
@@ -25,25 +48,12 @@ export function confirmedReport(barangays, activityLog) {
   }
 
   return barangays.filter(({ confirmed }) => confirmed).map((barangay) => {
-    const points = activePoints(barangay);
-    const lines = barangay.firingLines;
-    const details = [
-      ...points.map((point) => detailRow(point, "Pick-up point", point.purok, point.googleMapsUrl ||
-        (point.latitude != null && point.longitude != null ? `${point.latitude}, ${point.longitude}` : ""))),
-      ...lines.map((line) => detailRow(line, "Firing line", line.puroks?.join(", "), line.coordinates?.map((point) => point.join(", ")).join("\n"))),
-    ];
-    const schedules = (column) => [...new Set(details.map((row) => row[column]).filter(Boolean))].join("\n");
-    const updated = Math.max(Date.parse(barangay.updatedAt) || 0, updates.get(barangay.id) ?? 0);
+    const entry = barangayBreakdown(barangay);
+    const updated = Math.max(entry.updated, updates.get(barangay.id) ?? 0);
     return {
-      barangay, details, updated,
-      detailTargets: [
-        ...points.map((item) => ({ kind: "pin", item })),
-        ...lines.map((item) => ({ kind: "line", item })),
-      ],
-      summary: [
-        barangay.name, schedules(3), schedules(4), lines.length, points.length,
-        new Set(barangay.puroks).size, updated ? dateFormat.format(updated) : "",
-      ],
+      ...entry,
+      updated,
+      summary: [...entry.summary.slice(0, 6), updated ? dateFormat.format(updated) : ""],
     };
   }).sort((a, b) => b.updated - a.updated || a.barangay.name.localeCompare(b.barangay.name));
 }

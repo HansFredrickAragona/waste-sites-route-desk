@@ -34,8 +34,55 @@
   margin-bottom: 12px;
 }
 
-.confirmed-report-exports {
-  justify-content: flex-end;
+.confirmed-report-toolbar {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confirmed-report-filters {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.confirmed-report-search {
+  flex: 1 1 200px;
+  max-width: 280px;
+}
+
+.confirmed-report-firing-filter {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.confirmed-report-firing-label {
+  color: #34513d;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.confirmed-report-filters input,
+.confirmed-report-filters select {
+  padding: 8px 10px;
+  border: 1px solid #cbdccf;
+  border-radius: 8px;
+  background: #fff;
+  color: #34513d;
+  font: inherit;
+}
+
+.confirmed-report-search input {
+  width: 100%;
+}
+
+.confirmed-report-filters input:focus-visible,
+.confirmed-report-filters select:focus-visible {
+  outline: 3px solid #79a987;
+  outline-offset: 2px;
 }
 
 .confirmed-report-export-menu { position: relative; }

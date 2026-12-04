@@ -2,6 +2,7 @@ import barangaySitesUrl from "../../../../data/jsons/barangays/barangay_sites_v2
 import { useState } from "react";
 import AppHeader from "../layouts/AppHeader.jsx";
 import { ConfirmedReportPage } from "../features/dashboard/components/ConfirmedReport.jsx";
+import { UnconfirmedReportPage } from "../features/dashboard/components/UnconfirmedReport.jsx";
 import { Dashboard } from "../features/dashboard/components/Dashboard.jsx";
 import BarangaysDirectory from "../features/barangays/components/BarangaysDirectory.jsx";
 import BarangaysOverview from "../features/barangays/components/BarangaysOverview.jsx";
@@ -171,9 +172,11 @@ function App() {
   function closeDashboardTab(id) {
     setDashboardTabs((tabs) => tabs.filter((tab) => tab.id !== id));
     if (id === "confirmed-report") setReportSelection(null);
+    if (id === "unconfirmed-barangays") setUnconfirmedSelection(null);
     if (page === id) setPage("dashboard");
   }
   const [reportSelection, setReportSelection] = useState(null);
+  const [unconfirmedSelection, setUnconfirmedSelection] = useState(null);
   const [overviewState, setOverviewState] = useState({
     clusterFilter: "all",
     search: "",
@@ -362,7 +365,7 @@ function App() {
 
       <BarangayReviewPage data={data} ui={ui} actions={actions} refs={refs} helpers={helpers} />
 
-      {(page === "dashboard" || (activeDashboardTab && page !== "confirmed-report")) && (
+      {(page === "dashboard" || (activeDashboardTab && page !== "confirmed-report" && page !== "unconfirmed-barangays")) && (
         <Dashboard
           key={page}
           detail={activeDashboardTab}
@@ -392,6 +395,16 @@ function App() {
           }}
           commitPinDraft={controller.commitPinDraft}
           commitLineDraft={controller.commitLineDraft}
+        />
+      )}
+
+      {page === "unconfirmed-barangays" && activeDashboardTab && (
+        <UnconfirmedReportPage
+          key={activeJsonId}
+          barangays={barangays}
+          selectedId={unconfirmedSelection?.datasetId === activeJsonId ? unconfirmedSelection?.barangayId : null}
+          onSelect={(barangayId) => setUnconfirmedSelection({ datasetId: activeJsonId, barangayId })}
+          onOpenMap={openBarangay}
         />
       )}
 
