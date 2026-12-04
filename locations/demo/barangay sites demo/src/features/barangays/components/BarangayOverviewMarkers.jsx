@@ -2,19 +2,19 @@ import L from "leaflet";
 import { Marker, Tooltip } from "react-leaflet";
 import { formatNumber } from "../../../shared/utils/reviewFormatting.js";
 
-import { clusterName, clusterColor } from "../data/clusterColors.js";
+import { barangayGroupColor, barangayGroupName, inBarangayGroup } from "../data/barangayGroups.js";
 
 function centerIcon(barangay, selected, offset = 0, dimmed = false) {
   const state = barangay.confirmed ? "confirmed" : "review";
   return L.divIcon({
     className: "barangay-overview-marker-shell",
-    html: `<span style="background:${clusterColor(clusterName(barangay.name))}" class="barangays-overview-marker barangays-overview-marker--${state}${selected ? " barangays-overview-marker--selected" : ""}${dimmed ? " barangays-overview-marker--dimmed" : ""}"></span>`,
+    html: `<span style="background:${barangayGroupColor(barangay)}" class="barangays-overview-marker barangays-overview-marker--${state}${selected ? " barangays-overview-marker--selected" : ""}${dimmed ? " barangays-overview-marker--dimmed" : ""}"></span>`,
     iconSize: [32, 38],
     iconAnchor: [16 - offset, 36],
   });
 }
 
-export default function BarangayOverviewMarkers({ locations, selectedId, activeCluster, onSelectBarangay }) {
+export default function BarangayOverviewMarkers({ locations, selectedId, activeGroupId, onSelectBarangay }) {
   // Offset only the symbol, never the recorded geographic position.
   const sharedCenters = new Map();
   for (const item of locations) {
@@ -27,7 +27,7 @@ export default function BarangayOverviewMarkers({ locations, selectedId, activeC
       const ids = sharedCenters.get(center.join(","));
       const offset = (ids.indexOf(barangay.id) - (ids.length - 1) / 2) * 36;
       const sharedLabel = ids.length > 1 ? " · Shared recorded center; pin symbol offset for visibility" : "";
-      const dimmed = Boolean(activeCluster) && clusterName(barangay.name) !== activeCluster;
+      const dimmed = Boolean(activeGroupId) && !inBarangayGroup(barangay, activeGroupId);
       return <Marker
         key={barangay.id}
         position={center}
@@ -39,7 +39,7 @@ export default function BarangayOverviewMarkers({ locations, selectedId, activeC
         riseOnHover
         eventHandlers={{ click: () => onSelectBarangay(barangay.id, center) }}
       >
-        <Tooltip>{barangay.name} · {clusterName(barangay.name)} · {formatNumber(barangay.pins.length)} site records{sharedLabel}</Tooltip>
+        <Tooltip>{barangay.name} · {barangayGroupName(barangay)} · {formatNumber(barangay.pins.length)} site records{sharedLabel}</Tooltip>
       </Marker>;
   });
 }

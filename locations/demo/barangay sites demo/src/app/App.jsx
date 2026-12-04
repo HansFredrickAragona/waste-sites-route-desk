@@ -178,7 +178,7 @@ function App() {
   const [reportSelection, setReportSelection] = useState(null);
   const [unconfirmedSelection, setUnconfirmedSelection] = useState(null);
   const [overviewState, setOverviewState] = useState({
-    clusterFilter: "all",
+    groupFilter: "all",
     search: "",
     typeFilter: "all",
     selectedId: null,
