@@ -547,26 +547,32 @@ function renderOutreachChart() {
     ["isreplied", "Replied by text", "Not marked replied", "#92702f"],
     ["isMeeting", "Has meeting", "Not marked as having a meeting", "#356b86"]
   ].filter(([key]) => selected.has(key));
-  const rings = [];
-  const legend = [];
   const total = state.barangays.length;
-  for (const [index, [key, yesLabel, noLabel, color]] of series.entries()) {
+  const rows = series.map(([key, yesLabel, noLabel, color]) => {
     const yes = state.barangays.filter((row) => row[key] === "Yes").length;
     const no = total - yes;
-    const yesEnd = total ? yes / total * 100 : 0;
-    const ring = element("span", "");
-    ring.style.setProperty("--ring-inset", index * 16 + "%");
-    ring.style.background = `conic-gradient(${color} 0% ${yesEnd}%, #a69d87 ${yesEnd}% 100%)`;
-    rings.push(ring);
+    const yesPercent = total ? yes / total * 100 : 0;
     const item = element("li", "");
-    const heading = element("strong", `${yesLabel}: ${yes} · ${noLabel}: ${no}`);
-    heading.style.color = color;
-    item.append(heading);
-    legend.push(item);
-  }
-  $("#outreach-rings").hidden = !rings.length;
-  $("#outreach-rings").replaceChildren(...rings);
-  $("#outreach-chart-legend").replaceChildren(...(legend.length ? legend : [element("li", "Select an outreach status to show its breakdown.")]));
+    const head = element("div", "");
+    head.className = "outreach-bar-head";
+    const label = element("span", yesLabel);
+    label.className = "outreach-bar-label";
+    const counts = element("span", `Yes: ${yes} · ${noLabel}: ${no}`);
+    counts.className = "outreach-bar-counts";
+    head.append(label, counts);
+    const bar = element("span", "");
+    bar.className = "outreach-bar";
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", `${yesLabel}: ${yes}, ${noLabel}: ${no}`);
+    const fill = element("span", "");
+    fill.className = "outreach-bar-fill";
+    fill.style.width = `${yesPercent}%`;
+    fill.style.background = color;
+    bar.append(fill);
+    item.append(head, bar);
+    return item;
+  });
+  $("#outreach-bars").replaceChildren(...(rows.length ? rows : [element("li", "Select an outreach status to show its breakdown.")]));
 }
 
 $("#outreach-chart-filter").onchange = renderOutreachChart;
@@ -594,7 +600,8 @@ function meetingDashboard(meetings, barangays) {
   for (const status of barangayStatuses.values()) barangayCounts[status]++;
   const meetingNames = new Set(meetings.map((row) => row.Barangay));
   const noMovementCount = barangays.filter((row) => !meetingNames.has(row["Barangay Name"])).length;
-  return { meetingCounts, barangayCounts, dailyMeetings, barangayTotal: rosterNames.size, noMovementCount };
+  const hasMovementCount = barangays.length - noMovementCount;
+  return { meetingCounts, barangayCounts, dailyMeetings, barangayTotal: rosterNames.size, noMovementCount, hasMovementCount };
 }
 
 let dashboardRefreshing = false;
@@ -622,18 +629,57 @@ async function refreshDashboard() {
 }
 $("#dashboard-refresh").onclick = refreshDashboard;
 
+function pieRingData(segments, total) {
+  const safeTotal = total || 0;
+  let end = 0;
+  const slices = [];
+  const items = segments.map(([label, count, color]) => {
+    if (count && safeTotal) {
+      const start = end;
+      end += count;
+      slices.push(`${color} ${start / safeTotal * 100}% ${end / safeTotal * 100}%`);
+    }
+    const item = element("li", `${label}: ${count}`);
+    item.style.setProperty("--swatch", color);
+    return item;
+  });
+  return {
+    background: slices.length ? `conic-gradient(${slices.join(", ")})` : "#eee8da",
+    items
+  };
+}
+
+function renderPie(pieSelector, legendSelector, segments, total) {
+  const { background, items } = pieRingData(segments, total);
+  $(legendSelector).replaceChildren(...items);
+  $(pieSelector).style.background = background;
+}
+
+function renderDualPie(pieSelector, legendSelector, outerSegments, innerSegments, total) {
+  const outer = pieRingData(outerSegments, total);
+  const inner = pieRingData(innerSegments, total);
+  const outerRing = element("span", "");
+  outerRing.className = "pie-ring outer";
+  outerRing.style.background = outer.background;
+  const innerRing = element("span", "");
+  innerRing.className = "pie-ring inner";
+  innerRing.style.background = inner.background;
+  $(pieSelector).replaceChildren(outerRing, innerRing);
+  $(legendSelector).replaceChildren(...outer.items, ...inner.items);
+}
 
 function renderDashboard() {
   renderOutreachChart();
   const dayCard = $("#day-card");
   dayCard.hidePopover();
   const { meetings, barangays } = state;
-  const { meetingCounts, barangayCounts, dailyMeetings, barangayTotal, noMovementCount } = meetingDashboard(meetings, barangays);
+  const { barangayCounts, dailyMeetings, barangayTotal, noMovementCount, hasMovementCount } = meetingDashboard(meetings, barangays);
   const summary = [
-    ["Scheduled meetings", meetingCounts.Scheduled],
-    ["Completed meetings", meetingCounts.Complete],
+    ["Has movement", hasMovementCount],
+    ["No movement", noMovementCount],
     ["Completed barangays", barangayCounts.Complete],
-    ["Barangays with no movement", noMovementCount]
+    ["Scheduled", barangayCounts.Scheduled],
+    ["Not set", barangayCounts["Not set"]]
   ];
   $("#summary").replaceChildren(...summary.map(([label, count]) => {
     const card = element("div", "");
@@ -641,24 +687,30 @@ function renderDashboard() {
     card.append(element("strong", count), label);
     return card;
   }));
-  const categories = [
-    ["Complete", "#315d43"], ["Scheduled", "#7956a0"],
-    ["Not set", "#858d58"], ["No meeting", "#d7c7a8"]
-  ];
-  let end = 0;
-  const slices = [];
-  $("#status-legend").replaceChildren(...categories.map(([label, color]) => {
-    const count = barangayCounts[label];
-    if (count) {
-      const start = end;
-      end += count;
-      slices.push(`${color} ${start / barangayTotal * 100}% ${end / barangayTotal * 100}%`);
-    }
-    const item = element("li", `${label}: ${count}`);
-    item.style.setProperty("--swatch", color);
-    return item;
-  }));
-  $("#status-pie").style.background = slices.length ? `conic-gradient(${slices.join(", ")})` : "#eee8da";
+  const yes = (key) => barangays.filter((row) => row[key] === "Yes").length;
+  const emailed = yes("Email sent");
+  const texted = yes("isTextSent");
+  const replied = yes("isreplied");
+  renderDualPie("#email-pie", "#email-legend", [
+    ["Outer · Emailed", emailed, "#315d43"],
+    ["Outer · Not emailed", barangayTotal - emailed, "#d7c7a8"]
+  ], [
+    ["Inner · Replied", replied, "#92702f"],
+    ["Inner · Not replied", barangayTotal - replied, "#e6decb"]
+  ], barangayTotal);
+  renderDualPie("#text-pie", "#text-legend", [
+    ["Outer · Texted", texted, "#7956a0"],
+    ["Outer · Not texted", barangayTotal - texted, "#d7c7a8"]
+  ], [
+    ["Inner · Replied", replied, "#92702f"],
+    ["Inner · Not replied", barangayTotal - replied, "#e6decb"]
+  ], barangayTotal);
+  renderPie("#movement-pie", "#movement-legend", [
+    ["Completed", barangayCounts.Complete, "#315d43"],
+    ["Scheduled", barangayCounts.Scheduled, "#7956a0"],
+    ["Not set", barangayCounts["Not set"], "#858d58"],
+    ["No movement", barangayCounts["No meeting"], "#d7c7a8"]
+  ], barangayTotal);
   const days = [...dailyMeetings].sort(([a], [b]) => a.localeCompare(b));
   const maxCount = Math.max(1, ...days.map(([, entries]) => entries.length));
   $("#daily-meetings").replaceChildren(...(days.length ? days.map(([date, entries]) => {

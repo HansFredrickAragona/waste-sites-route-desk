@@ -50,6 +50,7 @@ function makeDocument(selectors) {
 
 function text(node) {
   if (!node) return "";
+  if (typeof node === "string") return node;
   return [node.textContent ?? "", ...(node.children ?? []).map(text)].join(" ").replace(/\s+/g, " ").trim();
 }
 
@@ -231,4 +232,90 @@ firstCard.ondragend();
 firstCard.onclick({ target: { closest: () => null } });
 assert.deepEqual(sameLane.openedBarangays, ["Atok Trail"]);
 
-console.log("meeting board: lanes, cards, status filter, and drag-and-drop OK");
+// Dashboard retains KPIs, 4 status pies, and Meetings per day history + popover breakdown.
+function makeRichNode(tag = "div") {
+  const node = makeNode(tag);
+  node.style = { setProperty() {} };
+  node.dataset = {};
+  node.matches = () => false;
+  node.hidePopover = () => {};
+  node.showPopover = () => { node.popoverShown = true; };
+  node.getBoundingClientRect = () => ({ left: 20, top: 100, bottom: 130 });
+  node.offsetWidth = 280;
+  node.offsetHeight = 160;
+  node.addEventListener = (event, fn) => {
+    node["on_" + event] = fn;
+  };
+  return node;
+}
+const dashSelectors = new Map();
+const dashDoc = {
+  hidden: false,
+  querySelector: (selector) => {
+    if (!dashSelectors.has(selector)) dashSelectors.set(selector, makeRichNode());
+    return dashSelectors.get(selector);
+  },
+  querySelectorAll: () => [],
+  createElement: (tag) => makeRichNode(tag),
+  createTextNode: (textValue) => ({ textContent: textValue, children: [] }),
+  documentElement: makeRichNode(),
+  body: makeRichNode(),
+  addEventListener() {}
+};
+const dashState = {
+  barangays: [
+    { "Barangay Name": "Atok Trail", "Email sent": "Yes", isTextSent: "Yes", isreplied: "Yes" },
+    { "Barangay Name": "Camp 7", "Email sent": "No", isTextSent: "No", isreplied: "No" },
+    { "Barangay Name": "Irisan", "Email sent": "Yes", isTextSent: "No", isreplied: "No" }
+  ],
+  meetings: [
+    { Barangay: "Atok Trail", "Meeting date": "2026-12-08", Time: "2:00 PM", Status: "Scheduled", Remark: "Afternoon" },
+    { Barangay: "Camp 7", "Meeting date": "2026-12-08", Time: "9:00 AM", Status: "Complete", Remark: "Morning" },
+    { Barangay: "Camp 7", "Meeting date": "2026-11-12", Time: "10:00 AM", Status: "Complete", Remark: "" },
+    { Barangay: "Camp 7", "Meeting date": "", Time: "", Status: "Not set", Remark: "Undated" }
+  ]
+};
+runInNewContext(
+  app + `
+  state = __state;
+  renderDashboard();
+  const secondToggle = document.querySelector("#daily-meetings").children[1].children[0];
+  secondToggle.on_click({ preventDefault() {} });
+  `,
+  {
+    __state: dashState,
+    document: dashDoc,
+    innerWidth: 1280,
+    innerHeight: 800,
+    setInterval() {},
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    fetch: () => new Promise(() => {})
+  }
+);
+assert.deepEqual(
+  dashSelectors.get("#summary").children.map((card) => text(card)),
+  ["2 Has movement", "1 No movement", "1 Completed barangays", "1 Scheduled", "0 Not set"]
+);
+assert.equal(dashSelectors.get("#email-pie").children.length, 2, "Email pie has outer + inner ring.");
+assert.equal(dashSelectors.get("#text-pie").children.length, 2, "Text pie has outer + inner ring.");
+assert.equal(
+  text(dashSelectors.get("#email-legend")),
+  "Outer · Emailed: 2 Outer · Not emailed: 1 Inner · Replied: 1 Inner · Not replied: 2"
+);
+assert.equal(
+  text(dashSelectors.get("#text-legend")),
+  "Outer · Texted: 1 Outer · Not texted: 2 Inner · Replied: 1 Inner · Not replied: 2"
+);
+assert.equal(
+  text(dashSelectors.get("#movement-legend")),
+  "Completed: 1 Scheduled: 1 Not set: 0 No movement: 1"
+);
+const dailyItems = dashSelectors.get("#daily-meetings").children;
+assert.equal(dailyItems.length, 2, "Only dated Scheduled/Complete dates appear, sorted ascending.");
+assert.equal(text(dailyItems[0]), "2026-11-12 1");
+assert.equal(text(dailyItems[1]), "2026-12-08 2");
+const dayCard = dashSelectors.get("#day-card");
+assert.equal(dayCard.popoverShown, true);
+assert.match(text(dayCard), /^2026-12-08 Camp 7 9:00 AM · Complete Morning Atok Trail 2:00 PM · Scheduled Afternoon$/);
+
+console.log("meeting board: lanes, cards, status filter, drag-and-drop, and dashboard history OK");

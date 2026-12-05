@@ -92,6 +92,29 @@
       </div>
       <div id="dashboard-panel" role="tabpanel" aria-labelledby="dashboard" hidden>
         <section id="summary" class="summary" aria-label="Outreach totals"></section>
+        <section class="status-pies-grid" aria-label="Barangays by status">
+          <div class="status-pie chart-card">
+            <h2>Email</h2>
+            <div class="pie-layout">
+              <div id="email-pie" class="pie dual-pie" aria-hidden="true"></div>
+              <ul id="email-legend" class="pie-legend"></ul>
+            </div>
+          </div>
+          <div class="status-pie chart-card">
+            <h2>Text</h2>
+            <div class="pie-layout">
+              <div id="text-pie" class="pie dual-pie" aria-hidden="true"></div>
+              <ul id="text-legend" class="pie-legend"></ul>
+            </div>
+          </div>
+          <div class="status-pie chart-card">
+            <h2>Meeting</h2>
+            <div class="pie-layout">
+              <div id="movement-pie" class="pie" aria-hidden="true"></div>
+              <ul id="movement-legend" class="pie-legend"></ul>
+            </div>
+          </div>
+        </section>
         <div class="dashboard-charts">
           <section class="outreach-chart chart-card">
             <h2>Barangay outreach status</h2>
@@ -101,10 +124,7 @@
               <label><input type="checkbox" value="isreplied" checked> Replied by text</label>
               <label><input type="checkbox" value="isMeeting" checked> Has meeting</label>
             </fieldset>
-            <div class="pie-layout">
-              <div id="outreach-rings" aria-hidden="true"></div>
-              <ul id="outreach-chart-legend"></ul>
-            </div>
+            <ul id="outreach-bars" class="outreach-bars"></ul>
           </section>
           <section class="daily-chart chart-card">
             <h2>Meetings per day</h2>
@@ -112,12 +132,6 @@
             <p class="chart-note"><span style="color: #315d43">● Complete</span> · <span style="color: #7956a0">● Scheduled</span></p>
             <ul id="daily-meetings"></ul>
           </section>
-          <section class="meeting-status-chart chart-card">
-            <h2>Barangays by meeting status</h2>
-            <p class="chart-note">Each barangay is counted once. Complete takes priority over Scheduled, then Not set. Follow-up meetings count separately in the meeting totals above.</p>
-            <div class="pie-layout">
-              <div id="status-pie" aria-hidden="true"></div>
-              <ul id="status-legend"></ul>
             </div>
           </section>
         </div>
