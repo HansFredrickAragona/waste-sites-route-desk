@@ -1,5 +1,17 @@
 # PROJECT HANDOFF
 
+## Jira-inspired Kanban UI and drag-and-drop — 2026-12-05
+
+The separate outreach tracker (`contact_barangays/outreach-tracker/`) now uses a Jira-inspired shell and Kanban board while preserving `server.py`, CSV schemas, API endpoints/payloads, calculations, filters, and exports. A unified sticky `.topbar` holds branding, workspace label, `Export as`, and `Import CSV`; a sticky 240px desktop `.sidebar` holds the project summary, `WORKSPACE` ARIA tabs (**Dashboard**, **Meetings**, **Barangays**), a reserved `MANAGEMENT` placeholder, and the local-storage footer (collapsing to the horizontal tab bar at `<=800px`). On desktop (`>=801px`), Meetings lanes scroll independently to prevent vertical deadspace, cards use a compact header + metadata layout, and cards can be dragged between **Scheduled**, **Complete**, and **Not set** (persisting via `POST /api/meeting`, or opening `editMeeting` with `Meeting date` focused when an undated **Not set** card is dragged to **Scheduled** or **Complete**). Dashboard chart panels and the Barangays table (sticky header + horizontal scroll container on desktop) follow the same visual system.
+
+## Jira-style sidebar shell — 2026-12-05
+
+The outreach tracker now uses a Jira-like app shell: a left sidebar holds the brand and the **Dashboard / Meetings / Barangays** navigation (with icons), and the main column holds the workspace (the Meetings swim-lane board, the Barangays roster, or the Dashboard). Desktop uses a sticky 210px sidebar; at ≤800px the sidebar collapses into the existing horizontal tab bar. The nav order was changed to Dashboard, Meetings, Barangays and the `tabs` array in `app.js` was updated to match so keyboard arrow navigation stays consistent. The default view remains Meetings. This is layout/navigation only; CSV data, server endpoints, filters, and exports are unchanged.
+
+## Meetings board layout — 2026-12-05
+
+The separate outreach tracker (`contact_barangays/outreach-tracker/`) now presents **Meetings** as a three-lane board instead of a row table. Lanes are **Scheduled** (yellow cards), **Complete** (green), and **Not set** (grey); cards show barangay, meeting date, day, time, and remark and do not repeat the lane's status. This is presentation only: the CSV schema, server endpoints, filters, merge/delete/edit actions, status changes (now via Edit or the card menu's Mark complete/Mark scheduled), and email/text/CSV selection exports are unchanged. Selecting cards still populates `meetingSelection`, so `Select all shown` and the exports operate the same way as before.
+
 ## Barangay map groups and city map bounds - 2026-12-04
 
 Owner directed removing draft proximity clusters from the whole-barangay overview map. The map now uses three overlapping categories: **Bida Barangays** (the existing label for barangays without a draft-cluster assignment), **Confirmed**, and **Unconfirmed**. Bida barangays are also counted under Confirmed or Unconfirmed where applicable. The cluster chips/dropdown, cluster-colored markers/polygons, and cluster summary language are replaced by group equivalents (`BarangayGroupPanel`, `BarangayGroupSummaryCard`, `barangayGroups.js`). The old cluster data and components remain in the repository but are no longer used by the overview; no source records or confirmation state changed.

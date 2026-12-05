@@ -5,87 +5,130 @@
 <title>Barangay Outreach Tracker</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23172438%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a7edd7%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%2014h18M12%207v4m8-4v4m-7%209%202%202%204-4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="/style.css">
-<main>
-  <header>
-    <h1>Barangay Outreach</h1>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#172438"/><g fill="none" stroke="#a7edd7" stroke-width="2" stroke-linecap="round"><rect x="7" y="9" width="18" height="16" rx="3"/><path d="M7 14h18M12 7v4m8-4v4m-7 9 2 2 4-4"/></g></svg>
+      </span>
+      <div class="topbar-titles">
+        <h1>Barangay Outreach</h1>
+        <span class="topbar-project">Baguio City · Local CSV Workspace</span>
+      </div>
+    </div>
+    <div class="csv-actions" role="group" aria-label="Tracker CSV actions">
+      <span id="snapshot-message" role="status"></span>
+      <details id="export-as" class="export-menu">
+        <summary>Export as</summary>
+        <div class="export-options" role="group" aria-label="Export options">
+          <button id="snapshot" type="button">Export all</button>
+          <button id="export-text" type="button">Text JSON</button>
+          <button id="export-csv" type="button">CSV for Sheets</button>
+        </div>
+      </details>
+      <button id="import" type="button">Import CSV</button>
+    </div>
   </header>
-  <div class="csv-actions" role="group" aria-label="Tracker CSV actions">
-    <details id="export-as" class="export-menu">
-      <summary>Export as</summary>
-      <div class="export-options" role="group" aria-label="Export options">
-        <button id="snapshot" type="button">Export all</button>
-        <button id="export-text" type="button">Text JSON</button>
-        <button id="export-csv" type="button">CSV for Sheets</button>
+  <div class="app-body">
+    <aside class="sidebar" aria-label="Tracker navigation">
+      <div class="sidebar-project">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <p class="sidebar-brand">Barangay Outreach</p>
+          <p class="sidebar-subtitle">Outreach Tracker</p>
+        </div>
       </div>
-    </details>
-    <button id="import" type="button">Import CSV</button>
-    <span id="snapshot-message" role="status"></span>
-  </div>
-  <div class="tabs" role="tablist" aria-label="Outreach views">
-    <button id="meetings" type="button" role="tab" aria-selected="true" aria-controls="outreach-panel">Meetings</button>
-    <button id="barangays" type="button" role="tab" aria-selected="false" aria-controls="outreach-panel" tabindex="-1">Barangay status</button>
-    <button id="dashboard" type="button" role="tab" aria-selected="false" aria-controls="dashboard-panel" tabindex="-1">Dashboard</button>
-  </div>
-  <section class="glass workspace" aria-label="Outreach records">
-    <div class="toolbar">
-      <input id="search" type="search" aria-label="Search records" placeholder="Search barangays">
-      <select id="filter" aria-label="Filter records"></select>
-      <select id="meeting-day" aria-label="Filter by day">
-        <option value="">All days</option>
-        <option value="today">Today</option>
-        <option>Monday</option>
-        <option>Tuesday</option>
-        <option>Wednesday</option>
-        <option>Thursday</option>
-        <option>Friday</option>
-        <option>Saturday</option>
-        <option>Sunday</option>
-      </select>
-      <label id="meeting-date-filter">Date <input id="meeting-date" type="date"></label>
-      <button id="email-selection" type="button" aria-pressed="false" hidden>Email draft</button>
-      <button id="add" class="primary" type="button">+ Add meeting</button>
-    </div>
-    <div id="outreach-panel" role="tabpanel" aria-labelledby="meetings">
-      <p id="message" role="status"></p>
-      <div class="table-wrap" tabindex="0" aria-label="Records table"><table><thead></thead><tbody></tbody></table></div>
-    </div>
-    <div id="dashboard-panel" role="tabpanel" aria-labelledby="dashboard" hidden>
-      <p id="dashboard-sync" class="chart-note" role="status">Checking saved data…</p>
-      <section id="summary" class="summary" aria-label="Outreach totals"></section>
-      <p class="chart-note">Completed barangays have at least one completed meeting. No movement matches Has movement: No in Barangay status: no saved meeting row, including Not set. Email/text flags do not affect movement.</p>
-      <div class="dashboard-charts">
-        <section class="outreach-chart">
-          <h2>Barangay outreach status</h2>
-          <fieldset id="outreach-chart-filter" aria-label="Outreach chart filters">
-            <label><input type="checkbox" value="Email sent" checked> Emailed</label>
-            <label><input type="checkbox" value="isTextSent" checked> Texted</label>
-            <label><input type="checkbox" value="isreplied" checked> Replied by text</label>
-            <label><input type="checkbox" value="isMeeting" checked> Has meeting</label>
-          </fieldset>
-          <div class="pie-layout">
-            <div id="outreach-rings" aria-hidden="true"></div>
-            <ul id="outreach-chart-legend"></ul>
-          </div>
-        </section>
-        <section class="daily-chart">
-          <h2>Meetings per day</h2>
-          <p class="chart-note">Meeting rows, including follow-ups. Only dated Scheduled and Complete meetings are shown.</p>
-          <p class="chart-note"><span style="color: #315d43">● Complete</span> · <span style="color: #7956a0">● Scheduled</span></p>
-          <ul id="daily-meetings"></ul>
-        </section>
-        <section class="meeting-status-chart">
-          <h2>Barangays by meeting status</h2>
-          <p class="chart-note">Each barangay is counted once. Complete takes priority over Scheduled, then Not set. Follow-up meetings count separately in the meeting totals above.</p>
-          <div class="pie-layout">
-            <div id="status-pie" aria-hidden="true"></div>
-            <ul id="status-legend"></ul>
-          </div>
-        </section>
+      <p class="sidebar-label">Workspace</p>
+      <div class="tabs" role="tablist" aria-label="Outreach views">
+        <button id="dashboard" type="button" role="tab" aria-selected="false" aria-controls="dashboard-panel" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Dashboard</button>
+        <button id="meetings" type="button" role="tab" aria-selected="true" aria-controls="outreach-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
+          Meetings</button>
+        <button id="barangays" type="button" role="tab" aria-selected="false" aria-controls="outreach-panel" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          Barangays</button>
       </div>
-    </div>
-  </section>
-  <footer>Changes are saved to local CSV files on this laptop.</footer>
-</main>
+      <div class="sidebar-management" aria-label="Management">
+        <p class="sidebar-label">Management</p>
+        <p class="sidebar-note">Reserved for future tools</p>
+      </div>
+      <div class="sidebar-footer">
+        <p>Changes are saved to local CSV files on this laptop.</p>
+      </div>
+    </aside>
+    <main class="workspace" aria-label="Outreach records">
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <input id="search" type="search" aria-label="Search records" placeholder="Search barangays">
+          <select id="filter" aria-label="Filter records"></select>
+          <select id="meeting-day" aria-label="Filter by day">
+            <option value="">All days</option>
+            <option value="today">Today</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+          </select>
+          <label id="meeting-date-filter">Date <input id="meeting-date" type="date"></label>
+        </div>
+        <div class="toolbar-actions">
+          <button id="email-selection" type="button" aria-pressed="false" hidden>Email draft</button>
+          <button id="add" class="primary" type="button">+ Add meeting</button>
+        </div>
+      </div>
+      <div id="outreach-panel" role="tabpanel" aria-labelledby="meetings">
+        <p id="message" role="status"></p>
+        <div class="table-wrap" tabindex="0" aria-label="Records table"><table><thead></thead><tbody></tbody></table></div>
+        <div id="meeting-board" class="meeting-board" role="region" aria-label="Meetings by status" hidden></div>
+      </div>
+      <div id="dashboard-panel" role="tabpanel" aria-labelledby="dashboard" hidden>
+        <div class="dashboard-header">
+          <div>
+            <h2 class="panel-title">Outreach overview</h2>
+            <p class="chart-note">Completed barangays have at least one completed meeting. No movement matches Has movement: No in Barangay status: no saved meeting row, including Not set. Email/text flags do not affect movement.</p>
+          </div>
+          <p id="dashboard-sync" class="chart-note sync-pill" role="status">Checking saved data…</p>
+        </div>
+        <section id="summary" class="summary" aria-label="Outreach totals"></section>
+        <div class="dashboard-charts">
+          <section class="outreach-chart chart-card">
+            <h2>Barangay outreach status</h2>
+            <fieldset id="outreach-chart-filter" aria-label="Outreach chart filters">
+              <label><input type="checkbox" value="Email sent" checked> Emailed</label>
+              <label><input type="checkbox" value="isTextSent" checked> Texted</label>
+              <label><input type="checkbox" value="isreplied" checked> Replied by text</label>
+              <label><input type="checkbox" value="isMeeting" checked> Has meeting</label>
+            </fieldset>
+            <div class="pie-layout">
+              <div id="outreach-rings" aria-hidden="true"></div>
+              <ul id="outreach-chart-legend"></ul>
+            </div>
+          </section>
+          <section class="daily-chart chart-card">
+            <h2>Meetings per day</h2>
+            <p class="chart-note">Meeting rows, including follow-ups. Only dated Scheduled and Complete meetings are shown.</p>
+            <p class="chart-note"><span style="color: #315d43">● Complete</span> · <span style="color: #7956a0">● Scheduled</span></p>
+            <ul id="daily-meetings"></ul>
+          </section>
+          <section class="meeting-status-chart chart-card">
+            <h2>Barangays by meeting status</h2>
+            <p class="chart-note">Each barangay is counted once. Complete takes priority over Scheduled, then Not set. Follow-up meetings count separately in the meeting totals above.</p>
+            <div class="pie-layout">
+              <div id="status-pie" aria-hidden="true"></div>
+              <ul id="status-legend"></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="mobile-footer">Changes are saved to local CSV files on this laptop.</footer>
+</div>
 <div id="email-actions" class="actions" hidden>
   <span id="email-selection-status" role="status"></span>
   <button id="email-select-all" type="button">Select all shown</button>

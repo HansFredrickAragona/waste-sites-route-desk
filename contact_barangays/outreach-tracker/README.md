@@ -2,12 +2,14 @@
 
 Double-click **Start Tracker.bat**, then open <http://127.0.0.1:8765>.
 Keep the server window open while using the tracker. Python 3.12 is installed on the project laptop.
+The left sidebar switches between **Dashboard**, **Meetings**, and **Barangays**; on phones it becomes the tab bar across the top.
+For a complete description of the interface, behavior, and data model, see **UI_SPEC.md**.
 
 **Dashboard** shows **Scheduled meetings**, **Completed meetings** (meeting rows, including follow-ups), **Completed barangays** (each barangay with at least one completed meeting counted once), and **Barangays with no movement** (no saved meeting row, including Not set), matching the Barangay status **Has movement: No** filter exactly. Email/text flags and manual meeting overrides do not affect this count. The outreach chart remains available below these cards. The meeting-status pie counts each roster barangay once, prioritizing Complete, then Scheduled, then Not set; it can correctly differ from meeting-row totals. For example, two completed Atok Trail meetings count as two meetings and one completed barangay.
 
 The visible Dashboard reloads saved CSV state on entry and every 10 seconds, with a Last checked time. It resumes checking when the page becomes visible. Refresh errors retain the last loaded data and show a retry notice. Polling pauses outside Dashboard, in hidden pages and while an editor is open; a pending refresh cannot replace a newer save. Refresh the tracker page after updating the app.
 
-- **Meetings** lets you add a meeting, change its date or time, or mark it complete. Add follow-ups as separate meetings.
+- **Meetings** is a three-lane board (**Scheduled** yellow, **Complete** green, **Not set** grey). Each card shows the barangay, meeting date, day, time, and remark; the lane already shows the status, so cards do not repeat it. On desktop, drag cards between lanes to change status and save immediately (dragging an undated **Not set** card to **Scheduled** or **Complete** opens the edit dialog to enter a date). Click a card to open that barangay in **Barangay status**; use **Edit** to change it. Right-click a card (or use its menu on phones) for **Mark complete**/**Mark scheduled**/**Mark not set**, delete, and merge. Add follow-ups as separate meetings. Search, status, day, and date filters apply across the lanes.
 - To combine duplicate meetings, right-click the row you want to remove and choose **Merge meeting**. Pick another row for the same barangay with the same status, or merge a **Not set** row into a **Scheduled** row. Confirming keeps the selected meeting's date, time, and status and combines the remarks. Restart the tracker server and refresh after updating.
 - In **Meetings**, choose **Export as → Text JSON**, filter and select rows, then click **Confirm**. Choose **Personalized messages** to edit the prefilled message for each mobile number, or choose **One common message for all** to write a shared message. Click **Download JSON** to export in the existing iPhone Shortcuts format with one entry per normalized official Punong Barangay mobile number. Rows without a valid mobile are marked. Exporting leaves the tracker CSVs and outreach flags as they were.
 - In **Meetings**, click **Email draft**. Filter by status or date, then check individual rows or click **Select all shown**. To draft for a specific date across statuses, choose **All meetings** and enter the date. Changing filters clears your selection. Click **Confirm** to copy the deduplicated BCC list and edit the message. Same-date Scheduled selections get the meeting reminder. Other selections start with a greeting and signature. Rows without an email address are marked in the list. Drafting does not update outreach flags or send email.
@@ -31,3 +33,4 @@ On a fresh copy, run `python server.py --checklist "C:/path/to/Barangay Outreach
 
 Run `python check_tracker.py` to verify persistence and separate follow-up rows.
 Run `node --test email-draft.test.mjs` to verify draft content and recipient deduplication.
+Run `node --test meeting-board.test.mjs` to verify the Meetings lanes, cards, and status filter.

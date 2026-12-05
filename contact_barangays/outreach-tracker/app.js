@@ -19,7 +19,7 @@ const options = {
   barangays: ["All barangays", "Scheduled", "Complete", "Has meeting", "Has movement: Yes", "Has movement: No",
     "Emailed", "Texted", "Replied by text"]
 };
-const tabs = ["meetings", "barangays", "dashboard"];
+const tabs = ["dashboard", "meetings", "barangays"];
 const sidebarTabs = matchMedia("(min-width: 801px)");
 function updateTabOrientation() {
   $(".tabs").setAttribute("aria-orientation", sidebarTabs.matches ? "vertical" : "horizontal");
@@ -32,6 +32,9 @@ let selectionMode = "";
 const meetingSelection = new Map();
 const meetingMenu = document.createElement("div");
 const compactMeetings = matchMedia("(max-width: 800px)");
+compactMeetings.addEventListener("change", () => {
+  if (view === "meetings") render();
+});
 meetingMenu.id = "meeting-menu";
 meetingMenu.setAttribute("popover", "auto");
 meetingMenu.setAttribute("aria-label", "Meeting actions");
@@ -107,18 +110,19 @@ async function saveResponse(response) {
   return data;
 }
 
-function editMeeting(row = {}, index) {
+function editMeeting(row = {}, index, focusFieldName = "") {
   openEditor(index === undefined ? "Add meeting" : "Edit meeting",
     (meeting) => save("/api/meeting", { index, meeting }));
   const names = state.barangays.map((item) => item["Barangay Name"])
     .filter((name) => name && !/^\d+$/.test(name));
   field("Barangay", "Barangay", row.Barangay || "",
     [["", "Select a barangay"], ...names.map((name) => [name, name])]);
-  field("Meeting date", "Meeting date", row["Meeting date"] || "", null, "date");
+  const dateInput = field("Meeting date", "Meeting date", row["Meeting date"] || "", null, "date");
   field("Time", "Time (optional, e.g. 3:00 PM)", row.Time || "");
   field("Status", "Status", row.Status || "Scheduled",
     options.meetings.slice(1).map((status) => [status, status]));
   field("Remark", "Remark (optional)", row.Remark ?? "");
+  if (focusFieldName === "Meeting date") dateInput.focus();
 }
 
 function meetingDetails(row) {
@@ -157,14 +161,35 @@ function mergeMeeting(row, index, targets) {
   $("#fields").append(preview);
 }
 
-function showMeetingMenu(row, index, targets, x, y, statusButton) {
-  const actions = [["Delete meeting", () => deleteMeeting(row, index)]];
-  if (targets.length) actions.push(["Merge meeting", () => mergeMeeting(row, index, targets)]);
-  if (compactMeetings.matches) {
-    actions.unshift(["Edit meeting", () => editMeeting(row, index)],
-      ["Open Barangay status", () => openBarangay(row.Barangay)]);
-    if (statusButton) actions.splice(1, 0, [statusButton.title, () => statusButton.click()]);
+async function toggleMeetingStatus(row, index, nextStatus) {
+  try {
+    await save("/api/meeting", { index, meeting: { ...row, Status: nextStatus } });
+    render(index);
+  } catch (error) {
+    $("#message").textContent = error.message;
   }
+}
+
+function dropMeetingIntoStatus(row, index, targetStatus) {
+  if (!targetStatus || row.Status === targetStatus) return;
+  if ((targetStatus === "Scheduled" || targetStatus === "Complete") && !row["Meeting date"]) {
+    editMeeting({ ...row, Status: targetStatus }, index, "Meeting date");
+    return;
+  }
+  toggleMeetingStatus(row, index, targetStatus);
+}
+
+function showMeetingMenu(row, index, targets, x, y) {
+  const actions = compactMeetings.matches
+    ? [["Open Barangay status", () => openBarangay(row.Barangay)], ["Edit meeting", () => editMeeting(row, index)]]
+    : [["Edit meeting", () => editMeeting(row, index)]];
+  for (const status of meetingLanes) {
+    if (status !== row.Status) {
+      actions.push(["Mark " + status.toLowerCase(), () => dropMeetingIntoStatus(row, index, status)]);
+    }
+  }
+  actions.push(["Delete meeting", () => deleteMeeting(row, index)]);
+  if (targets.length) actions.push(["Merge meeting", () => mergeMeeting(row, index, targets)]);
   showContextMenu("Meeting actions", actions, x, y);
 }
 
@@ -482,13 +507,6 @@ function recipientChoice(row, name, recipients) {
   return choice;
 }
 
-function addSelectionMeetingRow(meeting, day, recipients) {
-  const date = meeting["Meeting date"];
-  const choice = recipientChoice(meeting, meeting.Barangay, recipients);
-  const row = addRow([choice, date, day, meeting.Time || "Pending", meeting.Status, meeting.Remark ?? ""]);
-  row.classList.add("meeting-row");
-}
-
 function selectedRowsCsv(tab, rows) {
   if (!["meetings", "barangays"].includes(tab)) throw new Error("Choose Meetings or Barangay status.");
   const roster = tab === "barangays";
@@ -693,6 +711,245 @@ function renderDashboard() {
   }) : [element("li", "No dated meetings yet.")]));
 }
 
+const meetingLanes = ["Scheduled", "Complete", "Not set"];
+let draggedMeeting = null;
+let suppressCardClick = false;
+let dropPlaceholder = null;
+
+function clearDragState() {
+  draggedMeeting?.card?.classList?.remove("is-dragging");
+  for (const lane of document.querySelectorAll?.(".meeting-lane.is-drop-target") ?? []) {
+    lane.classList.remove("is-drop-target");
+  }
+  dropPlaceholder?.remove?.();
+  dropPlaceholder = null;
+  draggedMeeting = null;
+}
+
+function statusClass(status) {
+  return status === "Not set" ? "not-set" : status.toLowerCase();
+}
+
+function meetingCardMeta(row, day) {
+  const meta = document.createElement("div");
+  meta.className = "meeting-card-meta";
+  const when = element("p", "");
+  when.className = "meeting-card-when";
+  when.append(element("time", row["Meeting date"] || "Date pending"), document.createTextNode(" · " + day));
+  const time = element("p", row.Time || "Time pending");
+  time.className = "meeting-card-time";
+  meta.append(when, time);
+  return meta;
+}
+
+function meetingCard(row, index, day, ordered, recipients, flippedIndex) {
+  const card = document.createElement("article");
+  card.className = "meeting-card " + statusClass(row.Status);
+
+  if (selectionMode) {
+    card.classList.add("selecting");
+    card.append(recipientChoice(row, row.Barangay, recipients), meetingCardMeta(row, day));
+    if (row.Remark) {
+      const remark = element("p", row.Remark);
+      remark.className = "meeting-card-remark";
+      card.append(remark);
+    }
+    return card;
+  }
+
+  const header = document.createElement("div");
+  header.className = "meeting-card-header";
+  const edit = element("button", "Edit");
+  edit.type = "button";
+  edit.className = "meeting-card-edit";
+  edit.onclick = (event) => {
+    event.stopPropagation();
+    editMeeting(row, index);
+  };
+  header.append(element("h3", row.Barangay), edit);
+  card.append(header, meetingCardMeta(row, day));
+  if (row.Remark) {
+    const remark = element("p", row.Remark);
+    remark.className = "meeting-card-remark";
+    card.append(remark);
+  }
+
+  if (!compactMeetings.matches) {
+    card.draggable = true;
+    card.ondragstart = (event) => {
+      if (selectionMode || compactMeetings.matches) {
+        event.preventDefault();
+        return;
+      }
+      clearDragState();
+      draggedMeeting = { row, index, card };
+      suppressCardClick = true;
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(index));
+      }
+      dropPlaceholder = document.createElement("div");
+      dropPlaceholder.className = "meeting-drop-placeholder";
+      const markDragging = () => {
+        if (draggedMeeting?.card === card) card.classList.add("is-dragging");
+      };
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(markDragging);
+      else markDragging();
+    };
+    card.ondragend = () => {
+      clearDragState();
+      suppressCardClick = true;
+      setTimeout(() => { suppressCardClick = false; }, 50);
+    };
+  }
+
+  const targets = meetingMergeTargets(row, index, ordered);
+  card.tabIndex = 0;
+  card.setAttribute("aria-label", [
+    row.Barangay, row["Meeting date"] || "date pending", row.Time || "time pending", row.Status, row.Remark
+  ].filter(Boolean).join(", "));
+  card.oncontextmenu = (event) => {
+    event.preventDefault();
+    if (draggedMeeting) clearDragState();
+    showMeetingMenu(row, index, targets, event.clientX, event.clientY);
+  };
+  const activate = () => {
+    if (compactMeetings.matches) {
+      const bounds = card.getBoundingClientRect();
+      showMeetingMenu(row, index, targets, bounds.left + 8, bounds.top + 8);
+    } else {
+      openBarangay(row.Barangay);
+    }
+  };
+  card.onclick = (event) => {
+    if (draggedMeeting || suppressCardClick) return;
+    if (!event.target.closest("button")) activate();
+  };
+  card.onkeydown = (event) => {
+    if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      activate();
+    }
+  };
+  if (index === flippedIndex) card.focus({ preventScroll: true });
+  return card;
+}
+
+function renderMeetingBoard(flippedIndex) {
+  const { meetings, barangays } = state;
+  const board = $("#meeting-board");
+  const filter = $("#filter").value;
+  const query = $("#search").value.trim().toLowerCase();
+  const matches = (...values) => values.some((value) => value.toLowerCase().includes(query));
+  const selectedDay = $("#meeting-day").value;
+  const selectedDate = $("#meeting-date").value;
+  const currentDate = manilaDate.format(new Date());
+  const today = selectedDay === "today" ? currentDate : "";
+
+  const ordered = meetings.map((row, index) => ({ row, index }));
+  const rank = (row) => {
+    if (row.Status === "Scheduled") return row["Meeting date"] >= currentDate ? 0 : 1;
+    if (row.Status === "Complete") return 4;
+    return row["Meeting date"] ? 2 : 3;
+  };
+  ordered.sort(({ row: a }, { row: b }) => {
+    const group = rank(a);
+    const groupOrder = group - rank(b);
+    if (groupOrder) return groupOrder;
+    const dateOrder = (a["Meeting date"] || "").localeCompare(b["Meeting date"] || "");
+    const timeOrder = meetingMinutes(a) - meetingMinutes(b);
+    return group === 0 ? dateOrder || timeOrder : -(dateOrder || timeOrder);
+  });
+
+  const recipientsByBarangay = new Map();
+  if (selectionMode) {
+    for (const contact of barangays) {
+      const name = contact["Barangay Name"];
+      const recipients = contactRecipients(contact);
+      recipientsByBarangay.set(name, [...(recipientsByBarangay.get(name) ?? []), ...recipients]);
+    }
+  }
+
+  clearDragState();
+  const lanes = new Map(meetingLanes.map((status) => {
+    const lane = document.createElement("section");
+    lane.className = "meeting-lane " + statusClass(status);
+    lane.setAttribute("aria-label", status + " meetings");
+    const heading = document.createElement("h2");
+    heading.className = "meeting-lane-heading";
+    const count = element("span", "0");
+    count.className = "meeting-lane-count";
+    heading.append(element("span", status), count);
+    const cards = document.createElement("div");
+    cards.className = "meeting-cards";
+    let dragDepth = 0;
+    const canDropHere = () => Boolean(
+      draggedMeeting && !selectionMode && !compactMeetings.matches && draggedMeeting.row.Status !== status
+    );
+    lane.ondragenter = (event) => {
+      if (!canDropHere()) return;
+      event.preventDefault();
+      if (!lane.classList.contains?.("is-drop-target")) dragDepth = 0;
+      dragDepth++;
+      lane.classList.add("is-drop-target");
+      if (dropPlaceholder && dropPlaceholder.parentNode !== cards) cards.append(dropPlaceholder);
+    };
+    lane.ondragover = (event) => {
+      if (!canDropHere()) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+      lane.classList.add("is-drop-target");
+      if (dropPlaceholder && dropPlaceholder.parentNode !== cards) cards.append(dropPlaceholder);
+    };
+    lane.ondragleave = (event) => {
+      if (!canDropHere()) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0 || (event.relatedTarget && !lane.contains(event.relatedTarget))) {
+        dragDepth = 0;
+        lane.classList.remove("is-drop-target");
+        if (dropPlaceholder?.parentNode === cards) dropPlaceholder.remove();
+      }
+    };
+    lane.ondrop = (event) => {
+      if (!canDropHere()) return;
+      event.preventDefault();
+      dragDepth = 0;
+      const active = draggedMeeting;
+      clearDragState();
+      if (active) dropMeetingIntoStatus(active.row, active.index, status);
+    };
+    lane.append(heading, cards);
+    return [status, { lane, cards, count }];
+  }));
+  board.replaceChildren(...[...lanes.values()].map(({ lane }) => lane));
+
+  let visible = 0;
+  for (const { row, index } of ordered) {
+    if (!matches(row.Barangay) || (filter && row.Status !== filter)) continue;
+    const date = row["Meeting date"];
+    const timestamp = Date.parse(date);
+    const day = Number.isFinite(timestamp) ? weekday.format(timestamp) : "Day pending";
+    const matchesDay = today ? date === today : !selectedDay || day === selectedDay;
+    if (!matchesDay || (selectedDate && date !== selectedDate)) continue;
+    const lane = lanes.get(row.Status);
+    if (!lane) continue;
+    const recipients = selectionMode ? recipientsByBarangay.get(row.Barangay) : null;
+    lane.cards.append(meetingCard(row, index, day, ordered, recipients, flippedIndex));
+    visible++;
+  }
+  for (const [status, { cards, count }] of lanes) {
+    count.textContent = String(cards.childElementCount);
+    if (!cards.childElementCount) {
+      cards.append(element("p", filter && status !== filter ? "Hidden by filter" : "No meetings"));
+    }
+  }
+  if (selectionMode) {
+    $("#email-select-all").disabled = !document.querySelector(".meeting-email-choice input");
+    updateMeetingSelection();
+  }
+  $("#message").textContent = visible ? "" : "No matching records.";
+}
+
 function render(flippedIndex) {
   meetingMenu.hidePopover();
   if (view === "dashboard") {
@@ -705,160 +962,71 @@ function render(flippedIndex) {
   const matches = (...values) => values.some((value) => value.toLowerCase().includes(query));
   const meetingView = view === "meetings";
   $("#email-selection").hidden = false;
+  $(".table-wrap").hidden = meetingView;
+  $("#meeting-board").hidden = !meetingView;
   $("table").classList.toggle("roster-table", !meetingView);
-  $("table").classList.toggle("meeting-email-mode", meetingView && Boolean(selectionMode));
-  const headers = meetingView ? ["Barangay", "Meeting date", "Day", "Time", "Status", "Remark"]
-    : ["No.", "Barangay", "Email address", "Barangay phone", "Punong Barangay", "Punong Barangay phone",
-      "Has meeting", "Has movement", "Emailed", "Texted", "Replied by text"];
-  const header = document.createElement("tr");
-  if (meetingView) headers.push(selectionMode ? "" : "Action");
-  header.append(...headers.map((title) => element("th", title)));
-  $("thead").replaceChildren(header);
-  $("tbody").replaceChildren();
   $("#add").hidden = !meetingView || Boolean(selectionMode);
 
   if (meetingView) {
-    const recipientsByBarangay = new Map();
+    renderMeetingBoard(flippedIndex);
+    return;
+  }
+
+  const headers = ["No.", "Barangay", "Email address", "Barangay phone", "Punong Barangay", "Punong Barangay phone",
+    "Has meeting", "Has movement", "Emailed", "Texted", "Replied by text"];
+  const header = document.createElement("tr");
+  header.append(...headers.map((title) => element("th", title)));
+  $("thead").replaceChildren(header);
+  $("tbody").replaceChildren();
+
+  const movementNames = new Set(meetings.map((row) => row.Barangay));
+  const meetingNames = new Set(meetings.filter((row) => row.Status === filter).map((row) => row.Barangay));
+  for (const row of barangays) {
+    const name = row["Barangay Name"];
+    const hasMovement = movementNames.has(name);
+    if (!matches(name, row["Barangay Email Address"], row["Name of Punong Barangay"])) continue;
+    if (filter === "Emailed" && row["Email sent"] !== "Yes") continue;
+    if (filter === "Texted" && row.isTextSent !== "Yes") continue;
+    if (filter === "Replied by text" && row.isreplied !== "Yes") continue;
+    if (filter === "Has meeting" && row.isMeeting !== "Yes") continue;
+    if (filter === "Has movement: Yes" && !hasMovement) continue;
+    if (filter === "Has movement: No" && hasMovement) continue;
+    if (["Scheduled", "Complete"].includes(filter) && !meetingNames.has(name)) continue;
+    const label = name && !/^\d+$/.test(name) ? name : (name || "Missing name") + " (review source)";
+    const flags = [
+      outreachBadge(row, "isMeeting", "Has meeting", flippedIndex),
+      outreachBadge(row, "Email sent", "Emailed", flippedIndex),
+      outreachBadge(row, "isTextSent", "Texted", flippedIndex),
+      outreachBadge(row, "isreplied", "Replied by text", flippedIndex)
+    ];
+    const rosterRow = addRow([row["No."], label, row["Barangay Email Address"],
+      row["Official Barangay Landline or Barangay CP Number"] || "—",
+      row["Name of Punong Barangay"], row["Official Contact Number of Punong Barangay"] || "—",
+      flags[0], hasMovement ? "Yes" : "No", ...flags.slice(1)]);
     if (selectionMode) {
-      for (const contact of barangays) {
-        const name = contact["Barangay Name"];
-        const recipients = contactRecipients(contact);
-        recipientsByBarangay.set(name, [...(recipientsByBarangay.get(name) ?? []), ...recipients]);
-      }
+      rosterRow.cells[1].replaceChildren(recipientChoice(row, label, contactRecipients(row)));
+      continue;
     }
-    const selectedDay = $("#meeting-day").value;
-    const selectedDate = $("#meeting-date").value;
-    const currentDate = manilaDate.format(new Date());
-    const today = selectedDay === "today" ? currentDate : "";
-    const ordered = meetings.map((row, index) => ({ row, index }));
-    const rank = (row) => {
-      if (row.Status === "Scheduled") return row["Meeting date"] >= currentDate ? 0 : 1;
-      if (row.Status === "Complete") return 4;
-      return row["Meeting date"] ? 2 : 3;
-    };
-    ordered.sort(({ row: a }, { row: b }) => {
-      const group = rank(a);
-      const groupOrder = group - rank(b);
-      if (groupOrder) return groupOrder;
-      const dateOrder = (a["Meeting date"] || "").localeCompare(b["Meeting date"] || "");
-      const timeOrder = meetingMinutes(a) - meetingMinutes(b);
-      return group === 0 ? dateOrder || timeOrder : -(dateOrder || timeOrder);
+    const contactKeys = ["Barangay Email Address", "Official Barangay Landline or Barangay CP Number",
+      "Name of Punong Barangay", "Official Contact Number of Punong Barangay"];
+    contactKeys.forEach((key, index) => {
+      const cell = rosterRow.cells[index + 2];
+      enableContactEdit(cell, row, key, cell.dataset.label);
     });
-    for (const { row, index } of ordered) {
-      if (!matches(row.Barangay) || (filter && row.Status !== filter)) continue;
-      const date = row["Meeting date"];
-      const timestamp = Date.parse(date);
-      const day = Number.isFinite(timestamp) ? weekday.format(timestamp) : "—";
-      const matchesDay = today ? date === today : !selectedDay || day === selectedDay;
-      if (!matchesDay || (selectedDate && date !== selectedDate)) continue;
-      if (selectionMode) {
-        addSelectionMeetingRow(row, day, recipientsByBarangay.get(row.Barangay));
-        continue;
-      }
-      const canFlip = row.Status === "Scheduled" || row.Status === "Complete";
-      const badge = element(canFlip ? "button" : "span", row.Status);
-      badge.className = "badge " + row.Status.toLowerCase();
-      if (canFlip) {
-        const nextStatus = row.Status === "Scheduled" ? "Complete" : "Scheduled";
-        badge.type = "button";
-        badge.title = "Mark " + nextStatus.toLowerCase();
-        badge.setAttribute("aria-label", row.Barangay + ": " + row.Status + ". " + badge.title);
-        badge.onclick = async () => {
-          badge.disabled = true;
-          try {
-            await save("/api/meeting", { index, meeting: { ...row, Status: nextStatus } });
-            render(index);
-          } catch (error) {
-            $("#message").textContent = error.message;
-            badge.disabled = false;
-          }
-        };
-        if (index === flippedIndex) badge.classList.add("flipped");
-      }
-      const meetingRow = addRow([row.Barangay, date || "Pending", day, row.Time || "Pending", badge, row.Remark ?? ""],
-        () => editMeeting(row, index));
-      const targets = meetingMergeTargets(row, index, ordered);
-      meetingRow.oncontextmenu = (event) => {
-        event.preventDefault();
-        showMeetingMenu(row, index, targets, event.clientX, event.clientY, canFlip ? badge : null);
-      };
-      meetingRow.classList.add("meeting-row");
-      if (canFlip) {
-        const mobileBadge = element("span", row.Status);
-        mobileBadge.className = badge.className + " mobile-meeting-status";
-        badge.parentElement.append(mobileBadge);
-      }
-      meetingRow.tabIndex = 0;
-      meetingRow.setAttribute("aria-label", row.Barangay + " meeting");
-      const activateRow = () => {
-        if (compactMeetings.matches) {
-          const bounds = meetingRow.getBoundingClientRect();
-          showMeetingMenu(row, index, targets, bounds.left + 8, bounds.bottom, canFlip ? badge : null);
-        } else {
-          openBarangay(row.Barangay);
-        }
-      };
-      meetingRow.onclick = (event) => {
-        if (!event.target.closest("button")) activateRow();
-      };
-      meetingRow.onkeydown = (event) => {
-        if (event.target === meetingRow && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          activateRow();
-        }
-      };
-      if (index === flippedIndex) badge.focus({ preventScroll: true });
-    }
-  } else {
-    const movementNames = new Set(meetings.map((row) => row.Barangay));
-    const meetingNames = new Set(meetings.filter((row) => row.Status === filter).map((row) => row.Barangay));
-    for (const row of barangays) {
-      const name = row["Barangay Name"];
-      const hasMovement = movementNames.has(name);
-      if (!matches(name, row["Barangay Email Address"], row["Name of Punong Barangay"])) continue;
-      if (filter === "Emailed" && row["Email sent"] !== "Yes") continue;
-      if (filter === "Texted" && row.isTextSent !== "Yes") continue;
-      if (filter === "Replied by text" && row.isreplied !== "Yes") continue;
-      if (filter === "Has meeting" && row.isMeeting !== "Yes") continue;
-      if (filter === "Has movement: Yes" && !hasMovement) continue;
-      if (filter === "Has movement: No" && hasMovement) continue;
-      if (["Scheduled", "Complete"].includes(filter) && !meetingNames.has(name)) continue;
-      const label = name && !/^\d+$/.test(name) ? name : (name || "Missing name") + " (review source)";
-      const flags = [
-        outreachBadge(row, "isMeeting", "Has meeting", flippedIndex),
-        outreachBadge(row, "Email sent", "Emailed", flippedIndex),
-        outreachBadge(row, "isTextSent", "Texted", flippedIndex),
-        outreachBadge(row, "isreplied", "Replied by text", flippedIndex)
-      ];
-      const rosterRow = addRow([row["No."], label, row["Barangay Email Address"],
-        row["Official Barangay Landline or Barangay CP Number"] || "—",
-        row["Name of Punong Barangay"], row["Official Contact Number of Punong Barangay"] || "—",
-        flags[0], hasMovement ? "Yes" : "No", ...flags.slice(1)]);
-      if (selectionMode) {
-        rosterRow.cells[1].replaceChildren(recipientChoice(row, label, contactRecipients(row)));
-        continue;
-      }
-      const contactKeys = ["Barangay Email Address", "Official Barangay Landline or Barangay CP Number",
-        "Name of Punong Barangay", "Official Contact Number of Punong Barangay"];
-      contactKeys.forEach((key, index) => {
-        const cell = rosterRow.cells[index + 2];
-        enableContactEdit(cell, row, key, cell.dataset.label);
-      });
-      const disclosure = element("button", label);
-      disclosure.type = "button";
-      disclosure.className = "roster-disclosure";
-      disclosure.setAttribute("aria-expanded", "false");
-      const desktopName = element("span", label);
-      desktopName.className = "roster-desktop-name";
-      rosterRow.cells[1].replaceChildren(desktopName, disclosure);
-      disclosure.onclick = () => {
-        disclosure.setAttribute("aria-expanded", rosterRow.classList.toggle("roster-expanded"));
-      };
-      rosterRow.onclick = (event) => {
-        if (compactMeetings.matches && !event.target.closest("button, a")) disclosure.click();
-      };
-      flags.find((badge) => badge.classList.contains("flipped"))?.focus({ preventScroll: true });
-    }
+    const disclosure = element("button", label);
+    disclosure.type = "button";
+    disclosure.className = "roster-disclosure";
+    disclosure.setAttribute("aria-expanded", "false");
+    const desktopName = element("span", label);
+    desktopName.className = "roster-desktop-name";
+    rosterRow.cells[1].replaceChildren(desktopName, disclosure);
+    disclosure.onclick = () => {
+      disclosure.setAttribute("aria-expanded", rosterRow.classList.toggle("roster-expanded"));
+    };
+    rosterRow.onclick = (event) => {
+      if (compactMeetings.matches && !event.target.closest("button, a")) disclosure.click();
+    };
+    flags.find((badge) => badge.classList.contains("flipped"))?.focus({ preventScroll: true });
   }
   if (selectionMode) {
     $("#email-select-all").disabled = !document.querySelector(".meeting-email-choice input");
