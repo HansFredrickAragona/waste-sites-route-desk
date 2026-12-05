@@ -1,0 +1,853 @@
+{
+  "source_file": "barangay_sites-review-LATEST-NOV-26.json",
+  "source_exported_at": "2026-11-27T00:18:08.835Z",
+  "confirmed_barangay_count": 50,
+  "reviewed_site_count": 310,
+  "assigned_unique_site_count": 190,
+  "reverification_barangays": [
+    "Irisan"
+  ],
+  "assignment_policy": "Preserve every original driver/day/area/stop slot. Update only unique pin identity matches within that stop's barangay; unmatched pins stay unassigned.",
+  "pending_assignments": [
+    {
+      "barangay": "Atok Trail",
+      "id": "pin-5ea85263-894b-4577-9d21-4be17cced94f",
+      "name": "Collection site: Pulicay Res.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Atok Trail",
+      "id": "pin-2c433f83-a8db-4139-b900-ecc62df70a79",
+      "name": "Collection site: Dina Store",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Aurora Hill Proper",
+      "id": "pin-9dfac1f9-036c-422f-af9d-2ed37007d519",
+      "name": "Collection Site: PK_2-malvar",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Aurora Hill, South Central",
+      "id": "pin-46c75058-0fd0-4be6-93f4-dbb04f41d1db",
+      "name": "Collection site: Barangay hall",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Aurora Hill, South Central",
+      "id": "pin-4b163d1a-bda1-4a0d-b1b7-4226c237cebe",
+      "name": "Collection site: Sunrise",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-aabe08db-f677-40ed-81e2-f634736a9c45",
+      "name": "Collection Site:  Day care/tsd",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-1042b63f-85c5-40fc-9969-b99768c47896",
+      "name": "Collection Site:  Crystal cave integrated school",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-f72070e3-04c8-4240-aef6-b322116c46e0",
+      "name": "Collection Site:  crystaldale subdivision",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-60cb8ae3-081e-4395-91e4-3e07d0c14f6e",
+      "name": "Collection Site:  Purok 5",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-bf33546e-c30d-4ef0-8caf-b113596743d0",
+      "name": "Collection Site:  cruz del",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-39341b22-63f5-4249-9550-6903a0884c58",
+      "name": "Collection Site:  dalisay/waiting shed",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-cee71b9f-6511-4a04-9c6f-d9db844e35fd",
+      "name": "Collection Site:  infront of panis res.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-f4b48fea-5799-4fb0-92b7-52d99ecd011a",
+      "name": "Collection Site:  pines academy",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-6606b02c-4b2f-4cab-88b9-2054f6453412",
+      "name": "Collection Site:  infront of marcos res.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-888f914f-7117-498e-a148-d47b32aafb66",
+      "name": "Collection Site:  infront of tiongsan res.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-6f24d04e-7972-450a-b78c-a9f5ef8b9210",
+      "name": "Collection Site:  Cuanso/Jeep turning point",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-aad6f0b5-b5fd-481d-8234-0688a40ff2f5",
+      "name": "Collection Site:  mina/avema-dumo",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-b4739be6-07e4-4de4-94af-7f0014fc2f74",
+      "name": "Collection Site:  Tel-Equen",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-f63c8019-518b-4fa8-847e-7b4814747f47",
+      "name": "Collection Site:  Leonica",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-94190391-2732-4162-b8d3-2f7306379272",
+      "name": "Collection Site:  MJ House",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-97718566-7d6c-4941-b2de-bab6b4c45283",
+      "name": "Collection Site:  Peacock",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "pin-beb33748-b57b-438b-9cee-1e450db45e6d",
+      "name": "Collection site: Doris Area",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "site-bakakeng-central-012",
+      "name": "Collection Site:  Suntrust",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "site-bakakeng-central-013",
+      "name": "Collection Site:  Basilio/St peter",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "id": "site-bakakeng-central-014",
+      "name": "Collection Site:  Puregold",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "BGH Compound",
+      "id": "pin-3072120d-aebb-4b59-afa0-7b46a45da00b",
+      "name": "Collection site:  Staging area",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "BGH Compound",
+      "id": "pin-66ad61ed-6c8b-4aea-98f2-f53a2cb59600",
+      "name": "Collection site: Purok 1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Cabinet Hill-Teacher's Camp",
+      "id": "pin-bbb99847-8b76-40d2-b502-f04f1efbf23d",
+      "name": "Collection site: Teachers Camp",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camdas Subdivision",
+      "id": "site-camdas-subdivision-001",
+      "name": "Collection Site: Andoks",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-6347dfa4-a219-4231-8731-99679ede0acf",
+      "name": "Collection site : Zig Zag",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-fcd883c1-93ec-45b1-89e3-0a990bf5a72f",
+      "name": "Collection site: City LImit",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-d9570489-b206-4eb1-8fbb-b73ef2a88bfd",
+      "name": "Collection site: Lion's Head",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-8503c9f3-e87a-4b86-81fc-614b3d570ad2",
+      "name": "Collection site: Washingan",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-bd24b05a-fb9a-4dc6-8b16-3fd40eb460cd",
+      "name": "Collection site: Truck Container",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-484db2f8-f61f-446b-bd86-ca94228fbbfa",
+      "name": "Collection site: Police Checkpoint",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-9040d56c-6f31-4131-a8c4-0a7064d185d1",
+      "name": "Collection site: Gladiola Street",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-afb6c9ee-93bd-4a6e-9f20-b57f8c1e8e3e",
+      "name": "Collection site: Alexandria",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-7b2c5003-fc62-4c5f-8dd7-89452826bf38",
+      "name": "Collection site: Club house",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-d6f46245-afb8-4a8c-8678-918b5a01a963",
+      "name": "Collection site:WoodsGatew SUbdv.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-93cb910d-983e-4374-b4c0-054319261198",
+      "name": "Collection site: Creek",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-cc1ecc32-80e6-497d-a663-fb32e7b05b63",
+      "name": "Collection site: Pelota Court",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-af00f342-8b2b-44ea-8da0-e43d35a04f90",
+      "name": "Collection site: Merry Mount",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Camp 7",
+      "id": "pin-6557f41d-7de8-46be-944e-f07ed94ec3d6",
+      "name": "Collection site: Carino Street",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Campo Filipino",
+      "id": "pin-968245f8-42b0-4cea-a4e5-33021c68ce14",
+      "name": "Collection Site: roman ison road",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Campo Filipino",
+      "id": "pin-64916ff5-3794-46d1-9236-60c219275d1d",
+      "name": "Collection site: Mosque",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "id": "pin-82a38ac9-f939-497a-aa5b-227502ecf885",
+      "name": "Collection Site : Purok 3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-d05a8bca-c79b-4fcc-82ad-4eaaf132a197",
+      "name": "Collection site: Boundery",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-0fd1b6bc-a472-43f4-be6e-7118cb756389",
+      "name": "Collection site: Sentromas",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-bf01972e-8e98-4b8e-b77c-4de79802bc7d",
+      "name": "Collection site: Dontogan Court",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-13e7fb8d-211b-4aff-88ed-2303c16313b4",
+      "name": "Collection site: Entrance Adiwang",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-fe0dadc4-f6c7-43f2-b8f5-42ee55772934",
+      "name": "Collection site: Crossing",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-130df3fa-3711-4887-b97b-697ec63e83cb",
+      "name": "Collection site: Dontogan Elementary",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Dontogan",
+      "id": "pin-7533eab4-45c5-4aa6-8936-c44ecff57c71",
+      "name": "Collection site: second gate",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Gabriela Silang",
+      "id": "pin-62c30714-6a7a-4188-bb6f-4b0b5a6d8bab",
+      "name": "Collection site: BRGY HAll",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Lower",
+      "id": "pin-a4e5a8d4-7c8f-44f1-baea-2e2d8f26771a",
+      "name": "Collection site: Anido Alley",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "id": "pin-80c2e923-6694-4eb6-ae84-9f599d513558",
+      "name": "Collection site: Blue Ocean",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "id": "pin-05102844-7bd3-4491-aeb1-aebe937a6ae0",
+      "name": "Collection site:  Matrix",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "id": "pin-503238d6-1881-46be-a7a3-b4ae2eed57b0",
+      "name": "Collection site: Flebeng",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "id": "pin-3ccf4732-75ed-43f0-a7ce-7ff28a1a0e84",
+      "name": "Collection site: Goshen Land towe",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "id": "pin-d21353ee-89f9-4210-83b5-20204b436eaa",
+      "name": "Collection site: Coverd Court",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "id": "pin-1525462c-7d5f-459d-aa77-47f8a102e14b",
+      "name": "Collection site: Brentvill",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Gibraltar",
+      "id": "pin-0c44f965-fc4f-4162-a498-fc1534fb055c",
+      "name": "Collection site: Near Ramos res.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Gibraltar",
+      "id": "pin-daba62e4-74f5-4cc2-ab21-e4a387482cfc",
+      "name": "Collection site: 250 Purok 3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Gibraltar",
+      "id": "site-gibraltar-002",
+      "name": "Collection Site: Baltazar corner",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Gibraltar",
+      "id": "site-gibraltar-003",
+      "name": "Collection Site: Along Baltazar Street",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Happy Hollow",
+      "id": "pin-1287f033-86d8-436f-83e1-56075f99f75c",
+      "name": "Collection site : Upper Purok 1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Happy Hollow",
+      "id": "pin-3bdd1493-e344-491d-ac77-9092cd6db9dc",
+      "name": "Collection site: Purok 3 extension",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-c5a07c7c-d59b-4192-a851-76fc24d61098",
+      "name": "Collection site: Tiong San",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-556d916f-2a35-47da-91c4-d0988b7ff6ca",
+      "name": "Collection site: Fil AM",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-06c34c07-31ed-445f-a4d7-1333e10ba47e",
+      "name": "Collection site: Robes",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-3f08e740-d56c-4fb6-9682-bf30321f3de9",
+      "name": "Collection site: BDO",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-c244a1dc-5fd7-4d4d-90ee-b3e6135206be",
+      "name": "Collection site: Denmarrk",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-ec583904-2a00-4494-b6b2-e4e9817d7159",
+      "name": "Collection site: Dacanay",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-f496f670-e8c3-4bf4-ae2b-2366faa3efbd",
+      "name": "Collection site: Dac-pano area",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-53b74e7d-d05f-4167-8ab8-1f744287ff54",
+      "name": "Collection site: Sabong area",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Imelda R. Marcos",
+      "id": "pin-8cd9c82e-6372-4626-9a87-f68e24a4bda7",
+      "name": "Collection site: Summer Pines",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "pin-62f392cf-f531-46ee-bf62-98259d45d6ef",
+      "name": "Collection site: P_19_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "pin-d85b5170-9038-4a71-a147-85312fc9d972",
+      "name": "Collection Site: P_1_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-001",
+      "name": "Collection Site: P_13_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-018",
+      "name": "Collection Site : P_8_2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-023",
+      "name": "Collection Site: P_14 Proper_3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-027",
+      "name": "Collection Site: P_14 lower_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-029",
+      "name": "Collection Site: P_14 lower_2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-030",
+      "name": "Collection Site: P_14 lower_3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-033",
+      "name": "Collection Site: P_18_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-034",
+      "name": "Collection Site: P_18_2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-040",
+      "name": "Collection Site: P_20_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-041",
+      "name": "Collection Site: P_20_2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-042",
+      "name": "Collection Site: P_N_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-044",
+      "name": "Collection Site: P_20_3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-045",
+      "name": "Collection Site: P_20_4",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-047",
+      "name": "Collection Site: P_22_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-050",
+      "name": "Collection Site: P_21_2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-051",
+      "name": "Collection Site: P_19_3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Irisan",
+      "id": "site-irisan-068",
+      "name": "Collection Site: P_24_2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Kayang-Hilltop",
+      "id": "site-kayang-hilltop-001",
+      "name": "Collection Site: Hilltop d.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Kayang-Hilltop",
+      "id": "site-kayang-hilltop-002",
+      "name": "Collection Site: 1st Kayang Zandueta",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Mines View Park",
+      "id": "pin-07225b10-520c-4bc3-a526-23010e7058d1",
+      "name": "Collection site: Good Sheperd",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quezon Hill, Upper",
+      "id": "pin-b1507037-f7bf-4698-85f8-0b4601cc343a",
+      "name": "Collection site: Bronze",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino Hill, East",
+      "id": "pin-7f0b80a3-eff3-4108-b651-2774a79c231c",
+      "name": "Collection Site : Station 5",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino Hill, East",
+      "id": "pin-f80f3821-d0b8-43c9-8a94-970eab613d1a",
+      "name": "Collection Site: Station 4",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino Hill, Lower",
+      "id": "pin-ed08db5d-75ca-4996-88ed-2d95767d7e54",
+      "name": "Collection site: Tabora",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino Hill, Lower",
+      "id": "pin-27efc65e-4274-48dd-9bb0-22b82dae4ebd",
+      "name": "Collection site : Basketball court",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino Hill, Lower",
+      "id": "pin-12e18e4b-4643-454f-8a80-92761f402c12",
+      "name": "Collection site: Barangay Hall",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-f2c831b3-e8fb-440c-9ba7-d6852b0e9ce9",
+      "name": "Collection site: Dr Carino _ 2",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-7b454f88-ac96-4a33-8809-a765b5e4c0db",
+      "name": "Collection site: Dr. Carino gaurd outpost",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-35d4c26f-fc83-4f38-b434-43868c0f4e3c",
+      "name": "Collection site: Dalia",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-c07b896e-6817-4d55-bafb-2041694f9682",
+      "name": "Collection site: Camillia Ext.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-a8013a41-7b02-40a9-8619-04b704d9452a",
+      "name": "Collection site: Magnolia",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-7e321c50-4db5-4200-aa4a-3d67ae1f2b00",
+      "name": "Collection site: Everlasting Marker",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-de9c6e08-627d-4b60-8bd4-372489dea9a3",
+      "name": "Collection site: Everlasting Waiting Shed",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "id": "pin-88e5e595-43fb-4d7f-a787-639ac9e9b00b",
+      "name": "Collection site: Basketball Court",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Rock Quarry, Upper",
+      "id": "pin-81afbc46-3ec7-44b2-8073-734178d734a1",
+      "name": "Collection site: Sudaypan street",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "San Roque Village",
+      "id": "pin-45570b08-b5e0-4610-aefa-419efc1ab276",
+      "name": "Collection site: Tita grace store",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "San Roque Village",
+      "id": "pin-81fb9ebd-22bc-4b5e-aa49-1186550806dc",
+      "name": "Collection site: Gundran Store",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "San Roque Village",
+      "id": "pin-af9ad65c-c4a5-45c0-a54e-d3ea6a4a9751",
+      "name": "Collection site: Haroli",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "San Roque Village",
+      "id": "pin-087f6923-1cf4-4f6e-acf2-b04df175f243",
+      "name": "Collection site: Sky rise",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Teodora Alonzo",
+      "id": "pin-e4f43ed0-e1b8-4715-9ceb-233e332fab77",
+      "name": "Collection site: Conya APT.",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Victoria Village",
+      "id": "pin-d36ff828-b761-4f61-9cca-1c3672611e2f",
+      "name": "Collection site: Purok 3",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    },
+    {
+      "barangay": "Victoria Village",
+      "id": "pin-43512586-8902-402a-a1a5-976ae33aace2",
+      "name": "Collection site: Purok 7_1",
+      "kind": "site",
+      "reason": "No unique original route-stop identity; not assigned"
+    }
+  ]
+}

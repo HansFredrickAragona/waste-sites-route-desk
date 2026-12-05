@@ -1,0 +1,1837 @@
+{
+  "source_file": "barangay_sites-review-LATEST-NOV-26.json",
+  "source_exported_at": "2026-11-27T00:18:08.835Z",
+  "confirmed_barangay_count": 50,
+  "reviewed_site_count": 310,
+  "assigned_unique_site_count": 159,
+  "reverification_barangays": [
+    "Irisan"
+  ],
+  "assignment_policy": "Use existing v6 barangay/day assignments; split routes require a unique original coordinate match. Pending rows are not assigned to a driver. Old area pickup times are v6 references; per-site schedule is the reviewed schedule.",
+  "pending_assignments": [
+    {
+      "barangay": "Aurora Hill Proper",
+      "kind": "site",
+      "id": "pin-9dfac1f9-036c-422f-af9d-2ed37007d519",
+      "name": "Collection Site: PK_2-malvar",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Aurora Hill Proper",
+      "kind": "site",
+      "id": "site-aurora-hill-proper-malvar-sgt-floresca-001",
+      "name": "Collection Site: PRK_1_1",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Aurora Hill Proper",
+      "kind": "site",
+      "id": "site-aurora-hill-proper-malvar-sgt-floresca-002",
+      "name": "Collection Site: Waiting Shed",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Aurora Hill Proper",
+      "kind": "site",
+      "id": "site-aurora-hill-proper-malvar-sgt-floresca-003",
+      "name": "Collection Site: water district",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Aurora Hill Proper",
+      "kind": "site",
+      "id": "site-aurora-hill-proper-malvar-sgt-floresca-004",
+      "name": "Collection Site: Rimando_1",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Aurora Hill Proper",
+      "kind": "site",
+      "id": "site-aurora-hill-proper-malvar-sgt-floresca-005",
+      "name": "Collection Site: PRK_3 Entrance",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Aurora Hill, North Central",
+      "kind": "site",
+      "id": "site-aurora-hill-north-central-002",
+      "name": "Collection Site: PRK 1",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-aabe08db-f677-40ed-81e2-f634736a9c45",
+      "name": "Collection Site:  Day care/tsd",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-aabe08db-f677-40ed-81e2-f634736a9c45",
+      "name": "Collection Site:  Day care/tsd",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-1042b63f-85c5-40fc-9969-b99768c47896",
+      "name": "Collection Site:  Crystal cave integrated school",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-1042b63f-85c5-40fc-9969-b99768c47896",
+      "name": "Collection Site:  Crystal cave integrated school",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-f72070e3-04c8-4240-aef6-b322116c46e0",
+      "name": "Collection Site:  crystaldale subdivision",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-f72070e3-04c8-4240-aef6-b322116c46e0",
+      "name": "Collection Site:  crystaldale subdivision",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-60cb8ae3-081e-4395-91e4-3e07d0c14f6e",
+      "name": "Collection Site:  Purok 5",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-60cb8ae3-081e-4395-91e4-3e07d0c14f6e",
+      "name": "Collection Site:  Purok 5",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-bf33546e-c30d-4ef0-8caf-b113596743d0",
+      "name": "Collection Site:  cruz del",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-bf33546e-c30d-4ef0-8caf-b113596743d0",
+      "name": "Collection Site:  cruz del",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-39341b22-63f5-4249-9550-6903a0884c58",
+      "name": "Collection Site:  dalisay/waiting shed",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-39341b22-63f5-4249-9550-6903a0884c58",
+      "name": "Collection Site:  dalisay/waiting shed",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-cee71b9f-6511-4a04-9c6f-d9db844e35fd",
+      "name": "Collection Site:  infront of panis res.",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-cee71b9f-6511-4a04-9c6f-d9db844e35fd",
+      "name": "Collection Site:  infront of panis res.",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-f4b48fea-5799-4fb0-92b7-52d99ecd011a",
+      "name": "Collection Site:  pines academy",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-f4b48fea-5799-4fb0-92b7-52d99ecd011a",
+      "name": "Collection Site:  pines academy",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-6606b02c-4b2f-4cab-88b9-2054f6453412",
+      "name": "Collection Site:  infront of marcos res.",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-6606b02c-4b2f-4cab-88b9-2054f6453412",
+      "name": "Collection Site:  infront of marcos res.",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-888f914f-7117-498e-a148-d47b32aafb66",
+      "name": "Collection Site:  infront of tiongsan res.",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-888f914f-7117-498e-a148-d47b32aafb66",
+      "name": "Collection Site:  infront of tiongsan res.",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-6f24d04e-7972-450a-b78c-a9f5ef8b9210",
+      "name": "Collection Site:  Cuanso/Jeep turning point",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-6f24d04e-7972-450a-b78c-a9f5ef8b9210",
+      "name": "Collection Site:  Cuanso/Jeep turning point",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-aad6f0b5-b5fd-481d-8234-0688a40ff2f5",
+      "name": "Collection Site:  mina/avema-dumo",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-aad6f0b5-b5fd-481d-8234-0688a40ff2f5",
+      "name": "Collection Site:  mina/avema-dumo",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-b4739be6-07e4-4de4-94af-7f0014fc2f74",
+      "name": "Collection Site:  Tel-Equen",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-b4739be6-07e4-4de4-94af-7f0014fc2f74",
+      "name": "Collection Site:  Tel-Equen",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-f63c8019-518b-4fa8-847e-7b4814747f47",
+      "name": "Collection Site:  Leonica",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-f63c8019-518b-4fa8-847e-7b4814747f47",
+      "name": "Collection Site:  Leonica",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-94190391-2732-4162-b8d3-2f7306379272",
+      "name": "Collection Site:  MJ House",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-94190391-2732-4162-b8d3-2f7306379272",
+      "name": "Collection Site:  MJ House",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-97718566-7d6c-4941-b2de-bab6b4c45283",
+      "name": "Collection Site:  Peacock",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-97718566-7d6c-4941-b2de-bab6b4c45283",
+      "name": "Collection Site:  Peacock",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-beb33748-b57b-438b-9cee-1e450db45e6d",
+      "name": "Collection site: Doris Area",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "pin-beb33748-b57b-438b-9cee-1e450db45e6d",
+      "name": "Collection site: Doris Area",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-006",
+      "name": "Collection Site:  Teacher's Village /Bengao",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-006",
+      "name": "Collection Site:  Teacher's Village /Bengao",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-007",
+      "name": "Removed Site: Kalyana Drive",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-012",
+      "name": "Collection Site:  Suntrust",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-012",
+      "name": "Collection Site:  Suntrust",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-013",
+      "name": "Collection Site:  Basilio/St peter",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-013",
+      "name": "Collection Site:  Basilio/St peter",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-014",
+      "name": "Collection Site:  Puregold",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-014",
+      "name": "Collection Site:  Puregold",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-015",
+      "name": "Collection Site:  Hollywood",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-015",
+      "name": "Collection Site:  Hollywood",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-027",
+      "name": "Collection Site: TG Homes/Aspulan",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-028",
+      "name": "Collection Site:  Destiny/Brgy Hall",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-028",
+      "name": "Collection Site:  Destiny/Brgy Hall",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-029",
+      "name": "Collection Site:  Lower Kitma",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-029",
+      "name": "Collection Site:  Lower Kitma",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-030",
+      "name": "Collection Site:  Jasa",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-030",
+      "name": "Collection Site:  Jasa",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-031",
+      "name": "Collection Site:  Upper Kitma",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-031",
+      "name": "Collection Site:  Upper Kitma",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-032",
+      "name": "Collection Site:  De Guia lane",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "site",
+      "id": "site-bakakeng-central-032",
+      "name": "Collection Site:  De Guia lane",
+      "day": "Sunday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "firing_line",
+      "id": "line-0485c859-89c1-4504-b7b7-40c78e4f99c3",
+      "name": "Firing Line: Suello Main rd",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "firing_line",
+      "id": "line-a47da76b-1029-44c7-89b4-24dc67d2c9ed",
+      "name": "Firing Line: Gulf View Subd.",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "firing_line",
+      "id": "line-ba3032f7-4041-4a58-91ee-f560fa6ed693",
+      "name": "Firing Line: Elizabeth Court Sbd.",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "firing_line",
+      "id": "line-4d1d062a-36c5-4afe-8f4f-80fda7668cb7",
+      "name": "Firing Line: Foothill",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "firing_line",
+      "id": "line-cf599605-5070-4237-8eb4-de203323b65a",
+      "name": "Firing Line: Crystal Cave Main rd - TSD",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Bakakeng Central",
+      "kind": "firing_line",
+      "id": "line-f3da6f43-a91c-4e30-8d18-02ac9857381c",
+      "name": "Firing Line : Sto Nino",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Brookside",
+      "kind": "firing_line",
+      "id": "line-6ccacd38-1782-440b-93d6-7d4444aa48ca",
+      "name": "House-House PRK_1",
+      "day": "Monday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Cabinet Hill-Teacher's Camp",
+      "kind": "site",
+      "id": "pin-bbb99847-8b76-40d2-b502-f04f1efbf23d",
+      "name": "Collection site: Teachers Camp",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Cabinet Hill-Teacher's Camp",
+      "kind": "site",
+      "id": "site-cabinet-hill-teacher-s-camp-001",
+      "name": "Collection Site: Tanod Outpost",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camdas Subdivision",
+      "kind": "site",
+      "id": "site-camdas-subdivision-001",
+      "name": "Collection Site: Andoks",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camdas Subdivision",
+      "kind": "site",
+      "id": "site-camdas-subdivision-002",
+      "name": "Collection Site: MidLand",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-6347dfa4-a219-4231-8731-99679ede0acf",
+      "name": "Collection site : Zig Zag",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-fcd883c1-93ec-45b1-89e3-0a990bf5a72f",
+      "name": "Collection site: City LImit",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-d9570489-b206-4eb1-8fbb-b73ef2a88bfd",
+      "name": "Collection site: Lion's Head",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-8503c9f3-e87a-4b86-81fc-614b3d570ad2",
+      "name": "Collection site: Washingan",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-bd24b05a-fb9a-4dc6-8b16-3fd40eb460cd",
+      "name": "Collection site: Truck Container",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-484db2f8-f61f-446b-bd86-ca94228fbbfa",
+      "name": "Collection site: Police Checkpoint",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-9040d56c-6f31-4131-a8c4-0a7064d185d1",
+      "name": "Collection site: Gladiola Street",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-afb6c9ee-93bd-4a6e-9f20-b57f8c1e8e3e",
+      "name": "Collection site: Alexandria",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-7b2c5003-fc62-4c5f-8dd7-89452826bf38",
+      "name": "Collection site: Club house",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-d6f46245-afb8-4a8c-8678-918b5a01a963",
+      "name": "Collection site:WoodsGatew SUbdv.",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-93cb910d-983e-4374-b4c0-054319261198",
+      "name": "Collection site: Creek",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-cc1ecc32-80e6-497d-a663-fb32e7b05b63",
+      "name": "Collection site: Pelota Court",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-af00f342-8b2b-44ea-8da0-e43d35a04f90",
+      "name": "Collection site: Merry Mount",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "pin-6557f41d-7de8-46be-944e-f07ed94ec3d6",
+      "name": "Collection site: Carino Street",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-001",
+      "name": "Collection Site: Bridge",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-002",
+      "name": "Collection Site: Pias",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-003",
+      "name": "Collection Site: Mr. Doughnut",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-004",
+      "name": "Collection Site: Waiting Shed",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-005",
+      "name": "Collection Site: :Lexber Heights_Bernard",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-006",
+      "name": "Collection Site: Small world",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-007",
+      "name": "Collection Site: Lexber_Avocado",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-008",
+      "name": "Collection Site: Entrance_Lexber",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-009",
+      "name": "Collection Site:  Conception Drive",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-010",
+      "name": "Collection Site: Kings Court",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-011",
+      "name": "Collection Site: Waiting Shed_ Agpawa",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-012",
+      "name": "Collection Site: woodsville",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-013",
+      "name": "Collection Site: Senato Steet.",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-014",
+      "name": "Collection site : Homestead",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-015",
+      "name": "Collection Site: Parisas",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-016",
+      "name": "Collection site: binay-an compd.",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-017",
+      "name": "Collection Site: Woodsgate Entrance",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-018",
+      "name": "Collection site: JIC",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-019",
+      "name": "Collection Site: Diwag Store",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "site",
+      "id": "site-camp-7-020",
+      "name": "Collection Site: Amistad Bridge",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "firing_line",
+      "id": "line-ac604076-94f4-486d-a490-9bd99853eb09",
+      "name": "House-To-House:  after lions head",
+      "day": "Monday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "firing_line",
+      "id": "line-79be6fb3-b589-4866-a107-5ad2dd74cbe5",
+      "name": "House-to-House before lions",
+      "day": "Monday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "firing_line",
+      "id": "line-f896f539-c54e-425b-80ff-0a3c658bb081",
+      "name": "House-to-House Petersville Subdv.",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "firing_line",
+      "id": "line-e244c0e6-00ca-4237-b1ef-1b87014be2b2",
+      "name": "House-to-House Phase 2 Ritch Gate",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Camp 7",
+      "kind": "firing_line",
+      "id": "line-b693b3ff-c0bf-4be2-b1a3-cb7b0b6c4201",
+      "name": "House-to-house: Ritch Gate Cottage 2, Phase 1",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Campo Filipino",
+      "kind": "firing_line",
+      "id": "line-0443f0b8-c921-470b-9ff5-457762a25e13",
+      "name": "House-to-House: Campo Filipino",
+      "day": "Monday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "pin-82a38ac9-f939-497a-aa5b-227502ecf885",
+      "name": "Collection Site : Purok 3",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "site-dominican-hill-mirador-001",
+      "name": "Collection Site: Barangay Hall",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "site-dominican-hill-mirador-002",
+      "name": "Collection Site: Purok 4",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "site-dominican-hill-mirador-003",
+      "name": "Collection Site: URDHI",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "site-dominican-hill-mirador-004",
+      "name": "Collection Site: Purok 6",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "site-dominican-hill-mirador-005",
+      "name": "Collection Site: Removed",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Dominican Hill-Mirador",
+      "kind": "site",
+      "id": "site-dominican-hill-mirador-006",
+      "name": "Collection Site : St Theresa",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Lower",
+      "kind": "firing_line",
+      "id": "line-631c2408-4976-4b5b-9c2b-74d30893b0cd",
+      "name": "Firing line:  Buddha Temple",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "site",
+      "id": "pin-80c2e923-6694-4eb6-ae84-9f599d513558",
+      "name": "Collection site: Blue Ocean",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "site",
+      "id": "pin-05102844-7bd3-4491-aeb1-aebe937a6ae0",
+      "name": "Collection site:  Matrix",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "site",
+      "id": "pin-503238d6-1881-46be-a7a3-b4ae2eed57b0",
+      "name": "Collection site: Flebeng",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "site",
+      "id": "pin-3ccf4732-75ed-43f0-a7ce-7ff28a1a0e84",
+      "name": "Collection site: Goshen Land towe",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "site",
+      "id": "pin-d21353ee-89f9-4210-83b5-20204b436eaa",
+      "name": "Collection site: Coverd Court",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "site",
+      "id": "pin-1525462c-7d5f-459d-aa77-47f8a102e14b",
+      "name": "Collection site: Brentvill",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "firing_line",
+      "id": "line-d4dba1c7-9c45-44fe-beb6-31f6dcb9487f",
+      "name": "House - Haus: Laubach",
+      "day": "Saturday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "firing_line",
+      "id": "line-05de30ea-8c3c-49e6-a463-1ca93245d79c",
+      "name": "House - House: Pua's Property",
+      "day": "Friday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "General Luna, Upper",
+      "kind": "firing_line",
+      "id": "line-d796fe8c-b2c1-458f-b595-c0595e5840c3",
+      "name": "House - House : Bent Road",
+      "day": "Thursday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "pin-0c44f965-fc4f-4162-a498-fc1534fb055c",
+      "name": "Collection site: Near Ramos res.",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "pin-daba62e4-74f5-4cc2-ab21-e4a387482cfc",
+      "name": "Collection site: 250 Purok 3",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-001",
+      "name": "Collection Site: Below/near barangay hall",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-002",
+      "name": "Collection Site: Baltazar corner",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-003",
+      "name": "Collection Site: Along Baltazar Street",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-004",
+      "name": "Collection Site: waiting shed",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-005",
+      "name": "Collection Site: Near Jeepney terminal",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-006",
+      "name": "Collection Site : Grumpy joe parking",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-007",
+      "name": "LUALHATI SITE",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-008",
+      "name": "LUALHATI SITE 2",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-010",
+      "name": "Collection Site: satellite market",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-011",
+      "name": "Collcetion Site: waiting Shed , Grace bible",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "site",
+      "id": "site-gibraltar-012",
+      "name": "Collection Site: Waiting Shed PRK 3",
+      "day": "Thursday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Gibraltar",
+      "kind": "firing_line",
+      "id": "line-5d4231e2-0acb-4ac0-b381-1fba24839ad4",
+      "name": "Firing line: Gibraltar",
+      "day": "",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-001",
+      "name": "Collection Site: February St",
+      "day": "Wednesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-001",
+      "name": "Collection Site: February St",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-002",
+      "name": "Collection Site : Dar 1",
+      "day": "Wednesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-002",
+      "name": "Collection Site : Dar 1",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-003",
+      "name": "Collection Site : Easter Compound",
+      "day": "Wednesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-003",
+      "name": "Collection Site : Easter Compound",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-004",
+      "name": "Collection Site : Seminary",
+      "day": "Wednesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Guisad Central",
+      "kind": "site",
+      "id": "site-guisad-central-004",
+      "name": "Collection Site : Seminary",
+      "day": "Saturday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "pin-62f392cf-f531-46ee-bf62-98259d45d6ef",
+      "name": "Collection site: P_19_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "pin-d85b5170-9038-4a71-a147-85312fc9d972",
+      "name": "Collection Site: P_1_1",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-001",
+      "name": "Collection Site: P_13_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-002",
+      "name": "Collection Site: P_1_2",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-004",
+      "name": "Collection Site: P_1_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-005",
+      "name": "Collection Site: P_3_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-006",
+      "name": "Collection Site: P_2_1",
+      "day": "Friday",
+      "reason": "Multiple driver/route matches"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-008",
+      "name": "Collection Site: P_2_2",
+      "day": "Friday",
+      "reason": "Multiple driver/route matches"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-009",
+      "name": "Collection Site: P_4_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-010",
+      "name": "Collection Site: P_5_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-011",
+      "name": "Collection Site : P_6_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-012",
+      "name": "Collection Site: P_7_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-013",
+      "name": "Collection Site: P_8_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-016",
+      "name": "Collection Site: P_9a_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-018",
+      "name": "Collection Site : P_8_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-020",
+      "name": "Collection Site: P_13_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-021",
+      "name": "Collection Site: P_14 Proper_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-022",
+      "name": "Collection Site: P_14 Proper_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-023",
+      "name": "Collection Site: P_14 Proper_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-024",
+      "name": "Collection Site: P_14a_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-026",
+      "name": "Collection Site: P_14_2",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-027",
+      "name": "Collection Site: P_14 lower_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-029",
+      "name": "Collection Site: P_14 lower_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-030",
+      "name": "Collection Site: P_14 lower_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-032",
+      "name": "Collection Site: P_16_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-033",
+      "name": "Collection Site: P_18_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-034",
+      "name": "Collection Site: P_18_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-035",
+      "name": "Collection Site: P_19_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-037",
+      "name": "Collection Site: P_12_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-038",
+      "name": "Collection Site: P_12_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-039",
+      "name": "Collection Site: P_12_1r",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-040",
+      "name": "Collection Site: P_20_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-041",
+      "name": "Collection Site: P_20_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-042",
+      "name": "Collection Site: P_N_1",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-044",
+      "name": "Collection Site: P_20_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-045",
+      "name": "Collection Site: P_20_4",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-047",
+      "name": "Collection Site: P_22_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-048",
+      "name": "Collection Site: P_22_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-049",
+      "name": "Collection Site: P_21_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-050",
+      "name": "Collection Site: P_21_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-051",
+      "name": "Collection Site: P_19_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-052",
+      "name": "Collection Site: P_19_4",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-053",
+      "name": "Collection Site: P_18_3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-056",
+      "name": "Collection Site: P_23_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-058",
+      "name": "Collection Site: P_23_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-059",
+      "name": "Collection Site: P_25_1",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-061",
+      "name": "Collection Site: P_N_2",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-062",
+      "name": "Collection Site: P_N_3",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-063",
+      "name": "Collection Site: P_N_4",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-064",
+      "name": "Collection Site: P_N_5",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-065",
+      "name": "Collection Site: P_N_6",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-066",
+      "name": "Collection Site: P_N_7",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-067",
+      "name": "Collection Site: P_N_1r",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Irisan",
+      "kind": "site",
+      "id": "site-irisan-068",
+      "name": "Collection Site: P_24_2",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Kayang-Hilltop",
+      "kind": "site",
+      "id": "site-kayang-hilltop-002",
+      "name": "Collection Site: 1st Kayang Zandueta",
+      "day": "",
+      "reason": "Pickup day missing or unrecognized"
+    },
+    {
+      "barangay": "Mines View Park",
+      "kind": "site",
+      "id": "site-mines-view-park-001",
+      "name": "Collection Site:  Waiting Shed",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Mines View Park",
+      "kind": "firing_line",
+      "id": "line-2f477f5c-3467-4d76-97d8-eb926a2edf43",
+      "name": "house-to-house: europa",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Mines View Park",
+      "kind": "firing_line",
+      "id": "line-4767bf5d-f33b-4757-be2f-384e6bbbebe7",
+      "name": "house-to-house: green mansion",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Quezon Hill, Upper",
+      "kind": "site",
+      "id": "pin-b1507037-f7bf-4698-85f8-0b4601cc343a",
+      "name": "Collection site: Bronze",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quezon Hill, Upper",
+      "kind": "site",
+      "id": "site-quezon-hill-upper-001",
+      "name": "Collection Site: Copper",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quezon Hill, Upper",
+      "kind": "site",
+      "id": "site-quezon-hill-upper-002",
+      "name": "Collection Site: Silver",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quezon Hill, Upper",
+      "kind": "site",
+      "id": "site-quezon-hill-upper-003",
+      "name": "Collection Site: Chrome",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quirino Hill, East",
+      "kind": "site",
+      "id": "pin-7f0b80a3-eff3-4108-b651-2774a79c231c",
+      "name": "Collection Site : Station 5",
+      "day": "Wednesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quirino Hill, East",
+      "kind": "site",
+      "id": "pin-7f0b80a3-eff3-4108-b651-2774a79c231c",
+      "name": "Collection Site : Station 5",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "kind": "site",
+      "id": "pin-f2c831b3-e8fb-440c-9ba7-d6852b0e9ce9",
+      "name": "Collection site: Dr Carino _ 2",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "kind": "site",
+      "id": "pin-7b454f88-ac96-4a33-8809-a765b5e4c0db",
+      "name": "Collection site: Dr. Carino gaurd outpost",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "kind": "firing_line",
+      "id": "line-0d3b642a-6832-4841-ac5e-194dbc0771de",
+      "name": "House-To -House",
+      "day": "Wednesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Quirino-Magsaysay, Upper",
+      "kind": "firing_line",
+      "id": "line-a893d2c9-2751-40d6-b976-33e0a2749b52",
+      "name": "House-To-House: Everlasting",
+      "day": "Wednesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "San Roque Village",
+      "kind": "firing_line",
+      "id": "line-d0421cd2-0267-4d52-bbbe-8b08023e1bbc",
+      "name": "House-To-House: National road",
+      "day": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Sanitary Camp, North",
+      "kind": "site",
+      "id": "site-sanitary-camp-north-001",
+      "name": "Collect Site: Bridge",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Sanitary Camp, North",
+      "kind": "site",
+      "id": "site-sanitary-camp-north-002",
+      "name": "Collection Site:  Purok 1",
+      "day": "Tuesday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Sanitary Camp, North",
+      "kind": "firing_line",
+      "id": "line-e61b0dd6-f984-4342-9cbd-60cac2cd16ff",
+      "name": "House-to-House: evangelista",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Sanitary Camp, South",
+      "kind": "site",
+      "id": "site-sanitary-camp-south-004",
+      "name": "Collection Site: Intersection",
+      "day": "Monday",
+      "reason": "No unique existing driver/day match"
+    },
+    {
+      "barangay": "Teodora Alonzo",
+      "kind": "firing_line",
+      "id": "line-fa23f46e-4f35-45a2-af6e-da69d4fe756e",
+      "name": "House - to - House: Lower",
+      "day": "Tuesday",
+      "reason": "Firing line retained in review attachment; driver assignment required"
+    },
+    {
+      "barangay": "Victoria Village",
+      "kind": "site",
+      "id": "pin-d36ff828-b761-4f61-9cca-1c3672611e2f",
+      "name": "Collection site: Purok 3",
+      "day": "Friday",
+      "reason": "No unique existing driver/day match"
+    }
+  ]
+}
