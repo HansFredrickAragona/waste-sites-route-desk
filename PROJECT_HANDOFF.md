@@ -1,5 +1,21 @@
 # PROJECT HANDOFF
 
+## Dashboard bottom-card height stretch — 2026-12-05
+
+On desktop the two bottom Dashboard cards (**Barangay outreach status** and **Meetings per day**) stretch to the bottom of the viewport with a 1px gap. `#dashboard-panel` fills the workspace as a grid with rows `auto auto minmax(min-content, 1fr)`; both cards stretch, the outreach bars stay top-aligned, and the daily-meeting list grows and scrolls. The workspace bottom padding drops to 1px while the dashboard is visible. The layout uses `min-content` as the chart-row floor, so short windows and phones flow/scroll instead of collapsing the daily list.
+
+## Dashboard outreach status bars — 2026-12-05
+
+The Barangay outreach status chart now uses four horizontal stacked bars (Emailed, Texted, Replied by text, Has meeting) instead of concentric rings, so all four share one width scale and match the Meetings per day bars. Each row shows its label, exact Yes/Not-marked counts, and a full-width bar with the Yes share in its status colour over a neutral track; the checkboxes still toggle rows. This supersedes the earlier concentric-ring description. Other dashboard cards are unchanged.
+
+## Dashboard four status pies — 2026-12-05
+
+The Dashboard's single meeting-status pie was replaced by four pies under "Barangays by status": **Email** (Emailed / Not emailed), **Text** (Texted / Not texted), **Reply by text** (Replied / Not replied), and **Movement** (Complete / Scheduled / Not set / No meeting). Every pie counts each roster barangay once; the flag pies read `Email sent`, `isTextSent`, and `isreplied`, while the movement pie keeps the Complete > Scheduled > Not set priority. A shared `renderPie()` helper drives all four, with a 2x2 grid on desktop and a single column on phones. The outreach-ring chart and Meeting totals are unchanged.
+
+## Manual dashboard refresh — 2026-12-05
+
+The outreach tracker Dashboard no longer polls. The former 10-second `setInterval` and the `visibilitychange` auto-refresh were removed. The Dashboard loads `/api/state` when opened and then refreshes only through a new **Refresh** button in the Dashboard header; the button is disabled while a request is in flight and the status pill reads "Updated · Last checked …". The guard that prevents a stale response from overwriting a newer save or interrupting an open editor remains. README and `UI_SPEC.md` were updated to match. No data, CSV, endpoint, or export behavior changed.
+
 ## Jira-inspired Kanban UI and drag-and-drop — 2026-12-05
 
 The separate outreach tracker (`contact_barangays/outreach-tracker/`) now uses a Jira-inspired shell and Kanban board while preserving `server.py`, CSV schemas, API endpoints/payloads, calculations, filters, and exports. A unified sticky `.topbar` holds branding, workspace label, `Export as`, and `Import CSV`; a sticky 240px desktop `.sidebar` holds the project summary, `WORKSPACE` ARIA tabs (**Dashboard**, **Meetings**, **Barangays**), a reserved `MANAGEMENT` placeholder, and the local-storage footer (collapsing to the horizontal tab bar at `<=800px`). On desktop (`>=801px`), Meetings lanes scroll independently to prevent vertical deadspace, cards use a compact header + metadata layout, and cards can be dragged between **Scheduled**, **Complete**, and **Not set** (persisting via `POST /api/meeting`, or opening `editMeeting` with `Meeting date` focused when an undated **Not set** card is dragged to **Scheduled** or **Complete**). Dashboard chart panels and the Barangays table (sticky header + horizontal scroll container on desktop) follow the same visual system.

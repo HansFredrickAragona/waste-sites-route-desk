@@ -1,5 +1,46 @@
 # DEVELOPMENT CONTINUATION
 
+## Dashboard bottom-card height stretch — 2026-12-05
+
+- On desktop, **Barangay outreach status** and **Meetings per day** now stretch to the bottom of the viewport with a 1px gap: `#dashboard-panel` is a flex-fill grid with rows `auto auto minmax(min-content, 1fr)`, `.dashboard-charts` and both cards stretch, `#outreach-bars` grows top-aligned, and `#daily-meetings` grows and scrolls. `.workspace` gets `padding-bottom: 1px` while the dashboard is visible, and the mobile footer is hidden on that view.
+- Verified with headless Edge/CDP: at 1440x900 and 1280x720 both cards' bottom edge is one pixel above `innerHeight` with no page scroll; at 390x844 the layout flows naturally and the daily list scrolls (page scrolls because content exceeds the phone viewport).
+- Removed the card frame (border/background/padding) around **Barangay outreach status** while keeping the 50/50 column split; the bars now use the full column width (576px vs 542px at 1440px) and only 14px top padding remains so its heading aligns with Meetings per day.
+- Checked: `node --check app.js` OK; tracker tests 3/3; CSS braces balanced. Local only; not committed or pushed.
+
+## Dashboard outreach status bars — 2026-12-05
+
+- Replaced the concentric rings in the **Barangay outreach status** card with four horizontal stacked bars (Emailed, Texted, Replied by text, Has meeting). Each row shows its label, exact "Yes: X · Not marked: Y" counts, and a full-width bar with the Yes share in its status colour over a warm neutral; the existing `#outreach-chart-filter` checkboxes still toggle rows.
+- `app.js` `renderOutreachChart()` now builds `#outreach-bars` rows; `index.html` replaces `#outreach-rings` + `#outreach-chart-legend` with `<ul id="outreach-bars">`; `style.css` drops the ring rules and adds `.outreach-bars` / `.outreach-bar*`.
+- Checked: `node --check app.js` OK; tracker tests 3/3; CSS braces balanced; local server smoke on port 8801 shows `#outreach-bars` and no `#outreach-rings`, `/api/state` returns 200. Real browser rendering not verified. Local only; not committed or pushed.
+
+## Dashboard 5 KPIs and 3 doughnut charts — 2026-12-05
+
+- Updated the Dashboard KPI cards in `app.js` and `style.css` to show five distinct-barangay totals: **Has movement**, **No movement**, **Completed barangays**, **Scheduled**, and **Not set** (using `Complete > Scheduled > Not set` priority so Completed + Scheduled + Not set equals Has movement).
+- Replaced the 4 single-ring status pies with 3 standalone cards in `.status-pies-grid` (`index.html`, `app.js`, `style.css`, with no outer parent card/heading): two-layer doughnuts (`renderDualPie` / `.pie.dual-pie`) for **Email** (outer: Emailed / Not emailed; inner: Replied / Not replied via `isreplied`) and **Text** (outer: Texted / Not texted; inner: Replied / Not replied via `isreplied`), plus **Meeting** (`Completed`, `Scheduled`, `Not set`, `No movement`).
+- Moved `#dashboard-refresh` and `#dashboard-sync` into the sticky `.topbar` (`#dashboard-sync-row`, shown only on the Dashboard view) and removed the `.dashboard-header` (`Outreach overview` + explanation paragraph) so KPIs start at the top and Refresh stays accessible without scrolling.
+- Kept **Barangay outreach status** concentric rings and **Meetings per day** (`#daily-meetings` + `#day-card`) side-by-side below with matched card height (`align-items: stretch`, `.daily-chart > .chart-note` zeroed margin, `#daily-meetings` `flex: 1 1 0; min-height: 220px` on desktop / `max-height: 300px` on phones), and updated `README.md`, `UI_SPEC.md`, and `meeting-board.test.mjs`.
+
+## Dashboard order and Meetings per day preservation — 2026-12-05
+
+- Verified the Dashboard's existing date-grouped meeting history is **Meetings per day** (`#daily-meetings` + `#day-card` popover breakdown), fed by `dailyMeetings` in `meetingDashboard()` inside `app.js`. No separate Meeting History list or Upcoming/Attention section existed in `index.html`, `app.js`, or Git history, so no duplicate section or invented calculations were added.
+- Reordered `#dashboard-panel` in `index.html` to place `#summary` (4 KPI cards) first, `.status-pies` (4 donut charts: Email, Text, Reply by text, Movement) second as a 4-column desktop row (2-column on medium screens, 1-column on narrow phones), and `.dashboard-charts` third with `.outreach-chart` and `.daily-chart` (`Meetings per day`) side-by-side.
+- Visually enhanced `.daily-chart`, `.daily-chart-header`, `#daily-meetings`, `.daily-toggle`, and `#day-card` in `style.css` (header legend alignment, row separators, tabular-numeral dates/counts, popover shadow/spacing) without changing `meetingDashboard()`, chronological sorting, `meetingMinutes` breakdown sorting, `#dashboard-refresh`, or `#day-card` popover behavior.
+- Added a `renderDashboard()` test in `meeting-board.test.mjs` verifying KPI counts, donut legends, `#daily-meetings` date grouping/sorting/counts, and `#day-card` popover breakdown content. Checked: `node --check app.js`, `email-draft.test.mjs`, `meeting-merge.test.mjs`, and `meeting-board.test.mjs` pass 3/3; `server.py` smoke check returns 200 on `/`, `/style.css`, `/app.js`, and `/api/state` (67 meetings, 128 barangays). Live browser rendering remains unverified (`chrome_devtools` MCP not connected). Local only; no commit, push, or deployment.
+
+## Dashboard four status pies — 2026-12-05
+
+- Replaced the single "Barangays by meeting status" pie with four pies under "Barangays by status": **Email** (Emailed / Not emailed), **Text** (Texted / Not texted), **Reply by text** (Replied / Not replied), and **Movement** (Complete / Scheduled / Not set / No meeting). Each pie counts every roster barangay once; flag counts read the `Email sent`, `isTextSent`, and `isreplied` fields.
+- Added a reusable `renderPie()` helper in `app.js`, a 2x2 `.status-pies-grid` in `index.html`, and `.pie` / `.pie-legend` styles in `style.css`. The old `#status-pie` / `#status-legend` IDs were removed; the reduced-motion animation now targets `.pie`.
+- The existing outreach-ring chart and the Meeting totals remain. The README and `UI_SPEC.md` text was updated to describe the four pies.
+- Checked: `app.js` syntax OK; tracker tests 3/3; CSS braces balanced; served locally on port 8800 and confirmed all four pie containers and `renderPie` are present, `/api/state` returns 128 roster rows. Real browser rendering of the four pies not verified. Local only; not committed or pushed.
+
+## Manual dashboard refresh — 2026-12-05
+
+- Owner reported the Dashboard appearing to refresh on its own and asked for refresh to be user-driven with a visible button. Removed the `setInterval(refreshDashboard, 10000)` polling and the `visibilitychange` listener from `app.js`; the Dashboard now loads once when opened and otherwise refreshes only when the user acts.
+- Added a **Refresh** button (`#dashboard-refresh`) in the Dashboard header next to the status pill. `refreshDashboard()` disables the button while the request runs, then re-enables it; the status text now reads "Updated · Last checked …" and the failure text no longer promises automatic retry.
+- Kept the existing guards: no refresh while an editor/dialog is open, and a late response cannot replace a newer save. Updated `README.md` and `UI_SPEC.md` to describe the manual button instead of 10-second polling.
+- Checked: `app.js` syntax OK; tracker tests pass 3/3; CSS braces balanced. Served locally on port 8799 and confirmed the page includes `#dashboard-refresh`, `app.js` has no `setInterval`, and `/api/state` returns 200. Real browser click/render not verified. Local only; not committed or pushed.
+
 ## Jira-inspired Kanban shell and drag-and-drop — 2026-12-05
 
 - Redesigned the separate outreach tracker (`contact_barangays/outreach-tracker/`) with a Jira-inspired application shell while keeping the warm beige/dark green palette and vanilla HTML/CSS/JS stack.

@@ -134,20 +134,25 @@ Two legacy rows have a missing or numeric barangay name: they display as “(rev
 
 The Dashboard summarizes the saved CSVs.
 
-Metric cards:
+Metric cards (each counting distinct roster barangays, with priority Complete > Scheduled > Not set):
 
-- **Scheduled meetings** — count of Scheduled meeting rows.
-- **Completed meetings** — count of Complete meeting rows, including follow-ups.
-- **Completed barangays** — roster barangays with at least one Complete meeting, counted once.
-- **Barangays with no movement** — roster barangays with no saved meeting row at all, including Not set.
+- **Has movement** — roster barangays with at least one saved meeting row (including Not set).
+- **No movement** — roster barangays with no saved meeting row at all.
+- **Completed barangays** — actual distinct roster barangays with at least one Complete meeting.
+- **Scheduled** — distinct roster barangays whose highest meeting status is Scheduled.
+- **Not set** — distinct roster barangays whose highest meeting status is Not set.
 
 Charts:
 
-- **Barangay outreach status** — concentric rings for Emailed, Texted, Replied by text, and Has meeting. Checkboxes enable or hide each ring.
+- **Barangays by status** — three doughnut charts, each counting every roster barangay once:
+  - **Email** (two-layer doughnut) — outer ring: Emailed / Not emailed; inner ring: Replied / Not replied (from `isreplied`).
+  - **Text** (two-layer doughnut) — outer ring: Texted / Not texted; inner ring: Replied / Not replied (from `isreplied`).
+  - **Meeting** — Completed, Scheduled, Not set, and No movement (priority Complete > Scheduled > Not set).
+- **Barangay outreach status** — four horizontal stacked bars for Emailed, Texted, Replied by text, and Has meeting, without a card frame, so the bars use the full column width. Each bar is full width, with the Yes share in its status colour and the remainder in a warm neutral, and the exact counts sit beside the label. Checkboxes enable or hide each bar.
 - **Meetings per day** — bars for dated Scheduled and Complete rows, split by Complete vs Scheduled. Clicking a bar opens a breakdown popover.
-- **Barangays by meeting status** — a pie counting each roster barangay once, with priority Complete > Scheduled > Not set, plus a separate “No meeting” slice.
+- On desktop, both bottom cards stretch to the bottom of the viewport with a 1px gap; the outreach bars stay top-aligned and the daily list grows and scrolls. In short windows and on phones the dashboard flows naturally and the page scrolls.
 
-The dashboard reloads `/api/state` on entry, every 10 seconds while visible, and when the page becomes visible again. It shows a **Last checked** time, pauses while an editor or dialog is open, and keeps the last loaded data if a refresh fails.
+The dashboard loads `/api/state` when you open the Dashboard tab. It does not poll on a timer; a **Refresh** button reloads the saved data on demand and updates a **Last checked** time. A refresh is skipped while an editor or dialog is open, and if it fails the last loaded data stays on screen.
 
 ## 7. Export, messaging, and import flows
 
@@ -220,7 +225,7 @@ All saves return the refreshed full state, so the UI re-renders from server data
 - An old server that lacks a newer endpoint produces a “Restart the tracker server and refresh this page” message.
 - Flag and status changes save immediately and re-render.
 - Deletion and merge require an explicit confirmation dialog.
-- The dashboard shows freshness text (“Last checked …”) and a retry notice when a refresh fails.
+- The dashboard shows a manual **Refresh** button, a "Last checked …" time, and a failure notice if a refresh fails.
 
 ## 12. Constraints and known limitations
 
