@@ -200,6 +200,7 @@ body { margin: 0; min-height: 100vh; }
 .workspace {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -545,12 +546,16 @@ button[aria-pressed=true]:hover, .primary:hover {
 }
 
 /* Dashboard */
-#dashboard-panel { display: grid; gap: 14px; }
-#dashboard-panel[hidden] { display: none; }
 #dashboard-panel {
   display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
   gap: 14px;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
 }
+#dashboard-panel[hidden] { display: none; }
+body:has(#dashboard-panel:not([hidden])) .workspace { padding-bottom: 1px; }
+body:has(#dashboard-panel:not([hidden])) .mobile-footer { display: none; }
 .sync-pill {
   flex: 0 0 auto;
   margin: 0;
@@ -606,8 +611,12 @@ button[aria-pressed=true]:hover, .primary:hover {
     box-shadow: 0 8px 18px #2635211f;
   }
 }
-.dashboard-charts { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+.dashboard-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; min-height: 0; }
 .chart-card { padding: 14px 16px; }
+.outreach-chart, .daily-chart { display: flex; flex-direction: column; min-height: 0; }
+.outreach-chart { padding-top: 14px; }
+.outreach-chart h2 { margin: 0 0 8px; font-size: 1rem; }
+.outreach-chart .pie-layout { flex: 1 1 auto; align-content: center; }
 .chart-card h2 { margin: 0 0 8px; font-size: 1rem; }
 .pie-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 #outreach-chart-filter { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; padding: 0; border: 0; min-inline-size: 0; }
@@ -667,8 +676,6 @@ button[aria-pressed=true]:hover, .primary:hover {
   .status-pies-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 801px) {
-  .daily-chart { grid-column: 2; grid-row: 1 / span 2; }
-  .daily-chart #daily-meetings { max-height: 460px; }
   .status-pie .pie { width: min(116px, 100%); }
   .status-pie .pie.dual-pie { width: min(124px, 100%); }
 }
@@ -838,6 +845,8 @@ body:has(#email-actions:not([hidden])) .workspace { padding-bottom: 92px; }
   .meeting-cards { min-height: 0; }
   .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard-charts { grid-template-columns: minmax(0, 1fr); }
+  #dashboard-panel { flex: none; grid-template-rows: auto; }
+  #daily-meetings { flex: none; min-height: 0; max-height: 300px; }
 
   table, tbody { display: block; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
