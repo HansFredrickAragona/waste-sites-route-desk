@@ -599,8 +599,10 @@ function meetingDashboard(meetings, barangays) {
 
 let dashboardRefreshing = false;
 async function refreshDashboard() {
+  const refreshButton = $("#dashboard-refresh");
   if (dashboardRefreshing || view !== "dashboard" || document.hidden || editor.open) return;
   dashboardRefreshing = true;
+  if (refreshButton) refreshButton.disabled = true;
   const previous = state;
   try {
     const response = await fetch("/api/state", { cache: "no-store" });
@@ -610,15 +612,16 @@ async function refreshDashboard() {
     if (view !== "dashboard" || state !== previous || editor.open) return;
     state = latest;
     renderDashboard();
-    $("#dashboard-sync").textContent = "Live · Last checked " + new Date().toLocaleTimeString("en-PH", { timeZone: "Asia/Manila" });
+    $("#dashboard-sync").textContent = "Updated · Last checked " + new Date().toLocaleTimeString("en-PH", { timeZone: "Asia/Manila" });
   } catch {
-    if (view === "dashboard") $("#dashboard-sync").textContent = "Refresh failed — showing the last loaded data. Retrying automatically.";
+    if (view === "dashboard") $("#dashboard-sync").textContent = "Refresh failed — showing the last loaded data.";
   } finally {
     dashboardRefreshing = false;
+    if (refreshButton) refreshButton.disabled = false;
   }
 }
-setInterval(refreshDashboard, 10000);
-document.addEventListener("visibilitychange", refreshDashboard);
+$("#dashboard-refresh").onclick = refreshDashboard;
+
 
 function renderDashboard() {
   renderOutreachChart();
@@ -1047,6 +1050,7 @@ function switchView(next) {
     button.tabIndex = tab === view ? 0 : -1;
   }
   const dashboard = view === "dashboard";
+  $("#dashboard-sync-row").hidden = !dashboard;
   $("#export-text").hidden = dashboard;
   $("#export-csv").hidden = dashboard;
   $("#export-as").open = false;

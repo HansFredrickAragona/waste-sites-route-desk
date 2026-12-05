@@ -17,6 +17,10 @@
       </div>
     </div>
     <div class="csv-actions" role="group" aria-label="Tracker CSV actions">
+      <div id="dashboard-sync-row" class="dashboard-sync-row" hidden>
+        <p id="dashboard-sync" class="chart-note sync-pill" role="status">Not refreshed yet.</p>
+        <button id="dashboard-refresh" type="button" class="refresh-button">Refresh</button>
+      </div>
       <span id="snapshot-message" role="status"></span>
       <details id="export-as" class="export-menu">
         <summary>Export as</summary>
@@ -87,13 +91,6 @@
         <div id="meeting-board" class="meeting-board" role="region" aria-label="Meetings by status" hidden></div>
       </div>
       <div id="dashboard-panel" role="tabpanel" aria-labelledby="dashboard" hidden>
-        <div class="dashboard-header">
-          <div>
-            <h2 class="panel-title">Outreach overview</h2>
-            <p class="chart-note">Completed barangays have at least one completed meeting. No movement matches Has movement: No in Barangay status: no saved meeting row, including Not set. Email/text flags do not affect movement.</p>
-          </div>
-          <p id="dashboard-sync" class="chart-note sync-pill" role="status">Checking saved data…</p>
-        </div>
         <section id="summary" class="summary" aria-label="Outreach totals"></section>
         <div class="dashboard-charts">
           <section class="outreach-chart chart-card">
