@@ -71,5 +71,3 @@ Desktop.ini
 .idea/
 .vscode/
 
-# One-off schedule generation scripts kept local (not versioned)
-locations/scripts/

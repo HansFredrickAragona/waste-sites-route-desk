@@ -46,7 +46,7 @@ Generate a new versioned copy without overwriting existing files:
 python locations/scripts/json_generation/build_driver_schedule_v7.py --review barangay_sites-review-LATEST-NOV-26.json --output locations/data/jsons/schedules/driver_schedule_v7.json
 ```
 
-Run this from the repository root. Both the output and adjacent `.audit.json` must be absent; choose a new filename for later runs. The generator does not modify the review input, source v6 or public copies. These datasets are private working data; do not commit or publish without owner review.
+Run this from the repository root. Both the output and adjacent `.audit.json` must be absent; choose a new filename for later runs. The generator does not modify the review input, source v6 or public copies. The v7/v8 datasets, this generator, and its test are tracked as local working data. Keep the review input and generated JSON out of any public deployment without owner review.
 
 Checks: `python -m unittest discover -s locations/scripts/json_generation -p test_driver_schedule_v7.py` from the root, `node scripts/review-update.test.mjs` and `npm run build` from this app. Browser import/reload/download interaction has not been verified.
 
