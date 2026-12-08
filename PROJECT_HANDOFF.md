@@ -6,11 +6,13 @@ On desktop the two bottom Dashboard cards (**Barangay outreach status** and **Me
 
 ## Dashboard outreach status bars — 2026-12-05
 
-The Barangay outreach status chart now uses four horizontal stacked bars (Emailed, Texted, Replied by text, Has meeting) instead of concentric rings, so all four share one width scale and match the Meetings per day bars. Each row shows its label, exact Yes/Not-marked counts, and a full-width bar with the Yes share in its status colour over a neutral track; the checkboxes still toggle rows. This supersedes the earlier concentric-ring description. Other dashboard cards are unchanged.
+The Barangay outreach status chart now uses four horizontal stacked bars (Emailed, Texted, Replied by text, Has meeting) instead of concentric rings, so all four share one width scale and match the Meetings per day bars. Each row shows its label, exact Yes/Not-marked counts, and a full-width bar with the Yes share in its status colour over a neutral track; the checkboxes still toggle rows. This supersedes the earlier concentric-ring description.
+
+The status cards beside it also changed after this entry: the four separate pies described below were consolidated into three doughnut cards (two-layer **Email** and **Text**, plus a **Meeting** doughnut), and the outreach card frame was removed so the bars span the column. The KPI cards and **Meetings per day** chart keep their own sections.
 
 ## Dashboard four status pies — 2026-12-05
 
-The Dashboard's single meeting-status pie was replaced by four pies under "Barangays by status": **Email** (Emailed / Not emailed), **Text** (Texted / Not texted), **Reply by text** (Replied / Not replied), and **Movement** (Complete / Scheduled / Not set / No meeting). Every pie counts each roster barangay once; the flag pies read `Email sent`, `isTextSent`, and `isreplied`, while the movement pie keeps the Complete > Scheduled > Not set priority. A shared `renderPie()` helper drives all four, with a 2x2 grid on desktop and a single column on phones. The outreach-ring chart and Meeting totals are unchanged.
+**Superseded 2026-12-05 by the three-doughnut layout described above.** The Dashboard's single meeting-status pie was replaced by four pies under "Barangays by status": **Email** (Emailed / Not emailed), **Text** (Texted / Not texted), **Reply by text** (Replied / Not replied), and **Movement** (Complete / Scheduled / Not set / No meeting). Every pie counts each roster barangay once; the flag pies read `Email sent`, `isTextSent`, and `isreplied`, while the movement pie keeps the Complete > Scheduled > Not set priority. A shared `renderPie()` helper drove all four, with a 2x2 grid on desktop and a single column on phones. The outreach-ring chart and Meeting totals were unchanged at the time; the rings were later replaced by horizontal bars.
 
 ## Manual dashboard refresh — 2026-12-05
 
