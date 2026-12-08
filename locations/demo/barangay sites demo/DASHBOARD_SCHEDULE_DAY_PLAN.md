@@ -1,6 +1,6 @@
 # Dashboard — Confirmed Schedule by Day
 
-**Status:** Proposed — not implemented
+**Status:** Implemented 2026-12-08. Dashboard panels and the `Confirmed schedule` tab are in place; tests and build pass. Browser interaction remains unverified.
 **Date:** 2026-12-08
 **Scope:** Barangay Sites app only (`locations/demo/barangay sites demo/`)
 

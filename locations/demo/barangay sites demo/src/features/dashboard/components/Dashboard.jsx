@@ -2,9 +2,14 @@ import { DashboardDetailPage } from "./DashboardDetailPage.jsx";
 import { useMemo } from "react";
 import { MetricCard } from "../../../shared/ui/MetricCard.jsx";
 import { formatNumber, formatTime, hasMapCoordinates } from "../../../shared/utils/reviewFormatting.js";
+import { confirmedScheduleRows, confirmedScheduleTotals } from "../confirmedSchedule.js";
+import { DayScheduleBars } from "./DayScheduleBars.jsx";
+import { ConfirmedScheduleTable } from "./ConfirmedScheduleTable.jsx";
 
-export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, activeJsonName, onOpenBarangay, onOpenKpi, detail }) {
+export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, activeJsonName, onOpenBarangay, onOpenKpi, onOpenSchedule, scheduleDayFilter, onScheduleDayChange, detail }) {
   const allBarangays = useMemo(() => [...barangays].sort((a, b) => a.name.localeCompare(b.name)), [barangays]);
+  const scheduleRows = useMemo(() => confirmedScheduleRows(barangays), [barangays]);
+  const scheduleTotals = useMemo(() => confirmedScheduleTotals(scheduleRows), [scheduleRows]);
   const allSiteEntries = useMemo(() => allBarangays.flatMap((barangay) => barangay.pins.map((pin) => ({ barangay, pin }))), [allBarangays]);
   const largestBarangays = [...barangays].sort((a, b) => b.pins.length - a.pins.length || a.name.localeCompare(b.name)).slice(0, 8);
   const maximumSiteCount = Math.max(1, ...largestBarangays.map((barangay) => barangay.pins.length));
@@ -14,6 +19,17 @@ export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, a
   const confirmedWithSites = barangays.filter((barangay) => barangay.confirmed && barangay.pins.length > 0).length;
   const siteCoverage = barangaysWithSites === 0 ? 0 : Math.round((confirmedWithSites / barangaysWithSites) * 100);
   if (detail) {
+    if (detail.id === "confirmed-schedule") {
+      return (
+        <ConfirmedScheduleTable
+          rows={scheduleRows}
+          day={scheduleDayFilter}
+          totals={scheduleTotals}
+          onDayChange={onScheduleDayChange}
+          onOpenBarangay={onOpenBarangay}
+        />
+      );
+    }
     return <DashboardDetail detail={detail} allBarangays={allBarangays} allSiteEntries={allSiteEntries}
       activityLog={activityLog} siteCount={siteCount} onOpenBarangay={onOpenBarangay} />;
   }
@@ -47,6 +63,8 @@ export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, a
           <div className="review-queue-list">{reviewQueue.map((barangay) => <button type="button" key={barangay.id} className="review-queue-row" onClick={() => onOpenBarangay(barangay)}><span className="queue-row-copy"><strong>{barangay.name}</strong><small>{formatNumber(barangay.pins.length)} site pins · {barangay.puroks.length ? `${barangay.puroks.length} puroks` : "puroks not recorded"}</small></span><span className="queue-arrow" aria-hidden="true">↗</span></button>)}{reviewQueue.length === 0 && <div className="queue-complete"><span>✓</span><strong>All barangays are confirmed</strong><p>New changes can reopen a barangay for another review.</p></div>}</div>
         </section>
       </div>
+
+      <DayScheduleBars rows={scheduleRows} totals={scheduleTotals} onOpenSchedule={onOpenSchedule} />
 
       <section className="dashboard-activity-panel" aria-labelledby="recent-activity-title">
         <div className="dashboard-section-heading"><div><h2 id="recent-activity-title">Recent activity</h2></div><span className="dashboard-coverage-tag">{activityLog.length} changes recorded</span></div>

@@ -163,16 +163,23 @@ function App() {
   // selection instead of resetting to all barangays.
   const [dashboardTabs, setDashboardTabs] = useState([]);
   const activeDashboardTab = dashboardTabs.find((tab) => tab.id === page);
+  const [scheduleDayFilter, setScheduleDayFilter] = useState("all");
 
   function openDashboardTab(id, label) {
     setDashboardTabs((tabs) => tabs.some((tab) => tab.id === id) ? tabs : [...tabs, { id, label }]);
     setPage(id);
   }
 
+  function openScheduleTab(day = "all") {
+    setScheduleDayFilter(day);
+    openDashboardTab("confirmed-schedule", "Confirmed schedule");
+  }
+
   function closeDashboardTab(id) {
     setDashboardTabs((tabs) => tabs.filter((tab) => tab.id !== id));
     if (id === "confirmed-report") setReportSelection(null);
     if (id === "unconfirmed-barangays") setUnconfirmedSelection(null);
+    if (id === "confirmed-schedule") setScheduleDayFilter("all");
     if (page === id) setPage("dashboard");
   }
   const [reportSelection, setReportSelection] = useState(null);
@@ -376,6 +383,9 @@ function App() {
           activeJsonName={activeJson?.name ?? "No JSON loaded"}
           onOpenBarangay={openBarangay}
           onOpenKpi={openDashboardTab}
+          onOpenSchedule={openScheduleTab}
+          scheduleDayFilter={scheduleDayFilter}
+          onScheduleDayChange={setScheduleDayFilter}
         />
       )}
 

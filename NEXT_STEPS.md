@@ -1,5 +1,13 @@
 # DEVELOPMENT CONTINUATION
 
+## Dashboard confirmed schedule by day — 2026-12-08
+
+- Added two dashboard panels, **Confirmed dumping by day** and **Confirmed collection by day** (Mon–Sun), below the top-sites/open-barangays row and above Recent activity. Dumping = drop-off, Collection = pick-up. Counts are unique **confirmed** barangays across active pins and firing lines; removed pins are excluded. Both panels share one bar maximum. Each row is a button; the header has **View all days**.
+- Added a single **Confirmed schedule** dashboard tab (`confirmed-schedule`) with an **All days / Mon–Sun** filter and columns **Barangay · Dumping (Drop-off) · Collection (Pick-up)**. All days lists each saved entry as `day · time`; a specific day shows deduplicated times for that day and **No time recorded** when entered without a time. Missing column data shows `—`. Rows sort alphabetically and open the barangay map. Closing the tab resets the filter to All days. The Confirmed Report and schedule editor are untouched.
+- New `src/features/dashboard/confirmedSchedule.js` is a **read-only** parser (no editor mutation): expands `Everyday`, `Daily`, `MWF`, `TTH`, `X and Y`, arrays, and day aliases for summary counts, while leaving saved schedules unchanged. New components `DayScheduleBars.jsx` and `ConfirmedScheduleTable.jsx`; wiring in `Dashboard.jsx` and `App.jsx`; styles in `src/styles/global.css`.
+- Added `scripts/confirmed-schedule.test.mjs` (`npm run test:schedule-days`) covering the day parser, confirmed-only rows, pins + firing lines counted once, removed-pin exclusion, Everyday expansion, and day filtering. `npm run test:schedules` passes 10/10; `npm run test:schedule-days` passes 3/3; `npm run build` passes with the existing large-chunk advisory (JS 577 kB plus a 929 kB ExcelJS chunk).
+- Not verified: real browser rendering, clicking the bars/tab/filter, phone stacking, and comparison against the 54-confirmed workbook reference counts (28/22, 23/26, 21/22, 18/19, 12/14, 12/11, 17/9) with the live review data. Local only.
+
 ## Outreach tracker Vue + PHP migration — 2026-12-08
 
 - Started the Phase 2 migration on the owner's 30-minute target. Chosen stack: **Vue 3 + Vite** client and **plain PHP 8 + PDO** API (Laravel deferred to stay inside the time budget), **SQLite locally** with a Postgres-ready schema and `DB_DRIVER=pgsql` switch. Both new folders are siblings of the vanilla tracker, which stays runnable as the fallback.

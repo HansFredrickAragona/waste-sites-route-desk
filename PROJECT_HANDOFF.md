@@ -1,5 +1,11 @@
 # PROJECT HANDOFF
 
+## Dashboard confirmed schedule by day — 2026-12-08
+
+The Barangay Sites dashboard now has two compact **Mon–Sun** panels: **Confirmed dumping by day** (drop-off) and **Confirmed collection by day** (pick-up). They count unique confirmed barangays using active site pins plus firing lines; `sourceStatus === "removed"` pins are excluded. Each barangay counts once per day per column even with multiple sites, and `Everyday`/`Daily` count every day. Both panels scale to one shared maximum. The panels sit between the most-sites/open-barangays row and Recent activity.
+
+Clicking a day bar (or **View all days**) opens one reusable **Confirmed schedule** dashboard tab with an **All days / Mon–Sun** filter and a `Barangay · Dumping (Drop-off) · Collection (Pick-up)` table. All days lists saved entries as `day · time`; a day filter shows that day's deduplicated times. Rows open the barangay map; closing the tab resets the filter. This is a separate dashboard tab, not part of the Confirmed Report. The parser in `src/features/dashboard/confirmedSchedule.js` is deliberately separate from the editor's `scheduleDayCodes()` so expanding `Everyday` for counts never rewrites a saved schedule. Tests and build pass; live browser interaction and the workbook reference counts remain unverified.
+
 ## Outreach tracker Phase 2 migration — Vue + PHP — 2026-12-08
 
 **Decision (owner-approved 2026-12-08):** the outreach tracker moves to **Vue 3 + Vite** with a **plain PHP 8 + PDO** API, **SQLite locally**, and a **Postgres-compatible schema** for later. This supersedes the earlier React + Laravel target in `contact_barangays/outreach-tracker/PHASE_2_MIGRATION_PLAN.md`. Laravel was dropped only to hit the owner's 30-minute target; the PHP API is thin enough to move behind Laravel later. The vanilla tracker in `contact_barangays/outreach-tracker/` stays runnable and unchanged as the fallback.

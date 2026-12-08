@@ -6,6 +6,7 @@
     "dev": "node ../node_modules/vite/bin/vite.js --host 127.0.0.1",
     "build": "node ../node_modules/vite/bin/vite.js build",
     "test:schedules": "node --test scripts/schedule-regression.test.mjs",
+    "test:schedule-days": "node --test scripts/confirmed-schedule.test.mjs",
     "preview": "node ../node_modules/vite/bin/vite.js preview --host 127.0.0.1"
   }
 }

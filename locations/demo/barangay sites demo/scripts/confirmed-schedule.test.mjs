@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  confirmedScheduleRows,
+  confirmedScheduleTotals,
+  filterScheduleRows,
+  scheduleDayCodesForSummary,
+} from "../src/features/dashboard/confirmedSchedule.js";
+
+test("summary day parser expands Everyday, Daily, compact and combined days", () => {
+  assert.deepEqual(scheduleDayCodesForSummary("Everyday"), ["MON", "TUES", "WED", "THURS", "FRI", "SAT", "SUN"]);
+  assert.deepEqual(scheduleDayCodesForSummary("Daily"), ["MON", "TUES", "WED", "THURS", "FRI", "SAT", "SUN"]);
+  assert.deepEqual(scheduleDayCodesForSummary("MWF"), ["MON", "WED", "FRI"]);
+  assert.deepEqual(scheduleDayCodesForSummary("TTH"), ["TUES", "THURS"]);
+  assert.deepEqual(scheduleDayCodesForSummary("Thursday and Friday"), ["THURS", "FRI"]);
+  assert.deepEqual(scheduleDayCodesForSummary(["Monday", "Saturday"]), ["MON", "SAT"]);
+  assert.deepEqual(scheduleDayCodesForSummary("Unknown"), []);
+  assert.deepEqual(scheduleDayCodesForSummary(""), []);
+});
+
+function makeBarangay(name, { confirmed = true, schedule, lines = [] } = {}) {
+  return {
+    id: name.toLowerCase(),
+    name,
+    confirmed,
+    pins: [{ id: `${name}-pin`, sourceStatus: "active", schedule }],
+    firingLines: lines,
+  };
+}
+
+test("rows count confirmed pins and firing lines once per barangay per day", () => {
+  const rows = confirmedScheduleRows([
+    makeBarangay("Alpha", {
+      schedule: [
+        { "drop-off": { day: "Monday", time: "6:00 AM" } },
+        { "pick-up": { day: "Everyday", time: "5:00 AM - 7:00 AM" } },
+      ],
+      lines: [{ id: "line-1", schedule: [{ "drop-off": { day: "Monday", time: "8:00 AM" } }] }],
+    }),
+    makeBarangay("Beta", {
+      schedule: [{ "pick-up": { day: "Thursday and Friday", time: "4:00 PM" } }],
+    }),
+    makeBarangay("Gamma", {
+      confirmed: false,
+      schedule: [{ "drop-off": { day: "Monday", time: "6:00 AM" } }],
+    }),
+  ]);
+
+  assert.deepEqual(rows.map((row) => row.barangay.name), ["Alpha", "Beta"]);
+  const totals = confirmedScheduleTotals(rows);
+  assert.equal(totals.MON.dumping, 1, "Alpha counts once even with a pin and a firing line");
+  assert.equal(totals.MON.collection, 1);
+  assert.equal(totals.THURS.collection, 2, "Alpha Everyday plus Beta Thursday");
+  assert.equal(totals.FRI.collection, 2, "Alpha Everyday plus Beta Friday");
+  assert.equal(totals.SUN.collection, 1, "Everyday reaches Sunday");
+});
+
+test("removed pins are excluded and day filtering keeps either column", () => {
+  const removed = makeBarangay("Removed", {
+    schedule: [{ "drop-off": { day: "Monday", time: "6:00 AM" } }],
+  });
+  removed.pins[0].sourceStatus = "removed";
+  const rows = confirmedScheduleRows([
+    removed,
+    makeBarangay("DumpOnly", { schedule: [{ "drop-off": { day: "Tuesday", time: "7:00 AM" } }] }),
+    makeBarangay("PickOnly", { schedule: [{ "pick-up": { day: "Tuesday", time: "8:00 AM" } }] }),
+    makeBarangay("Unscheduled", { schedule: [] }),
+  ]);
+
+  assert.deepEqual(rows.map((row) => row.barangay.name), ["DumpOnly", "PickOnly", "Removed", "Unscheduled"]);
+  const removedRow = rows.find((row) => row.barangay.name === "Removed");
+  assert.equal(removedRow.dumping.entries.length, 0, "A removed pin contributes no schedule");
+  assert.equal(confirmedScheduleTotals(rows).MON.dumping, 0);
+  assert.deepEqual(filterScheduleRows(rows, "TUES").map((row) => row.barangay.name), ["DumpOnly", "PickOnly"]);
+  assert.equal(filterScheduleRows(rows, "all").length, 4, "All days keeps confirmed barangays without a schedule");
+});
