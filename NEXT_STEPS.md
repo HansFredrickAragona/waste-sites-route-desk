@@ -1,5 +1,15 @@
 # DEVELOPMENT CONTINUATION
 
+## Outreach tracker Vue + PHP migration — 2026-12-08
+
+- Started the Phase 2 migration on the owner's 30-minute target. Chosen stack: **Vue 3 + Vite** client and **plain PHP 8 + PDO** API (Laravel deferred to stay inside the time budget), **SQLite locally** with a Postgres-ready schema and `DB_DRIVER=pgsql` switch. Both new folders are siblings of the vanilla tracker, which stays runnable as the fallback.
+- `contact_barangays/api/outreach-tracker/` — `db.php` (PDO connection, schema bootstrap, validation), `public/index.php` (`GET /api/health`, `GET /api/state`, `GET /api/meetings`, `POST /api/meetings`, `PUT`/`DELETE /api/meetings/{id}`, `POST /api/meetings/merge`), `seed.php`, `schema.sqlite.sql`, `schema.postgres.sql`, README. The live DB at `storage/outreach.sqlite` is gitignored; `seed.php` rebuilds it from the untouched CSVs in `../outreach-tracker/data/`.
+- Seeded **128 barangays and 69 meetings** (Complete 51, Not set 15, Scheduled 3). Verified `GET /api/state`, create → update → delete, and merge over HTTP. `PUT`/`DELETE` keep the optimistic `version` check and return `409` on a stale row.
+- `contact_barangays/outreach-tracker-vue/` — Vue Meetings board only: counts, search, status filter, Scheduled/Complete/Not set lanes, create/edit/delete, status change, desktop drag-and-drop. `npm run build` passes (79.7 kB JS, 4.7 kB CSS, no chunk warning); Vite dev server serves the page and proxies `/api` to the PHP server.
+- PHP 8.3.37 was installed portably at `C:\Users\Admin\tools\php-8.3.37\php.exe` (NTS zip; `pdo_sqlite`, `sqlite3`, `mbstring` enabled). It is **not on PATH**.
+- Not ported yet: Barangays roster/contact editing/flags/column filters, Dashboard charts + daily meetings, CSV import, CSV/text/email exports, text templates, and the merge action in the Vue UI (API only). The plan that named React + Laravel is marked superseded in `contact_barangays/outreach-tracker/PHASE_2_MIGRATION_PLAN.md`.
+- Checks not performed: real browser click/render/drag verification; Postgres runtime (not installed); no push or deployment.
+
 ## Barangays column filters — 2026-12-07
 
 - Added Excel/Google-Sheets-style per-column filters across all 11 columns of `table.roster-table` in the **Barangays** view (`contact_barangays/outreach-tracker/`): `No.`, `Barangay`, `Email address`, `Barangay phone`, `Punong Barangay`, `Punong Barangay phone`, `Has meeting`, `Has movement`, `Emailed`, `Texted`, `Replied by text`.

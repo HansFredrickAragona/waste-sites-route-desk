@@ -1,5 +1,12 @@
 # Outreach Tracker — Phase 2 migration plan (React + Vite → Laravel API)
 
+> **Superseded 2026-12-08 — do not implement this React/Laravel shape.** The owner
+> approved **Vue 3 + Vite + plain PHP 8/PDO + SQLite now, Postgres-ready schema** to
+> meet a 30-minute target. The working implementation is in
+> `contact_barangays/api/outreach-tracker/` and `contact_barangays/outreach-tracker-vue/`.
+> The preserved-contract and endpoint inventories below are still useful reference.
+> Laravel remains a possible later refactor, not the current plan.
+
 **Status:** Planned only. No code, branch, or deployment work has been done.
 **Owner direction (2026-12-07):** after the UI work, move the outreach tracker to a
 React/Vite frontend and join the Laravel-backed Phase 2 architecture. Plan first.

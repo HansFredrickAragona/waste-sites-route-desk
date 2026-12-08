@@ -1,5 +1,13 @@
 # PROJECT HANDOFF
 
+## Outreach tracker Phase 2 migration — Vue + PHP — 2026-12-08
+
+**Decision (owner-approved 2026-12-08):** the outreach tracker moves to **Vue 3 + Vite** with a **plain PHP 8 + PDO** API, **SQLite locally**, and a **Postgres-compatible schema** for later. This supersedes the earlier React + Laravel target in `contact_barangays/outreach-tracker/PHASE_2_MIGRATION_PLAN.md`. Laravel was dropped only to hit the owner's 30-minute target; the PHP API is thin enough to move behind Laravel later. The vanilla tracker in `contact_barangays/outreach-tracker/` stays runnable and unchanged as the fallback.
+
+The API lives in `contact_barangays/api/outreach-tracker/` (sibling, not inside the vanilla app). It bootstraps the schema on first request, seeds from the existing CSVs, and chooses `schema.sqlite.sql` or `schema.postgres.sql` from `DB_DRIVER`. The live SQLite file at `storage/outreach.sqlite` is gitignored along with `.env`; only schema, seed, code, and README are committed. Seeded state: 128 barangays, 69 meetings.
+
+The Vue client in `contact_barangays/outreach-tracker-vue/` currently ports only the **Meetings** board (counts, search, status filter, three lanes, create/edit/delete, status change, drag-and-drop). Barangays, Dashboard, imports, exports, templates, and the merge UI remain in the vanilla app. `npm run build` passes with no chunk warning; HTTP endpoints and the Vite `/api` proxy were checked. Real browser interaction and the Postgres runtime are unverified.
+
 ## Dashboard bottom-card height stretch — 2026-12-05
 
 On desktop the two bottom Dashboard cards (**Barangay outreach status** and **Meetings per day**) stretch to the bottom of the viewport with a 1px gap. `#dashboard-panel` fills the workspace as a grid with rows `auto auto minmax(min-content, 1fr)`; both cards stretch, the outreach bars stay top-aligned, and the daily-meeting list grows and scrolls. The workspace bottom padding drops to 1px while the dashboard is visible. The layout uses `min-content` as the chart-row floor, so short windows and phones flow/scroll instead of collapsing the daily list.
