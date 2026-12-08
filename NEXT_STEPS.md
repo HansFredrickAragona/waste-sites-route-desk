@@ -1,5 +1,10 @@
 # DEVELOPMENT CONTINUATION
 
+## Pin preview label/value overlap — 2026-12-08
+
+- In the Barangay Sites pin preview (`PinManagerCard.jsx`), the **Coordinates** label overlapped its value because `.pin-detail-list > div` reserved only `82px` for labels while the readable-font override renders labels at `12px`. Widened the label column to `104px`, increased the gap to `10px`, and allowed long labels to wrap safely. This also applies to the firing-line detail card, which reuses `.pin-detail-list`.
+- Checked: `npm run build` passes with the existing large-chunk advisory. Browser rendering of the fixed preview was not verified. Local only.
+
 ## Dashboard confirmed schedule by day — 2026-12-08
 
 - Added two dashboard panels, **Confirmed dumping by day** and **Confirmed collection by day** (Mon–Sun), below the top-sites/open-barangays row and above Recent activity. Dumping = drop-off, Collection = pick-up. Counts are unique **confirmed** barangays across active pins and firing lines; removed pins are excluded. Both panels share one bar maximum. Each row is a button; the header has **View all days**.
