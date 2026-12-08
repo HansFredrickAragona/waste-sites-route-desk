@@ -14,11 +14,7 @@ const form = $("#form");
 const editor = $("#editor");
 const weekday = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: "UTC" });
 const manilaDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Manila", dateStyle: "short" });
-const options = {
-  meetings: ["All meetings", "Scheduled", "Complete", "Not set"],
-  barangays: ["All barangays", "Scheduled", "Complete", "Has meeting", "Has movement: Yes", "Has movement: No",
-    "Emailed", "Texted", "Replied by text"]
-};
+const meetingFilters = ["All meetings", "Scheduled", "Complete", "Not set"];
 const tabs = ["dashboard", "meetings", "barangays"];
 const sidebarTabs = matchMedia("(min-width: 801px)");
 function updateTabOrientation() {
@@ -64,6 +60,7 @@ function field(name, label, value, choices, type = "text") {
 }
 
 function openEditor(title, submit, submitLabel = "Save changes") {
+  closeColumnFilter(false);
   $("#editor-title").textContent = title;
   $("#fields").replaceChildren();
   $("#error").textContent = "";
@@ -120,7 +117,7 @@ function editMeeting(row = {}, index, focusFieldName = "") {
   const dateInput = field("Meeting date", "Meeting date", row["Meeting date"] || "", null, "date");
   field("Time", "Time (optional, e.g. 3:00 PM)", row.Time || "");
   field("Status", "Status", row.Status || "Scheduled",
-    options.meetings.slice(1).map((status) => [status, status]));
+    meetingFilters.slice(1).map((status) => [status, status]));
   field("Remark", "Remark (optional)", row.Remark ?? "");
   if (focusFieldName === "Meeting date") dateInput.focus();
 }
@@ -251,7 +248,7 @@ function addRow(cells, edit) {
     row.lastChild.append(button);
   }
   Array.from(row.cells).forEach((cell, index) => {
-    cell.dataset.label = headers[index].textContent;
+    cell.dataset.label = headers[index].getAttribute?.("data-col-title") || headers[index].textContent;
   });
   $("tbody").append(row);
   return row;
@@ -1005,9 +1002,294 @@ function renderMeetingBoard(flippedIndex) {
   $("#message").textContent = visible ? "" : "No matching records.";
 }
 
+const rosterColumns = [
+  { id: "no", label: "No.", value: (row) => String(row["No."] ?? "") },
+  { id: "barangay", label: "Barangay", value: (row) => String(row["Barangay Name"] ?? "") },
+  { id: "email", label: "Email address", value: (row) => String(row["Barangay Email Address"] ?? "") },
+  { id: "barangayPhone", label: "Barangay phone", value: (row) => String(row["Official Barangay Landline or Barangay CP Number"] ?? "").trim() },
+  { id: "punongBarangay", label: "Punong Barangay", value: (row) => String(row["Name of Punong Barangay"] ?? "") },
+  { id: "punongBarangayPhone", label: "Punong Barangay phone", value: (row) => String(row["Official Contact Number of Punong Barangay"] ?? "").trim() },
+  { id: "hasMeeting", label: "Has meeting", value: (row) => row.isMeeting || "No" },
+  { id: "hasMovement", label: "Has movement", value: (row, movementNames) => movementNames.has(row["Barangay Name"]) ? "Yes" : "No" },
+  { id: "emailed", label: "Emailed", value: (row) => row["Email sent"] || "No" },
+  { id: "texted", label: "Texted", value: (row) => row.isTextSent || "No" },
+  { id: "replied", label: "Replied by text", value: (row) => row.isreplied || "No" }
+];
+const columnFilters = new Map();
+let activeFilterCol = "";
+const filterPopover = document.createElement("div");
+filterPopover.id = "column-filter-popover";
+filterPopover.className = "column-filter-popover";
+filterPopover.hidden = true;
+filterPopover.setAttribute("role", "dialog");
+filterPopover.setAttribute("aria-label", "Column filter");
+document.body.append(filterPopover);
+
+function displayFilterValue(value) {
+  return value === "" ? "(Blank)" : value;
+}
+
+function collectColumnValues(col, barangays, movementNames) {
+  const counts = new Map();
+  for (const row of barangays) {
+    const val = col.value(row, movementNames);
+    counts.set(val, (counts.get(val) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([value, count]) => ({ value, label: displayFilterValue(value), count }))
+    .sort((a, b) => {
+      if (a.value === "" && b.value !== "") return 1;
+      if (b.value === "" && a.value !== "") return -1;
+      if (col.id === "no") {
+        const numA = Number(a.value);
+        const numB = Number(b.value);
+        if (Number.isFinite(numA) && Number.isFinite(numB) && numA !== numB) return numA - numB;
+      }
+      if ((a.value === "Yes" || a.value === "No") && (b.value === "Yes" || b.value === "No")) {
+        return a.value === b.value ? 0 : a.value === "Yes" ? -1 : 1;
+      }
+      return a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" });
+    });
+}
+
+function pruneColumnFilters(barangays, movementNames) {
+  for (const col of rosterColumns) {
+    const selected = columnFilters.get(col.id);
+    if (!selected) continue;
+    const valid = new Set(collectColumnValues(col, barangays, movementNames).map((item) => item.value));
+    const hadValues = selected.size > 0;
+    const kept = new Set([...selected].filter((value) => valid.has(value)));
+    if (hadValues && kept.size === 0) columnFilters.delete(col.id);
+    else if (kept.size !== selected.size) columnFilters.set(col.id, kept);
+  }
+}
+
+function rowMatchesColumnFilters(row, movementNames) {
+  for (const col of rosterColumns) {
+    const selected = columnFilters.get(col.id);
+    if (!selected) continue;
+    if (!selected.has(col.value(row, movementNames))) return false;
+  }
+  return true;
+}
+
+function closeColumnFilter(returnFocus = false) {
+  if (filterPopover.hidden) return;
+  const previousCol = activeFilterCol;
+  activeFilterCol = "";
+  filterPopover.hidden = true;
+  filterPopover.replaceChildren();
+  for (const btn of document.querySelectorAll?.("[data-col-filter], #mobile-filters") ?? []) {
+    btn.setAttribute("aria-expanded", "false");
+  }
+  if (!returnFocus) return;
+  if (previousCol === "__all__") $("#mobile-filters")?.focus();
+  else if (previousCol) document.querySelector?.(`[data-col-filter="${previousCol}"]`)?.focus();
+}
+
+function buildColumnFilterSection(col, entries, { showLegend, onClearClose }) {
+  const fieldset = document.createElement("fieldset");
+  fieldset.className = "col-filter-fieldset";
+  const legend = element("legend", col.label);
+  if (!showLegend) legend.className = "sr-only";
+  fieldset.append(legend);
+
+  let searchInput = null;
+  if (entries.length > 8) {
+    searchInput = document.createElement("input");
+    searchInput.type = "search";
+    searchInput.className = "col-filter-search";
+    searchInput.placeholder = "Search values";
+    searchInput.setAttribute("aria-label", `Search ${col.label} values`);
+    fieldset.append(searchInput);
+  }
+
+  const controls = document.createElement("div");
+  controls.className = "col-filter-actions";
+  const selectAll = element("button", "Select all");
+  selectAll.type = "button";
+  const uncheckAll = element("button", "Uncheck all");
+  uncheckAll.type = "button";
+  const clearBtn = element("button", "Clear");
+  clearBtn.type = "button";
+  controls.append(selectAll, uncheckAll, clearBtn);
+  fieldset.append(controls);
+
+  const list = document.createElement("div");
+  list.className = "col-filter-list";
+  const items = entries.map((entry) => {
+    const label = document.createElement("label");
+    label.className = "col-filter-option";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    const active = columnFilters.get(col.id);
+    checkbox.checked = !active || active.has(entry.value);
+    checkbox.onchange = () => {
+      const next = new Set(columnFilters.get(col.id) ?? entries.map((item) => item.value));
+      if (checkbox.checked) next.add(entry.value);
+      else next.delete(entry.value);
+      if (next.size === entries.length) columnFilters.delete(col.id);
+      else columnFilters.set(col.id, next);
+      meetingSelection.clear();
+      render();
+    };
+    const textSpan = element("span", entry.label);
+    const countSpan = element("small", `(${entry.count})`);
+    label.append(checkbox, textSpan, countSpan);
+    list.append(label);
+    return { entry, label, checkbox };
+  });
+  fieldset.append(list);
+
+  const syncCheckboxes = () => {
+    const active = columnFilters.get(col.id);
+    for (const { entry, checkbox } of items) {
+      checkbox.checked = !active || active.has(entry.value);
+    }
+  };
+  if (searchInput) {
+    searchInput.oninput = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      for (const { entry, label } of items) {
+        label.hidden = Boolean(q && !entry.label.toLowerCase().includes(q));
+      }
+    };
+  }
+  selectAll.onclick = () => {
+    columnFilters.delete(col.id);
+    meetingSelection.clear();
+    syncCheckboxes();
+    render();
+  };
+  uncheckAll.onclick = () => {
+    columnFilters.set(col.id, new Set());
+    meetingSelection.clear();
+    syncCheckboxes();
+    render();
+  };
+  clearBtn.onclick = () => {
+    columnFilters.delete(col.id);
+    meetingSelection.clear();
+    syncCheckboxes();
+    render();
+    onClearClose?.();
+  };
+
+  return { fieldset, searchInput, focusTarget: searchInput || selectAll };
+}
+
+function positionFilterPopover(anchor) {
+  filterPopover.hidden = false;
+  const bounds = anchor.getBoundingClientRect();
+  const width = filterPopover.offsetWidth || 260;
+  const height = filterPopover.offsetHeight || 320;
+  const maxWidth = typeof innerWidth === "number" ? innerWidth : 1024;
+  const maxHeight = typeof innerHeight === "number" ? innerHeight : 768;
+  filterPopover.style.left = Math.max(8, Math.min(bounds.left, maxWidth - width - 8)) + "px";
+  filterPopover.style.top = Math.max(8, Math.min(bounds.bottom + 6, maxHeight - height - 8)) + "px";
+}
+
+function openColumnFilter(colId, anchor) {
+  const col = rosterColumns.find((item) => item.id === colId);
+  if (!col) return;
+  const movementNames = new Set(state.meetings.map((row) => row.Barangay));
+  const entries = collectColumnValues(col, state.barangays, movementNames);
+  activeFilterCol = colId;
+  filterPopover.className = "column-filter-popover";
+  filterPopover.setAttribute("aria-label", `Filter ${col.label}`);
+
+  const header = document.createElement("div");
+  header.className = "col-filter-head";
+  const closeBtn = element("button", "×");
+  closeBtn.type = "button";
+  closeBtn.className = "col-filter-close";
+  closeBtn.setAttribute("aria-label", "Close filter");
+  closeBtn.onclick = () => closeColumnFilter(true);
+  header.append(element("strong", col.label), closeBtn);
+
+  const { fieldset, focusTarget } = buildColumnFilterSection(col, entries, {
+    showLegend: false,
+    onClearClose: () => closeColumnFilter(true)
+  });
+  filterPopover.replaceChildren(header, fieldset);
+  for (const btn of document.querySelectorAll?.("[data-col-filter]") ?? []) {
+    btn.setAttribute("aria-expanded", String(btn.getAttribute("data-col-filter") === colId));
+  }
+  positionFilterPopover(anchor);
+  focusTarget.focus();
+}
+
+function openMobileColumnFilters(anchor) {
+  const movementNames = new Set(state.meetings.map((row) => row.Barangay));
+  activeFilterCol = "__all__";
+  filterPopover.className = "column-filter-popover is-mobile-all";
+  filterPopover.setAttribute("aria-label", "Column filters");
+
+  const header = document.createElement("div");
+  header.className = "col-filter-head";
+  const doneBtn = element("button", "Done");
+  doneBtn.type = "button";
+  doneBtn.className = "col-filter-done";
+  doneBtn.onclick = () => closeColumnFilter(true);
+  header.append(element("strong", "Filter columns"), doneBtn);
+
+  const stack = document.createElement("div");
+  stack.className = "mobile-filter-stack";
+  for (const col of rosterColumns) {
+    const details = document.createElement("details");
+    details.className = "mobile-col-group";
+    if (columnFilters.has(col.id)) details.open = true;
+    const summary = document.createElement("summary");
+    const active = columnFilters.get(col.id);
+    summary.append(element("span", col.label));
+    if (active) {
+      const badge = element("span", String(active.size));
+      badge.className = "col-filter-badge";
+      summary.append(badge);
+    }
+    const entries = collectColumnValues(col, state.barangays, movementNames);
+    const { fieldset } = buildColumnFilterSection(col, entries, {
+      showLegend: false,
+      onClearClose: () => openMobileColumnFilters(anchor)
+    });
+    details.append(summary, fieldset);
+    stack.append(details);
+  }
+  const clearAll = element("button", "Clear all filters");
+  clearAll.type = "button";
+  clearAll.className = "mobile-clear-all";
+  clearAll.onclick = () => {
+    columnFilters.clear();
+    $("#search").value = "";
+    $("#filter").value = "";
+    meetingSelection.clear();
+    closeColumnFilter(true);
+    render();
+  };
+
+  filterPopover.replaceChildren(header, stack, clearAll);
+  anchor.setAttribute("aria-expanded", "true");
+  positionFilterPopover(anchor);
+  doneBtn.focus();
+}
+
+document.addEventListener("pointerdown", (event) => {
+  if (filterPopover.hidden) return;
+  if (filterPopover.contains?.(event.target)) return;
+  if (event.target?.closest?.("[data-col-filter], #mobile-filters")) return;
+  closeColumnFilter(true);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !filterPopover.hidden) {
+    event.preventDefault();
+    closeColumnFilter(true);
+  }
+});
+
 function render(flippedIndex) {
   meetingMenu.hidePopover();
   if (view === "dashboard") {
+    closeColumnFilter(false);
     renderDashboard();
     return;
   }
@@ -1017,36 +1299,62 @@ function render(flippedIndex) {
   const matches = (...values) => values.some((value) => value.toLowerCase().includes(query));
   const meetingView = view === "meetings";
   $("#email-selection").hidden = false;
+  $("#filter").hidden = !meetingView;
   $(".table-wrap").hidden = meetingView;
   $("#meeting-board").hidden = !meetingView;
   $("table").classList.toggle("roster-table", !meetingView);
   $("#add").hidden = !meetingView || Boolean(selectionMode);
+  $("#roster-filter-bar").hidden = meetingView;
+  $("#mobile-filters").hidden = meetingView;
 
   if (meetingView) {
+    closeColumnFilter(false);
     renderMeetingBoard(flippedIndex);
     return;
   }
 
-  const headers = ["No.", "Barangay", "Email address", "Barangay phone", "Punong Barangay", "Punong Barangay phone",
-    "Has meeting", "Has movement", "Emailed", "Texted", "Replied by text"];
+  const movementNames = new Set(meetings.map((row) => row.Barangay));
+  pruneColumnFilters(barangays, movementNames);
   const header = document.createElement("tr");
-  header.append(...headers.map((title) => element("th", title)));
+  header.append(...rosterColumns.map((col) => {
+    const th = document.createElement("th");
+    th.setAttribute("data-col-title", col.label);
+    const inner = document.createElement("div");
+    inner.className = "th-inner";
+    const title = element("span", col.label);
+    title.className = "th-label";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "col-filter-btn";
+    btn.setAttribute("data-col-filter", col.id);
+    btn.setAttribute("aria-label", `Filter ${col.label}`);
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", String(!filterPopover.hidden && activeFilterCol === col.id));
+    btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.5 5.2v4.3l-3 1.5V8.2z"/></svg>';
+    const active = columnFilters.get(col.id);
+    if (active) {
+      btn.classList.add("is-active");
+      const badge = element("span", String(active.size));
+      badge.className = "col-filter-badge";
+      btn.append(badge);
+    }
+    btn.onclick = (event) => {
+      event.stopPropagation();
+      if (!filterPopover.hidden && activeFilterCol === col.id) closeColumnFilter(true);
+      else openColumnFilter(col.id, btn);
+    };
+    inner.append(title, btn);
+    th.append(inner);
+    return th;
+  }));
   $("thead").replaceChildren(header);
   $("tbody").replaceChildren();
 
-  const movementNames = new Set(meetings.map((row) => row.Barangay));
-  const meetingNames = new Set(meetings.filter((row) => row.Status === filter).map((row) => row.Barangay));
   for (const row of barangays) {
     const name = row["Barangay Name"];
     const hasMovement = movementNames.has(name);
     if (!matches(name, row["Barangay Email Address"], row["Name of Punong Barangay"])) continue;
-    if (filter === "Emailed" && row["Email sent"] !== "Yes") continue;
-    if (filter === "Texted" && row.isTextSent !== "Yes") continue;
-    if (filter === "Replied by text" && row.isreplied !== "Yes") continue;
-    if (filter === "Has meeting" && row.isMeeting !== "Yes") continue;
-    if (filter === "Has movement: Yes" && !hasMovement) continue;
-    if (filter === "Has movement: No" && hasMovement) continue;
-    if (["Scheduled", "Complete"].includes(filter) && !meetingNames.has(name)) continue;
+    if (!rowMatchesColumnFilters(row, movementNames)) continue;
     const label = name && !/^\d+$/.test(name) ? name : (name || "Missing name") + " (review source)";
     const flags = [
       outreachBadge(row, "isMeeting", "Has meeting", flippedIndex),
@@ -1087,12 +1395,21 @@ function render(flippedIndex) {
     $("#email-select-all").disabled = !document.querySelector(".meeting-email-choice input");
     updateMeetingSelection();
   }
-  $("#message").textContent = $("tbody").rows.length ? "" : "No matching records.";
+  const activeCount = columnFilters.size;
+  const shownCount = $("tbody").rows.length;
+  $("#roster-count").textContent = `Showing ${shownCount} of ${barangays.length} barangays`;
+  $("#clear-all-filters").disabled = activeCount === 0 && !query;
+  const mobileFilters = $("#mobile-filters");
+  mobileFilters.textContent = activeCount ? `Filters (${activeCount})` : "Filters";
+  mobileFilters.setAttribute("aria-pressed", String(activeCount > 0));
+  $("#message").textContent = shownCount ? "" : "No matching records.";
 }
 
 function switchView(next) {
+  closeColumnFilter(false);
   setMeetingSelection("");
   $("#day-card").hidePopover();
+  $("#filter").hidden = next !== "meetings";
   $("#meeting-day").hidden = next !== "meetings";
   $("#meeting-date-filter").hidden = next !== "meetings";
   view = next;
@@ -1111,7 +1428,11 @@ function switchView(next) {
   $(".toolbar").hidden = dashboard;
   if (!dashboard) {
     $("#outreach-panel").setAttribute("aria-labelledby", view);
-    fillSelect($("#filter"), options[view].map((label, index) => [index ? label : "", label]));
+    if (view === "meetings") {
+      fillSelect($("#filter"), meetingFilters.map((label, index) => [index ? label : "", label]));
+    } else {
+      $("#filter").value = "";
+    }
   }
   render();
   if (dashboard) refreshDashboard();
@@ -1145,6 +1466,18 @@ $("#search").oninput = applyFilters;
 $("#filter").onchange = applyFilters;
 $("#meeting-day").onchange = applyFilters;
 $("#meeting-date").oninput = applyFilters;
+$("#clear-all-filters").onclick = () => {
+  columnFilters.clear();
+  $("#search").value = "";
+  meetingSelection.clear();
+  closeColumnFilter(false);
+  render();
+};
+$("#mobile-filters").onclick = (event) => {
+  event.stopPropagation();
+  if (!filterPopover.hidden && activeFilterCol === "__all__") closeColumnFilter(true);
+  else openMobileColumnFilters($("#mobile-filters"));
+};
 $("#add").onclick = () => editMeeting();
 for (const [mode, selector] of [["email", "#email-selection"], ["text", "#export-text"], ["csv", "#export-csv"]]) {
   $(selector).onclick = () => {

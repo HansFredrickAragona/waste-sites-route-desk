@@ -81,12 +81,17 @@
           <label id="meeting-date-filter">Date <input id="meeting-date" type="date"></label>
         </div>
         <div class="toolbar-actions">
+          <button id="mobile-filters" type="button" hidden>Filters</button>
           <button id="email-selection" type="button" aria-pressed="false" hidden>Email draft</button>
           <button id="add" class="primary" type="button">+ Add meeting</button>
         </div>
       </div>
       <div id="outreach-panel" role="tabpanel" aria-labelledby="meetings">
         <p id="message" role="status"></p>
+        <div id="roster-filter-bar" class="roster-filter-bar" hidden>
+          <span id="roster-count" class="roster-count" role="status"></span>
+          <button id="clear-all-filters" type="button">Clear all filters</button>
+        </div>
         <div class="table-wrap" tabindex="0" aria-label="Records table"><table><thead></thead><tbody></tbody></table></div>
         <div id="meeting-board" class="meeting-board" role="region" aria-label="Meetings by status" hidden></div>
       </div>

@@ -123,7 +123,11 @@ Functionality:
 - **Has meeting** follows the meeting log unless a manual override has been set.
 - **Has movement** is read-only: Yes when the barangay has any saved meeting row (including Not set), otherwise No.
 - **Contact editing**: right-click (or Shift+F10) an email, barangay phone, Punong Barangay, or Punong Barangay phone cell to open an inline editor. The server checks that the stored value has not changed before saving.
-- **Filters**: All barangays, Scheduled, Complete, Has meeting, Has movement: Yes, Has movement: No, Emailed, Texted, Replied by text.
+- **Filters**: toolbar dropdown presets (`All barangays`, `Scheduled`, `Complete`, `Has meeting`, `Has movement: Yes`, `Has movement: No`, `Emailed`, `Texted`, `Replied by text`) PLUS Excel/Sheets-style **column filters** on every table header (`No.`, `Barangay`, `Email address`, `Barangay phone`, `Punong Barangay`, `Punong Barangay phone`, `Has meeting`, `Has movement`, `Emailed`, `Texted`, `Replied by text`).
+  - Clicking a header funnel opens a checklist popover at `document.body` level built from the full roster with per-value counts, **Select all** / **Uncheck all** / **Clear**, a value search box for lists over 8 values, and `(Blank)` as a distinct non-wildcard value.
+  - Values checked within one column are OR'd; active columns are AND'd with each other, with **Search**, and with the toolbar filter preset. Active funnel buttons show a tinted state and selected-value count badge.
+  - A filter bar above the table displays `Showing X of Y barangays` and **Clear all filters**. Filter state is held in memory so badge toggles, contact edits, and tab switches preserve active filters; stale values are pruned after CSV import/reload. Any filter change clears `meetingSelection`.
+  - On phones (`≤800px`), a toolbar **Filters** button opens a stacked collapsible column list with active counts.
 - **Search** matches barangay name, email, and Punong Barangay.
 - On phones, roster rows collapse to name and email and expand on tap.
 - Selecting a meeting elsewhere in the app lands here with the matching barangay searched and highlighted.
