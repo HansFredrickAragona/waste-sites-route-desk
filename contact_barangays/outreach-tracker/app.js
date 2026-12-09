@@ -302,26 +302,38 @@ function recipientAddresses(value) {
   return [...new Set(addresses.map((address) => address.toLowerCase()))];
 }
 
-function meetingDraft(rows, today, meetingMinutes) {
-  const ordered = [...rows].sort((a, b) => meetingMinutes(a.meeting) - meetingMinutes(b.meeting));
-  const date = ordered[0].meeting["Meeting date"];
-  const timestamp = Date.parse(date);
+function meetingDraft(rows, today, meetingMinutes, general = false) {
+  const ordered = [...rows].sort((a, b) => {
+    const dateOrder = (a.meeting["Meeting date"] || "").localeCompare(b.meeting["Meeting date"] || "");
+    return dateOrder || meetingMinutes(a.meeting) - meetingMinutes(b.meeting);
+  });
   const bcc = [...new Set(ordered.flatMap(({ addresses }) =>
     addresses.map((address) => address.toLowerCase())))].join(", ");
-  if (!Number.isFinite(timestamp) || !ordered.every(({ meeting }) =>
-    meeting.Status === "Scheduled" && meeting["Meeting date"] === date)) {
+  if (general) {
     return { bcc, message: "Good morning po!\n\n\n\nMaraming salamat po!\n\nHans Aragona\nCity Mayor’s Office" };
   }
-  const formattedDate = dateLabel.format(timestamp);
-  const day = dayLabel.format(timestamp);
-  const when = date === today ? "today" : "on " + formattedDate;
-  const schedule = ordered.map(({ meeting }) =>
-    [meeting.Barangay, date, day, meeting.Time || "Time pending"].join(" | ")).join("\n");
+  const dates = [...new Set(ordered
+    .map(({ meeting }) => meeting["Meeting date"])
+    .filter((value) => Number.isFinite(Date.parse(value))))];
+  const formattedDates = dates.map((value) => dateLabel.format(Date.parse(value)));
+  const singleDate = dates.length === 1;
+  const when = singleDate
+    ? (dates[0] === today ? "today" : "on " + formattedDates[0])
+    : "on the scheduled dates below";
+  const meetDate = singleDate
+    ? ` sa ${formattedDates[0]}`
+    : formattedDates.length ? ` sa mga petsang ${formattedDates.join(", ")}` : "";
+  const schedule = ordered.map(({ meeting }) => {
+    const date = meeting["Meeting date"] || "";
+    const parsed = Date.parse(date);
+    return [meeting.Barangay, date || "Date pending",
+      Number.isFinite(parsed) ? dayLabel.format(parsed) : "", meeting.Time || "Time pending"].join(" | ");
+  }).join("\n");
   const message = `Good morning po!
 
 I would like to confirm whether you are available for your scheduled online meeting ${when}. If you are unavailable, please let me know when you are available.
 
-Via Google Meet po ang ating meeting tungkol sa site collection sa ${formattedDate}.
+Via Google Meet po ang ating meeting tungkol sa site collection${meetDate}.
 
 Join the meeting on Google Meet: https://meet.google.com/air-rukd-nkw
 
@@ -1509,7 +1521,7 @@ $("#email-confirm").onclick = () => {
     return;
   }
   const rows = [...selectedMessageRows()].map(([meeting, addresses]) => ({ meeting, addresses }));
-  const draft = meetingDraft(rows, manilaDate.format(new Date()), meetingMinutes);
+  const draft = meetingDraft(rows, manilaDate.format(new Date()), meetingMinutes, view === "barangays");
   $("#email-draft-title").textContent = view === "barangays" ? "Barangay email draft" : "Meeting email draft";
   $("#draft-bcc").value = draft.bcc;
   $("#draft-message").value = draft.message;

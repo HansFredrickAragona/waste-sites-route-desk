@@ -172,7 +172,7 @@ All of these operate on data already saved in the CSVs; none of them sends messa
   - Meetings: Barangay, Meeting date, Day, Time, Status, Remark.
   - Barangays: Barangay, Email address, Barangay phone, Punong Barangay, Punong Barangay phone.
   - Files use UTF-8 BOM, quoted fields, and CRLF so they import cleanly into spreadsheets.
-- **Email draft** — filter and select rows, then **Confirm** to open a dialog with a deduplicated BCC list and an editable message. Same-date selections of Scheduled meetings open with the meeting-invitation wording; other selections open with a general greeting. Copy buttons place the BCC list and message on the clipboard.
+- **Email draft** — filter and select rows, then **Confirm** to open a dialog with a deduplicated BCC list and an editable message. Meeting selections always open with the fixed reminder (Google Meet and advisory links plus a schedule table using each row's own date, day, and time); same-date selections keep the `today`/`on <date>` wording, and multi-date selections list the dates. Barangay status selections open with a general greeting. Copy buttons place the BCC list and message on the clipboard.
 - **Import CSV** — accepts one or both current-format tracker exports. The server validates the exact columns, unique roster numbers, flag values, meeting status/date, and barangay references, saves a backup under `output/`, then replaces the selected tables.
 
 ## 8. Data model

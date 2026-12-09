@@ -51,8 +51,18 @@ for (const meeting of [complete, notSet, later]) {
     { meeting, addresses: ["THREE@example.com"] }
   ], date, () => 0);
   assert.match(draft.bcc, /three@example\.com/);
-  assert.doesNotMatch(draft.message, /scheduled online meeting|Google Meet/);
+  assert.match(draft.message, /scheduled online meeting/);
+  assert.match(draft.message, /Google Meet/);
+  assert.ok(draft.message.includes(meeting.Barangay), "Every selected meeting appears in the schedule.");
 }
+const mixedDates = meetingDraft([...rows, { meeting: later, addresses: ["THREE@example.com"] }], date, () => 0);
+assert.match(mixedDates.message, /on the scheduled dates below/);
+assert.match(mixedDates.message, /November 20, 2026, November 21, 2026/);
+assert.match(mixedDates.message, /Rock Quarry, Upper \| 2026-11-20 \| Friday \| 9:00 AM/);
+assert.match(mixedDates.message, /San Vicente \| 2026-11-20 \| Friday \| Time pending/);
+assert.match(mixedDates.message, /Rock Quarry, Upper \| 2026-11-21 \| Saturday \| 9:00 AM/);
+const outreach = meetingDraft(rows, date, () => 0, true);
+assert.doesNotMatch(outreach.message, /scheduled online meeting|Google Meet/);
 assert.equal(meetingDraft([{ meeting: notSet, addresses }], date, () => 0).bcc,
   "one@example.com, two@example.com");
 
