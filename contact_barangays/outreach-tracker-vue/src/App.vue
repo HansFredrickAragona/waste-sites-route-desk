@@ -1,8 +1,10 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import EmailDraftDialog from './components/EmailDraftDialog.vue';
 import MeetingBoard from './components/MeetingBoard.vue';
 import MeetingDialog from './components/MeetingDialog.vue';
 import { api } from './api.js';
+import { meetingDraft, recipientAddresses, todayInManila } from './lib/messages.js';
 
 const statuses = ['Scheduled', 'Complete', 'Not set'];
 const meetings = ref([]);
@@ -15,6 +17,12 @@ const dialogOpen = ref(false);
 const editing = ref(null);
 const dialogStatus = ref('Not set');
 const saving = ref(false);
+
+const selectionMode = ref('');
+const selected = ref(new Map());
+const emailOpen = ref(false);
+const emailBcc = ref('');
+const emailMessage = ref('');
 
 async function load() {
   loading.value = true;
@@ -50,6 +58,53 @@ const counts = computed(() => {
   const result = { total: meetings.value.length, Scheduled: 0, Complete: 0, 'Not set': 0 };
   for (const meeting of meetings.value) result[meeting.status] += 1;
   return result;
+});
+
+const barangayByName = computed(() => new Map(barangays.value.map((barangay) => [barangay.name, barangay])));
+const selectedIds = computed(() => new Set(selected.value.keys()));
+
+function recipientsFor(meeting) {
+  const barangay = barangayByName.value.get(meeting.barangay_name);
+  return recipientAddresses(barangay?.email);
+}
+
+function startSelection(mode = 'email') {
+  selectionMode.value = mode;
+  selected.value = new Map();
+  error.value = '';
+}
+
+function toggleMeeting(meeting) {
+  const next = new Map(selected.value);
+  if (next.has(meeting.id)) next.delete(meeting.id);
+  else next.set(meeting.id, { meeting, addresses: recipientsFor(meeting) });
+  selected.value = next;
+}
+
+function selectAllShown() {
+  const next = new Map(selected.value);
+  for (const meeting of filtered.value) {
+    const addresses = recipientsFor(meeting);
+    if (addresses.length) next.set(meeting.id, { meeting, addresses });
+  }
+  selected.value = next;
+}
+
+function cancelSelection() {
+  selectionMode.value = '';
+  selected.value = new Map();
+}
+
+function confirmSelection() {
+  if (!selected.value.size) return;
+  const draft = meetingDraft([...selected.value.values()], todayInManila());
+  emailBcc.value = draft.bcc;
+  emailMessage.value = draft.message;
+  emailOpen.value = true;
+}
+
+watch([search, statusFilter], () => {
+  if (selectionMode.value) cancelSelection();
 });
 
 function openCreate(status = 'Not set') {
@@ -124,7 +179,7 @@ async function moveMeeting(meeting, status) {
         <h1>Barangay Outreach Tracker</h1>
         <p class="subtitle">Meetings migration · Vue + PHP + SQLite</p>
       </div>
-      <button class="primary" type="button" @click="openCreate()">+ Add meeting</button>
+      <button v-if="!selectionMode" class="primary" type="button" @click="openCreate()">+ Add meeting</button>
     </header>
 
     <section class="stats" aria-label="Meeting totals">
@@ -147,7 +202,23 @@ async function moveMeeting(meeting, status) {
         </select>
       </label>
       <span class="result-count">{{ filtered.length }} shown</span>
+      <div class="toolbar-actions">
+        <button v-if="!selectionMode" class="secondary" type="button" @click="startSelection('email')">
+          Email draft
+        </button>
+        <template v-else>
+          <button class="secondary" type="button" @click="cancelSelection">Cancel</button>
+          <button class="primary" type="button" :disabled="!selected.size" @click="confirmSelection">
+            Confirm
+          </button>
+        </template>
+      </div>
     </section>
+
+    <p v-if="selectionMode" class="selection-status" role="status">
+      Email draft · {{ selected.size }} selected
+      <button class="link-button" type="button" @click="selectAllShown">Select all shown</button>
+    </p>
 
     <p v-if="error" class="notice error" role="alert">{{ error }}</p>
     <p v-if="loading" class="notice">Loading meetings…</p>
@@ -155,10 +226,14 @@ async function moveMeeting(meeting, status) {
     <MeetingBoard
       v-else
       :lanes="lanes"
+      :selection-mode="selectionMode"
+      :selected-ids="selectedIds"
+      :recipients-for="recipientsFor"
       @edit="openEdit"
       @remove="removeMeeting"
       @move="moveMeeting"
       @create="openCreate"
+      @toggle="toggleMeeting"
     />
 
     <MeetingDialog
@@ -169,6 +244,13 @@ async function moveMeeting(meeting, status) {
       :saving="saving"
       @close="dialogOpen = false"
       @save="saveMeeting"
+    />
+
+    <EmailDraftDialog
+      :open="emailOpen"
+      :bcc="emailBcc"
+      :message="emailMessage"
+      @close="emailOpen = false"
     />
   </div>
 </template>

@@ -1,8 +1,11 @@
 <script setup>
 const props = defineProps({
   meeting: { type: Object, required: true },
+  selecting: { type: Boolean, default: false },
+  checked: { type: Boolean, default: false },
+  recipients: { type: Array, default: () => [] },
 });
-const emit = defineEmits(['edit', 'remove', 'move', 'dragstart']);
+const emit = defineEmits(['edit', 'remove', 'move', 'dragstart', 'toggle']);
 
 const dateFormat = new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
 const weekdayFormat = new Intl.DateTimeFormat('en-PH', { weekday: 'short' });
@@ -23,13 +26,32 @@ function weekday(value) {
 <template>
   <article
     class="meeting-card"
-    draggable="true"
+    :class="{ selecting: props.selecting, selectable: props.selecting && props.recipients.length }"
+    :draggable="!props.selecting"
     @dragstart="emit('dragstart', props.meeting, $event)"
   >
-    <div class="card-top">
-      <h3>{{ props.meeting.barangay_name }}</h3>
-      <button class="icon-button" type="button" title="Edit" @click="emit('edit', props.meeting)">✎</button>
-    </div>
+    <template v-if="props.selecting">
+      <label v-if="props.recipients.length" class="meeting-select">
+        <input
+          type="checkbox"
+          :checked="props.checked"
+          @change="emit('toggle', props.meeting)"
+        />
+        <span>{{ props.meeting.barangay_name }}</span>
+      </label>
+      <p v-else class="meeting-select missing">
+        <span>{{ props.meeting.barangay_name }}</span>
+        <small>No email on file</small>
+      </p>
+    </template>
+
+    <template v-else>
+      <div class="card-top">
+        <h3>{{ props.meeting.barangay_name }}</h3>
+        <button class="icon-button" type="button" title="Edit" @click="emit('edit', props.meeting)">✎</button>
+      </div>
+    </template>
+
     <p class="meeting-when">
       <strong>{{ formattedDate(props.meeting.meeting_date) }}</strong>
       <span v-if="weekday(props.meeting.meeting_date)">{{ weekday(props.meeting.meeting_date) }}</span>
@@ -37,7 +59,7 @@ function weekday(value) {
     </p>
     <p v-if="props.meeting.remark" class="meeting-remark">{{ props.meeting.remark }}</p>
 
-    <div class="card-actions">
+    <div v-if="!props.selecting" class="card-actions">
       <select
         :value="props.meeting.status"
         aria-label="Change status"

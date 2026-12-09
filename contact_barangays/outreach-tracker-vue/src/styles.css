@@ -84,6 +84,22 @@ h1 { margin: 0; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -.02em; }
 .dialog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .dialog footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
+.toolbar-actions { display: flex; gap: 8px; margin-left: auto; }
+.selection-status {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 14px; padding: 9px 12px; font-size: 13px;
+  background: var(--green-soft); border: 1px solid #c6ddca; border-radius: 9px;
+}
+.link-button { border: 0; background: transparent; color: var(--green); font-weight: 700; padding: 0; text-decoration: underline; }
+.meeting-card.selecting { cursor: default; }
+.meeting-card.selectable { cursor: pointer; }
+.meeting-select { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; }
+.meeting-select input { width: auto; margin: 0; }
+.meeting-select.missing { justify-content: space-between; gap: 8px; color: var(--muted); font-weight: 600; }
+.meeting-select.missing small { color: var(--danger); font-weight: 600; }
+.email-draft { width: min(720px, 100%); }
+.email-draft label { margin-bottom: 12px; }
+
 @media (max-width: 860px) {
   .board { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

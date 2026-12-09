@@ -35,15 +35,25 @@ Ported:
 - Create, edit, delete
 - Drag between lanes or change status from a card
 - Merge endpoint in the API (UI action not wired yet)
+- Meetings **Email draft**: select rows, BCC dedupe, fixed reminder with a
+  multi-date schedule table, editable message, copy buttons. Uses
+  `src/lib/messages.js`, shared wording with the vanilla tracker.
 
 Not ported yet:
 
 - Barangays roster, inline contact editing, flags, column filters
 - Dashboard doughnuts/outreach bars
-- CSV/text/email exports, CSV import
-- Text templates and email drafts
+- Text JSON and CSV for Sheets exports, CSV import
+- Text templates
+- Merge action in the UI
 
 The vanilla tracker in `../outreach-tracker/` remains the fallback.
+
+## Tests
+
+```powershell
+npm run test:messages
+```
 
 ## Build
 
