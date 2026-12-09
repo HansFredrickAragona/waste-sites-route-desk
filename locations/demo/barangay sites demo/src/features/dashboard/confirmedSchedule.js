@@ -95,9 +95,18 @@ function scheduleEntries(schedule, kind) {
 }
 
 function scheduleSide(entries) {
+  const uniqueEntries = [];
+  const seen = new Set();
+  for (const entry of entries) {
+    const key = `${entry.label}|${entry.time}|${entry.days.join(",")}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    uniqueEntries.push(entry);
+  }
+
   const days = new Set();
   const dayTimes = new Map();
-  for (const entry of entries) {
+  for (const entry of uniqueEntries) {
     for (const code of entry.days) {
       days.add(code);
       const times = dayTimes.get(code) ?? new Set();
@@ -106,7 +115,7 @@ function scheduleSide(entries) {
     }
   }
   return {
-    entries,
+    entries: uniqueEntries,
     days: SCHEDULE_DAY_OPTIONS.filter(({ code }) => days.has(code)).map(({ code }) => code),
     dayTimes: Object.fromEntries([...dayTimes].map(([code, times]) => [code, [...times]])),
   };
@@ -144,19 +153,28 @@ export function filterScheduleRows(rows, day) {
 export function scheduleCellText(side, day) {
   if (!side.entries.length) return "—";
   if (!day || day === "all") {
-    return side.entries.map((entry) => [entry.label, entry.time].filter(Boolean).join(" · ")).join("; ");
+    const grouped = new Map();
+    for (const entry of side.entries) {
+      const label = entry.label || "Day not recorded";
+      const times = grouped.get(label) ?? [];
+      if (entry.time && !times.includes(entry.time)) times.push(entry.time);
+      grouped.set(label, times);
+    }
+    return [...grouped].map(([label, times]) => [label, times.join(", ")].filter(Boolean).join(" · ")).join("; ");
   }
+  if (!side.days.includes(day)) return "—";
   const times = side.dayTimes[day] ?? [];
   return times.length ? times.join("; ") : "No time recorded";
 }
 
 export function scheduleRowSummary(rows, day, totals) {
+  const noun = (count) => `barangay${count === 1 ? "" : "s"}`;
   if (!day || day === "all") {
     const withSchedule = rows.filter((row) => row.dumping.entries.length || row.collection.entries.length).length;
     const dumping = rows.filter((row) => row.dumping.entries.length).length;
     const collection = rows.filter((row) => row.collection.entries.length).length;
-    return `${withSchedule} confirmed barangays with a schedule · ${dumping} dumping · ${collection} collection`;
+    return `${withSchedule} confirmed ${noun(withSchedule)} with a schedule · ${dumping} dumping · ${collection} collection`;
   }
   const label = SCHEDULE_DAY_OPTIONS.find(({ code }) => code === day)?.label ?? day;
-  return `${rows.length} confirmed barangays on ${label} · ${totals[day]?.dumping ?? 0} dumping · ${totals[day]?.collection ?? 0} collection`;
+  return `${rows.length} confirmed ${noun(rows.length)} on ${label} · ${totals[day]?.dumping ?? 0} dumping · ${totals[day]?.collection ?? 0} collection`;
 }

@@ -56,7 +56,7 @@ function DayPanel({ title, subtitle, column, totals, maximum, onOpenSchedule }) 
               key={code}
               className="dashboard-schedule-day-row"
               type="button"
-              aria-label={`${label}, ${count} confirmed barangays with ${column}`}
+              aria-label={`${label}, ${count} confirmed barangay${count === 1 ? "" : "s"} with ${column}`}
               onClick={() => onOpenSchedule(code)}
             >
               <span className="dashboard-schedule-day-label">{shortLabel}</span>

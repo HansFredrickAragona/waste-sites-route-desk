@@ -4,6 +4,7 @@ import {
   confirmedScheduleRows,
   confirmedScheduleTotals,
   filterScheduleRows,
+  scheduleCellText,
   scheduleDayCodesForSummary,
 } from "../src/features/dashboard/confirmedSchedule.js";
 
@@ -73,4 +74,25 @@ test("removed pins are excluded and day filtering keeps either column", () => {
   assert.equal(confirmedScheduleTotals(rows).MON.dumping, 0);
   assert.deepEqual(filterScheduleRows(rows, "TUES").map((row) => row.barangay.name), ["DumpOnly", "PickOnly"]);
   assert.equal(filterScheduleRows(rows, "all").length, 4, "All days keeps confirmed barangays without a schedule");
+});
+
+test("detail cells dedupe repeated site schedules and separate missing days from missing times", () => {
+  const rows = confirmedScheduleRows([
+    makeBarangay("Guisad", {
+      schedule: [
+        { "drop-off": { day: "Wednesday", time: "7:00 PM" } },
+        { "pick-up": { day: "Thursday", time: "" } },
+      ],
+      lines: [
+        { id: "line-1", schedule: [{ "pick-up": { day: "Thursday", time: "" } }] },
+        { id: "line-2", schedule: [{ "pick-up": { day: "Thursday", time: "" } }] },
+      ],
+    }),
+  ]);
+  const [row] = rows;
+
+  assert.equal(scheduleCellText(row.collection, "all"), "Thursday");
+  assert.equal(scheduleCellText(row.collection, "THURS"), "No time recorded");
+  assert.equal(scheduleCellText(row.dumping, "THURS"), "—", "No dumping schedule that day is em dash, not no-time");
+  assert.equal(scheduleCellText(row.dumping, "all"), "Wednesday · 7:00 PM");
 });
