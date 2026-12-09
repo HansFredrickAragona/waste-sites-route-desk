@@ -1,5 +1,21 @@
 # DEVELOPMENT CONTINUATION
 
+## Outreach tracker launcher assessment + Vue email draft — 2026-12-09
+
+- **Launcher finding:** the Desktop `Outreach Tracker.exe` (internal name `BrowserLauncher.exe`) is hardwired to the vanilla app. Its embedded working directory is `...\contact_barangays\outreach-tracker` and it runs `cmd.exe /d /c ""Start Tracker.bat""`, which starts `python server.py --port 8765` and opens `http://127.0.0.1:8765/`. It cannot launch the Vue/PHP app.
+- **Migration state:** the migration is **Vue 3 + Vite + plain PHP 8/PDO + SQLite**, not Laravel. Laravel is deferred; `LARAVEL_GUIDE.md` is future guidance only and the React/Laravel plan is marked superseded. There is no production server that serves `dist/` and proxies `/api`, and the SQLite DB was seeded from the CSVs (data now diverges: e.g. the CSV marks Gibraltar Complete while the seeded DB still has it Scheduled).
+- **Owner direction:** finish Vue parity first, then switch the launcher.
+- **Ported now:** Meetings **Email draft** in Vue. New `src/lib/messages.js` reproduces the fixed reminder (Google Meet + advisory links, per-row date/day/time table, multi-date wording, general greeting option). New `EmailDraftDialog.vue`; selection mode, BCC, copy buttons, and select-all in `App.vue`; selection UI in `MeetingBoard.vue`/`MeetingCard.vue`; styles in `styles.css`.
+- **Checks:** `npm run test:messages` passes; `npm run build` passes (86.16 kB JS, 5.54 kB CSS). PHP `GET /api/state` returned 128 barangays and 69 meetings. Browser interaction, clipboard, and real email use were not verified.
+- **Still missing for parity:** Barangays roster/contact editing/flags/column filters, Dashboard charts, Text JSON and CSV exports, CSV import, text templates, merge UI, and a production launcher/server.
+
+## Outreach meeting email fixed message — 2026-12-09
+
+- The Meetings **Email draft** now always opens with the fixed meeting reminder (date line, Google Meet link, advisory link, and the `Barangay | Meeting date | Day | Time` table). Previously the reminder only appeared when every selected row was Scheduled on one date; other selections fell back to a mostly blank greeting, which made it look like the fixed message was missing when emailing scheduled meetings across dates.
+- The schedule table uses each selected row's own date, day, and time, so multi-date and multi-status selections are listed accurately. Single-date selections still say `today` (when applicable) or `on <date>`; multi-date selections say `on the scheduled dates below` and list the dates. Rows without a date show `Date pending`.
+- The Barangays tab keeps the general outreach greeting (no invented meeting dates).
+- Updated `email-draft.test.mjs` for multi-date/status behavior. `node --test email-draft.test.mjs` passes. Browser interaction not verified. Local only; not committed, pushed, or deployed.
+
 ## Pin preview label/value overlap — 2026-12-08
 
 - In the Barangay Sites pin preview (`PinManagerCard.jsx`), the **Coordinates** label overlapped its value because `.pin-detail-list > div` reserved only `82px` for labels while the readable-font override renders labels at `12px`. Widened the label column to `104px`, increased the gap to `10px`, and allowed long labels to wrap safely. This also applies to the firing-line detail card, which reuses `.pin-detail-list`.
