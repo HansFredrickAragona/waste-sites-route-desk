@@ -2,19 +2,40 @@ import { useMemo } from "react";
 import { DashboardDetailPage } from "./DashboardDetailPage.jsx";
 import {
   SCHEDULE_DAY_OPTIONS,
-  filterScheduleRows,
+  SCHEDULE_SIDES,
+  filterScheduleSideRows,
+  isScheduleSide,
   scheduleCellText,
-  scheduleRowSummary,
+  scheduleSideSummary,
 } from "../confirmedSchedule.js";
 
-export function ConfirmedScheduleTable({ rows, day, totals, onDayChange, onOpenBarangay }) {
-  const visibleRows = useMemo(() => filterScheduleRows(rows, day), [rows, day]);
-  const summary = scheduleRowSummary(visibleRows, day, totals);
+export function ConfirmedScheduleTable({ rows, day, side, onDayChange, onSideChange, onOpenBarangay }) {
+  const activeSide = isScheduleSide(side) ? side : "dumping";
+  const activeSideLabel = SCHEDULE_SIDES.find(({ key }) => key === activeSide)?.label ?? "Dumping (Drop-off)";
+  const visibleRows = useMemo(() => filterScheduleSideRows(rows, day, activeSide), [rows, day, activeSide]);
+  const sideCounts = useMemo(() => Object.fromEntries(SCHEDULE_SIDES.map(({ key }) => [key, filterScheduleSideRows(rows, day, key).length])), [rows, day]);
+  const summary = scheduleSideSummary(visibleRows, day, activeSide);
   const empty = visibleRows.length === 0;
 
   return (
     <DashboardDetailPage title="Confirmed barangays — schedule" count={visibleRows.length}>
       <div className="dashboard-schedule-sheet">
+        <div className="dashboard-schedule-side-tabs" role="tablist" aria-label="Schedule type">
+          {SCHEDULE_SIDES.map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={activeSide === key}
+              className={activeSide === key ? "is-active" : ""}
+              onClick={() => onSideChange(key)}
+            >
+              <span>{label}</span>
+              <strong>{sideCounts[key]}</strong>
+            </button>
+          ))}
+        </div>
+
         <div className="dashboard-schedule-filter" role="group" aria-label="Filter schedule by day">
           <button type="button" aria-pressed={day === "all"} className={day === "all" ? "is-active" : ""} onClick={() => onDayChange("all")}>
             All days
@@ -36,7 +57,7 @@ export function ConfirmedScheduleTable({ rows, day, totals, onDayChange, onOpenB
 
         {empty ? (
           <p className="dashboard-schedule-empty-row">
-            {rows.length ? "No confirmed barangay has a schedule on this day." : "No confirmed barangays yet."}
+            {rows.length ? `No confirmed barangay has a ${activeSide} schedule on this day.` : "No confirmed barangays yet."}
           </p>
         ) : (
           <div className="dashboard-schedule-table-wrap">
@@ -44,8 +65,7 @@ export function ConfirmedScheduleTable({ rows, day, totals, onDayChange, onOpenB
               <thead>
                 <tr>
                   <th scope="col">Barangay</th>
-                  <th scope="col">Dumping (Drop-off)</th>
-                  <th scope="col">Collection (Pick-up)</th>
+                  <th scope="col">{activeSideLabel}</th>
                 </tr>
               </thead>
               <tbody>
@@ -56,8 +76,7 @@ export function ConfirmedScheduleTable({ rows, day, totals, onDayChange, onOpenB
                         {row.barangay.name}
                       </button>
                     </th>
-                    <td>{scheduleCellText(row.dumping, day)}</td>
-                    <td>{scheduleCellText(row.collection, day)}</td>
+                    <td>{scheduleCellText(row[activeSide], day)}</td>
                   </tr>
                 ))}
               </tbody>
