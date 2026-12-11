@@ -1,6 +1,6 @@
 # Dashboard — Confirmed Schedule by Day
 
-**Status:** Implemented 2026-12-08. Dashboard panels and the `Confirmed schedule` tab are in place; tests and build pass. Browser interaction remains unverified.
+**Status:** Implemented 2026-12-08. **Extended 2026-12-11:** the detail tab now has separate **Dumping (Drop-off)** and **Collection (Pick-up)** sub-tabs, and each bar/View-all action opens the matching sub-tab (see `NEXT_STEPS.md`). Browser interaction remains unverified.
 **Date:** 2026-12-08
 **Scope:** Barangay Sites app only (`locations/demo/barangay sites demo/`)
 

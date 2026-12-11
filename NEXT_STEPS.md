@@ -1,5 +1,14 @@
 # DEVELOPMENT CONTINUATION
 
+## Dashboard by-day detail sub-tabs — 2026-12-11
+
+- **Request:** each dashboard by-day bar graph now opens its own detailed sub-tab, one for dumping and one for collection.
+- Clicking a bar in **Confirmed dumping by day** opens the **Confirmed schedule** tab with the **Dumping (Drop-off)** sub-tab active for that day; clicking a collection bar opens **Collection (Pick-up)**. **View all days** selects the matching sub-tab for its panel. The selected day filter still applies.
+- The detail tab now has two side sub-tabs with counts for the current day filter, then the existing All days / Mon–Sun filter. Each sub-tab shows only confirmed barangays with that schedule type and two columns: **Barangay** and the active side's time text. All-days lists `day · time`; a specific day shows deduplicated times or **No time recorded**. Empty sub-tabs say no confirmed barangay has that schedule type on the day.
+- New `SCHEDULE_SIDES`, `isScheduleSide`, `filterScheduleSideRows`, and `scheduleSideSummary` in `src/features/dashboard/confirmedSchedule.js`; updated `DayScheduleBars.jsx`, `ConfirmedScheduleTable.jsx`, `Dashboard.jsx`, and `App.jsx` (default side `dumping`, reset on tab close); new side-tab styles in `src/styles/global.css` (stacked on phones). Source data, schedule editor, and Confirmed Report are untouched.
+- Checks: `npm run test:schedules` passes 10/10; `npm run test:schedule-days` passes 5/5 (new side-filter test added); `npm run build` passes with the existing large-chunk advisory (JS 578 kB plus a 929 kB ExcelJS chunk).
+- Not verified: real browser rendering or clicking the new sub-tabs, phone stacking, and live workbook reference counts. Local only; not committed, pushed, or deployed.
+
 ## Outreach tracker launcher assessment + Vue email draft — 2026-12-09
 
 - **Launcher finding:** the Desktop `Outreach Tracker.exe` (internal name `BrowserLauncher.exe`) is hardwired to the vanilla app. Its embedded working directory is `...\contact_barangays\outreach-tracker` and it runs `cmd.exe /d /c ""Start Tracker.bat""`, which starts `python server.py --port 8765` and opens `http://127.0.0.1:8765/`. It cannot launch the Vue/PHP app.

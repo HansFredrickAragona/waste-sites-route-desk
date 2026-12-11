@@ -1,5 +1,13 @@
 # PROJECT HANDOFF
 
+## Dashboard by-day detail sub-tabs — 2026-12-11
+
+The by-day bar panels now carry their schedule type into the detail view. Clicking a bar in **Confirmed dumping by day** opens the **Confirmed schedule** tab with the **Dumping (Drop-off)** sub-tab active for that day; clicking a collection bar opens **Collection (Pick-up)**. **View all days** in each panel selects that panel's sub-tab. The day filter still applies.
+
+The detail tab shows two side sub-tabs with counts for the current day, followed by the All days / Mon–Sun filter. Each sub-tab lists only confirmed barangays that have that schedule type (active pins plus firing lines, removed pins excluded) and shows **Barangay** plus the active side's time text. All days lists `day · time`; a filtered day shows deduplicated times or **No time recorded**. Empty results explain that no confirmed barangay has that schedule type on that day.
+
+Helpers `SCHEDULE_SIDES`, `isScheduleSide`, `filterScheduleSideRows`, and `scheduleSideSummary` live in `src/features/dashboard/confirmedSchedule.js`. Side state defaults to `dumping` and resets when the tab closes. The parser remains read-only; source JSON, the schedule editor, and the Confirmed Report are unchanged. Tests and build pass; live browser interaction remains unverified.
+
 ## Dashboard confirmed schedule by day — 2026-12-08
 
 The Barangay Sites dashboard now has two compact **Mon–Sun** panels: **Confirmed dumping by day** (drop-off) and **Confirmed collection by day** (pick-up). They count unique confirmed barangays using active site pins plus firing lines; `sourceStatus === "removed"` pins are excluded. Each barangay counts once per day per column even with multiple sites, and `Everyday`/`Daily` count every day. Both panels scale to one shared maximum. The panels sit between the most-sites/open-barangays row and Recent activity.
