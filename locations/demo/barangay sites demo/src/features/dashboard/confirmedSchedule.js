@@ -8,6 +8,17 @@ export const SCHEDULE_DAY_OPTIONS = [
   { code: "SUN", label: "Sunday", shortLabel: "Sun" },
 ];
 
+// Each dashboard bar panel has its own detail sub-tab. Keys match the row
+// objects built by confirmedScheduleRows(): dumping = drop-off, collection = pick-up.
+export const SCHEDULE_SIDES = [
+  { key: "dumping", label: "Dumping (Drop-off)", shortLabel: "Dumping" },
+  { key: "collection", label: "Collection (Pick-up)", shortLabel: "Collection" },
+];
+
+export function isScheduleSide(value) {
+  return SCHEDULE_SIDES.some(({ key }) => key === value);
+}
+
 const DAY_ALIASES = {
   MON: ["MON", "MONDAY", "M"],
   TUES: ["TUE", "TUES", "TUESDAY", "TU", "T"],
@@ -148,6 +159,28 @@ export function confirmedScheduleTotals(rows) {
 export function filterScheduleRows(rows, day) {
   if (!day || day === "all") return rows;
   return rows.filter((row) => row.dumping.days.includes(day) || row.collection.days.includes(day));
+}
+
+// Rows that actually have a schedule for one side (dumping or collection),
+// optionally narrowed to a single day. Used by the per-side detail sub-tabs.
+export function filterScheduleSideRows(rows, day, side) {
+  const column = isScheduleSide(side) ? side : "dumping";
+  return rows.filter((row) => {
+    const value = row[column];
+    if (!day || day === "all") return value.entries.length > 0;
+    return value.days.includes(day);
+  });
+}
+
+export function scheduleSideSummary(rows, day, side) {
+  const column = isScheduleSide(side) ? side : "dumping";
+  const sideLabel = SCHEDULE_SIDES.find(({ key }) => key === column)?.shortLabel ?? column;
+  const noun = (count) => `barangay${count === 1 ? "" : "s"}`;
+  if (!day || day === "all") {
+    return `${rows.length} confirmed ${noun(rows.length)} with a ${sideLabel.toLowerCase()} schedule`;
+  }
+  const label = SCHEDULE_DAY_OPTIONS.find(({ code }) => code === day)?.label ?? day;
+  return `${rows.length} confirmed ${noun(rows.length)} with ${sideLabel.toLowerCase()} on ${label}`;
 }
 
 export function scheduleCellText(side, day) {

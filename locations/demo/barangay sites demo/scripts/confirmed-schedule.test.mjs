@@ -4,8 +4,10 @@ import {
   confirmedScheduleRows,
   confirmedScheduleTotals,
   filterScheduleRows,
+  filterScheduleSideRows,
   scheduleCellText,
   scheduleDayCodesForSummary,
+  scheduleSideSummary,
 } from "../src/features/dashboard/confirmedSchedule.js";
 
 test("summary day parser expands Everyday, Daily, compact and combined days", () => {
@@ -95,4 +97,26 @@ test("detail cells dedupe repeated site schedules and separate missing days from
   assert.equal(scheduleCellText(row.collection, "THURS"), "No time recorded");
   assert.equal(scheduleCellText(row.dumping, "THURS"), "—", "No dumping schedule that day is em dash, not no-time");
   assert.equal(scheduleCellText(row.dumping, "all"), "Wednesday · 7:00 PM");
+});
+
+test("detail side tabs filter to dumping or collection rows", () => {
+  const rows = confirmedScheduleRows([
+    makeBarangay("DumpOnly", { schedule: [{ "drop-off": { day: "Tuesday", time: "7:00 AM" } }] }),
+    makeBarangay("PickOnly", { schedule: [{ "pick-up": { day: "Tuesday", time: "8:00 AM" } }] }),
+    makeBarangay("Both", {
+      schedule: [
+        { "drop-off": { day: "Wednesday", time: "6:00 AM" } },
+        { "pick-up": { day: "Tuesday", time: "9:00 AM" } },
+      ],
+    }),
+    makeBarangay("Unscheduled", { schedule: [] }),
+  ]);
+
+  assert.deepEqual(filterScheduleSideRows(rows, "TUES", "dumping").map((row) => row.barangay.name), ["DumpOnly"]);
+  assert.deepEqual(filterScheduleSideRows(rows, "TUES", "collection").map((row) => row.barangay.name), ["Both", "PickOnly"]);
+  assert.deepEqual(filterScheduleSideRows(rows, "WED", "dumping").map((row) => row.barangay.name), ["Both"]);
+  assert.deepEqual(filterScheduleSideRows(rows, "all", "dumping").map((row) => row.barangay.name), ["Both", "DumpOnly"]);
+  assert.equal(filterScheduleSideRows(rows, "all", "collection").length, 2, "All days keeps only rows with that side schedule");
+  assert.equal(scheduleSideSummary(filterScheduleSideRows(rows, "TUES", "collection"), "TUES", "collection"), "2 confirmed barangays with collection on Tuesday");
+  assert.equal(scheduleSideSummary(filterScheduleSideRows(rows, "all", "dumping"), "all", "dumping"), "2 confirmed barangays with a dumping schedule");
 });
