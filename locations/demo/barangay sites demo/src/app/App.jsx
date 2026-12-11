@@ -164,14 +164,16 @@ function App() {
   const [dashboardTabs, setDashboardTabs] = useState([]);
   const activeDashboardTab = dashboardTabs.find((tab) => tab.id === page);
   const [scheduleDayFilter, setScheduleDayFilter] = useState("all");
+  const [scheduleSideFilter, setScheduleSideFilter] = useState("dumping");
 
   function openDashboardTab(id, label) {
     setDashboardTabs((tabs) => tabs.some((tab) => tab.id === id) ? tabs : [...tabs, { id, label }]);
     setPage(id);
   }
 
-  function openScheduleTab(day = "all") {
+  function openScheduleTab(day = "all", side = "dumping") {
     setScheduleDayFilter(day);
+    setScheduleSideFilter(side === "collection" ? "collection" : "dumping");
     openDashboardTab("confirmed-schedule", "Confirmed schedule");
   }
 
@@ -179,7 +181,10 @@ function App() {
     setDashboardTabs((tabs) => tabs.filter((tab) => tab.id !== id));
     if (id === "confirmed-report") setReportSelection(null);
     if (id === "unconfirmed-barangays") setUnconfirmedSelection(null);
-    if (id === "confirmed-schedule") setScheduleDayFilter("all");
+    if (id === "confirmed-schedule") {
+      setScheduleDayFilter("all");
+      setScheduleSideFilter("dumping");
+    }
     if (page === id) setPage("dashboard");
   }
   const [reportSelection, setReportSelection] = useState(null);
@@ -386,6 +391,8 @@ function App() {
           onOpenSchedule={openScheduleTab}
           scheduleDayFilter={scheduleDayFilter}
           onScheduleDayChange={setScheduleDayFilter}
+          scheduleSideFilter={scheduleSideFilter}
+          onScheduleSideChange={setScheduleSideFilter}
         />
       )}
 

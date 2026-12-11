@@ -6,7 +6,7 @@ import { confirmedScheduleRows, confirmedScheduleTotals } from "../confirmedSche
 import { DayScheduleBars } from "./DayScheduleBars.jsx";
 import { ConfirmedScheduleTable } from "./ConfirmedScheduleTable.jsx";
 
-export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, activeJsonName, onOpenBarangay, onOpenKpi, onOpenSchedule, scheduleDayFilter, onScheduleDayChange, detail }) {
+export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, activeJsonName, onOpenBarangay, onOpenKpi, onOpenSchedule, scheduleDayFilter, onScheduleDayChange, scheduleSideFilter, onScheduleSideChange, detail }) {
   const allBarangays = useMemo(() => [...barangays].sort((a, b) => a.name.localeCompare(b.name)), [barangays]);
   const scheduleRows = useMemo(() => confirmedScheduleRows(barangays), [barangays]);
   const scheduleTotals = useMemo(() => confirmedScheduleTotals(scheduleRows), [scheduleRows]);
@@ -24,8 +24,9 @@ export function Dashboard({ barangays, siteCount, confirmedCount, activityLog, a
         <ConfirmedScheduleTable
           rows={scheduleRows}
           day={scheduleDayFilter}
-          totals={scheduleTotals}
+          side={scheduleSideFilter}
           onDayChange={onScheduleDayChange}
+          onSideChange={onScheduleSideChange}
           onOpenBarangay={onOpenBarangay}
         />
       );

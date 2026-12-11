@@ -44,7 +44,7 @@ function DayPanel({ title, subtitle, column, totals, maximum, onOpenSchedule }) 
           <h2 id={`schedule-${column}-title`}>{title}</h2>
           <p>{subtitle}</p>
         </div>
-        <button className="dashboard-schedule-view-all" type="button" onClick={() => onOpenSchedule("all")}>
+        <button className="dashboard-schedule-view-all" type="button" onClick={() => onOpenSchedule("all", column)}>
           View all days
         </button>
       </div>
@@ -57,7 +57,7 @@ function DayPanel({ title, subtitle, column, totals, maximum, onOpenSchedule }) 
               className="dashboard-schedule-day-row"
               type="button"
               aria-label={`${label}, ${count} confirmed barangay${count === 1 ? "" : "s"} with ${column}`}
-              onClick={() => onOpenSchedule(code)}
+              onClick={() => onOpenSchedule(code, column)}
             >
               <span className="dashboard-schedule-day-label">{shortLabel}</span>
               <span className="dashboard-schedule-day-track">
