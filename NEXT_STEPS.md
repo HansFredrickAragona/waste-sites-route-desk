@@ -1,5 +1,15 @@
 # DEVELOPMENT CONTINUATION
 
+## Selective Barangay Sites sync — 2026-12-16
+
+- **Request:** export specific barangays and import them on another device so interview/review changes can be synced back.
+- Added a **Sync / Import** header button in the Barangay Sites app opening `SyncBarangaysDialog` (header actions now wrap so it is not clipped on narrower desktop widths). **Export selected** filters/searches the barangay list, supports Select all shown / Clear, and downloads a schemaVersion 1 review JSON containing only the chosen barangays and their activity log entries (`partialExport: true`, `exportedBarangayNames`, `exportedAt`). Full **Export JSON** is unchanged.
+- **Import & merge** accepts a review export JSON (raw site arrays still use Add JSON), previews each barangay as New, Update, or Up to date, and lets the user tick which changes to apply. Ticked matching barangays replace the local copy (preserving the local barangay id) including deletions of pins/lines; new barangays are added; all other local barangays stay untouched. Local edits newer than the import timestamp are flagged and unchecked by default. Merge logs one `Synced imported barangays` activity entry, clears undo history, resets the review view, and saves through the existing `reviewRepository` browser storage.
+- New pure helpers in `src/features/json-library/services/barangaySync.js`; new `SyncBarangaysDialog.jsx`; wiring in `createJsonLibraryActions.js`, `useBarangayReviewController.js`, `App.jsx`, `AppHeader.jsx`, and `global.css`.
+- Checks: `npm run test:sync` passes 5/5; `npm run test:schedules` passes 10/10; `npm run test:schedule-days` passes 5/5; `npm run build` passes with the existing large-chunk advisory (JS 592 kB plus ExcelJS 929 kB).
+- Owner follow-up: removed the selected-barangay **Export CSV ↓** control (and its Sites/Firing lines CSV menu) from the barangay map header; the CSV helpers remain for tests/report use. Header actions now wrap on desktop too.
+- Not verified: real browser clicks/rendering of the dialog, export download, file picker, mobile layout, and round-trip across two real browsers. Local only; not committed, pushed, or deployed.
+
 ## Dashboard by-day detail sub-tabs — 2026-12-11
 
 - **Request:** each dashboard by-day bar graph now opens its own detailed sub-tab, one for dumping and one for collection.

@@ -1,5 +1,9 @@
 # PROJECT HANDOFF
 
+## Selective Barangay Sites sync — 2026-12-16
+
+The Barangay Sites header has a **Sync / Import** button for moving part of a review between devices. **Export selected** downloads a normal review JSON with only the chosen barangays and their activity entries; **Import & merge** previews a review JSON's barangays (New / Update / Up to date) and merges ticked ones into the active workspace. A ticked matching barangay replaces its local copy (including pin/line deletions, keeping the local barangay id), new barangays are added, and all other local barangays stay untouched. Barangays with local edits newer than the import are warned about and unchecked by default. Merge writes one `Synced imported barangays` activity entry and persists through the existing `reviewRepository` path. **Add JSON** still opens files as separate workspaces. The selected-barangay **Export CSV** control was removed from the barangay map header at the owner's request. Helpers live in `src/features/json-library/services/barangaySync.js` with the dialog in `src/features/json-library/components/SyncBarangaysDialog.jsx`. Tests and build pass; real browser and two-device interaction remain unverified.
+
 ## Dashboard by-day detail sub-tabs — 2026-12-11
 
 The by-day bar panels now carry their schedule type into the detail view. Clicking a bar in **Confirmed dumping by day** opens the **Confirmed schedule** tab with the **Dumping (Drop-off)** sub-tab active for that day; clicking a collection bar opens **Collection (Pick-up)**. **View all days** in each panel selects that panel's sub-tab. The day filter still applies.
