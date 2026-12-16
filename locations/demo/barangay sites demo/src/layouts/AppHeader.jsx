@@ -4,7 +4,7 @@ import { ActivityLogButton, ReviewTabs } from "./AppChrome.jsx";
 export default function AppHeader({ data, ui, actions, refs }) {
   const { activeJson, activeJsonId, availableJsonCount, bundledJsonHidden, jsonLibrary, activityLog } = data;
   const { page, selectedBarangay, undoCount, dashboardTabs } = ui;
-  const { changeActiveJson, handleAddJson, deleteJson, openExportConfirmation, undoLastAction, resetWorkspaceSession, openActivityLog, returnToBarangayList, closeSelectedBarangay, showOverview, showMap, showDashboard, showDashboardTab, closeDashboardTab } = actions;
+  const { changeActiveJson, handleAddJson, deleteJson, openExportConfirmation, openSyncDialog, undoLastAction, resetWorkspaceSession, openActivityLog, returnToBarangayList, closeSelectedBarangay, showOverview, showMap, showDashboard, showDashboardTab, closeDashboardTab } = actions;
   const { fileInputRef } = refs;
 
   return (
@@ -31,6 +31,7 @@ export default function AppHeader({ data, ui, actions, refs }) {
             <button className="secondary-action json-add-action" type="button" title="Add one or more raw site-record JSON files or review exports" onClick={() => fileInputRef.current?.click()}>Add JSON</button>
             <button className="json-delete-action" type="button" disabled={!activeJson} title={activeJson ? "Remove this JSON and its review copy from this browser. The source file on disk remains." : "Select a JSON file to delete it."} onClick={deleteJson}>Delete JSON</button>
             <button className="export-schedule-button" type="button" onClick={openExportConfirmation} disabled={!activeJson}>Export JSON <span aria-hidden="true">↓</span></button>
+            <button className="secondary-action json-sync-action" type="button" onClick={openSyncDialog} disabled={!activeJson} title="Export only chosen barangays, or merge barangays from another device into this review" aria-haspopup="dialog">Sync / Import</button>
             <button className="secondary-action undo-action" type="button" disabled={undoCount === 0} aria-keyshortcuts="Control+Z Meta+Z" title="Undo the last pin move or saved review change (Ctrl+Z)" onClick={undoLastAction}>↶ Undo</button>
             <ActivityLogButton count={activityLog.length} onClick={openActivityLog} />
             <button className="secondary-action reset-session-action" type="button" title="Clear the current place and unfinished edits, while keeping saved review changes" onClick={resetWorkspaceSession}>Reset session</button>

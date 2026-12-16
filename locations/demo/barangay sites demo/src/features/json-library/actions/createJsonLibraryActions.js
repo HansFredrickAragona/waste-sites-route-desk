@@ -13,7 +13,7 @@ import {
   removeWorkspaceSession,
   siteRecordCount,
 } from "../services/reviewRepository.js";
-import { barangayCsvFilenames, firingLinesCsv, siteSummaryCsv } from "../../barangay-review/utils/selectedBarangayCsv.js";
+import { buildSelectiveReviewExport, mergeImportedReview } from "../services/barangaySync.js";
 
 export function createJsonLibraryActions(context) {
   const {
@@ -211,18 +211,57 @@ export function createJsonLibraryActions(context) {
     setNotice({ kind: "success", text: `${downloadName} exported as JSON.` });
   }
 
-  function exportSelectedBarangayCsv(kind = "sites") {
-    if (!selectedBarangay) return;
-    const filenames = barangayCsvFilenames(selectedBarangay.name);
-    const csv = kind === "firingLines" ? firingLinesCsv(selectedBarangay) : siteSummaryCsv(selectedBarangay);
-    if (!csv) return;
-    const name = kind === "firingLines" ? filenames.firingLines : filenames.sites;
-    downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), name);
+  function exportSelectedBarangays(selectedNames, filename) {
+    const latestReview = reviewRef?.current ?? review;
+    if (!latestReview || !Array.isArray(selectedNames) || selectedNames.length === 0) {
+      setNotice({ kind: "error", text: "Select at least one barangay before exporting." });
+      return false;
+    }
+    const safeBaseName = String(filename ?? "").trim()
+      .replace(/[<>:"/\\|?*\u0000-\u001F]/g, "-")
+      .replace(/\s+/g, " ")
+      .replace(/[. ]+$/g, "")
+      .replace(/(?:\.json)+$/i, "")
+      .trim();
+    if (!safeBaseName) {
+      setNotice({ kind: "error", text: "Enter a file name before exporting." });
+      return false;
+    }
+    const exported = buildSelectiveReviewExport(latestReview, selectedNames);
+    const downloadName = `${safeBaseName}.json`;
+    const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" });
+    downloadBlob(blob, downloadName);
     setNotice({
       kind: "success",
-      text: `Started ${selectedBarangay.name} ${kind === "firingLines" ? "firing-line" : "site"} CSV download.`,
+      text: `${downloadName} exported with ${exported.barangays.length} barangay${exported.barangays.length === 1 ? "" : "s"}.`,
     });
+    return true;
   }
 
-  return { handleAddJson, changeActiveJson, deleteActiveJson, openExportConfirmation, exportReview, exportSelectedBarangayCsv };
+  function mergeImportedBarangays(importedReview, fileName, selectedNames) {
+    const current = reviewRef?.current ?? review;
+    if (!current || !importedReview) {
+      setNotice({ kind: "error", text: "No active review is available to merge into." });
+      return { ok: false };
+    }
+    const { review: merged, summary } = mergeImportedReview(current, importedReview, fileName, selectedNames);
+    if (summary.changed === 0) {
+      setNotice({ kind: "success", text: "No differences found. The selected local barangays already match the imported file." });
+      return { ok: true, summary };
+    }
+    clearUndoHistory();
+    resetReviewView();
+    reviewRef.current = merged;
+    setReview(merged);
+    const parts = [];
+    if (summary.updated) parts.push(`updated ${summary.updated}`);
+    if (summary.added) parts.push(`added ${summary.added}`);
+    setNotice({
+      kind: "success",
+      text: `Merged ${fileName || "imported JSON"}: ${parts.join(", ")}. Other local barangays were kept unchanged.`,
+    });
+    return { ok: true, summary };
+  }
+
+  return { handleAddJson, changeActiveJson, deleteActiveJson, openExportConfirmation, exportReview, exportSelectedBarangays, mergeImportedBarangays };
 }

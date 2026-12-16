@@ -9,6 +9,7 @@ import BarangaysOverview from "../features/barangays/components/BarangaysOvervie
 import BarangayReviewPage from "../features/barangay-review/components/BarangayReviewPage.jsx";
 import ReviewDialogs from "../features/barangay-review/components/ReviewDialogs.jsx";
 import { useBarangayReviewController } from "../features/barangay-review/hooks/useBarangayReviewController.js";
+import SyncBarangaysDialog from "../features/json-library/components/SyncBarangaysDialog.jsx";
 
 function App() {
   const controller = useBarangayReviewController(barangaySitesUrl);
@@ -147,7 +148,8 @@ function App() {
     showJsonDeleteConfirmation,
     pendingDelete,
     exportReview,
-    exportSelectedBarangayCsv,
+    exportSelectedBarangays,
+    mergeImportedBarangays,
     saveBarangayDetails,
     setShowBarangayDetails,
     saveConfirmationContact,
@@ -162,6 +164,7 @@ function App() {
   // "Open site pins") and coming back keeps the selected cluster, filters and
   // selection instead of resetting to all barangays.
   const [dashboardTabs, setDashboardTabs] = useState([]);
+  const [showSyncDialog, setShowSyncDialog] = useState(false);
   const activeDashboardTab = dashboardTabs.find((tab) => tab.id === page);
   const [scheduleDayFilter, setScheduleDayFilter] = useState("all");
   const [scheduleSideFilter, setScheduleSideFilter] = useState("dumping");
@@ -256,7 +259,6 @@ function App() {
     openDetailsEditor,
     setConfirmed,
     openConfirmationContactEditor,
-    exportSelectedBarangayCsv,
     finishLineNodePlacement,
     cancelMapMode,
     finishLineDrawing,
@@ -311,6 +313,7 @@ function App() {
           handleAddJson,
           deleteJson: () => setShowJsonDeleteConfirmation(true),
           openExportConfirmation,
+          openSyncDialog: () => setShowSyncDialog(true),
           undoLastAction,
           resetWorkspaceSession,
           openActivityLog: () => setShowActivity(true),
@@ -429,6 +432,15 @@ function App() {
         state={{ showActivity, showExportConfirmation, exportFilename, exportChangeSummary, exportChangeCount, showBarangayDetails, barangayDetailsDraft, showConfirmationContact, confirmationContactDraft, showJsonDeleteConfirmation, pendingDelete }}
         data={{ activeJson, activityLog, selectedBarangay }}
         actions={{ setShowActivity, setShowExportConfirmation, setExportFilename: controller.setExportFilename, exportReview, saveBarangayDetails, setShowBarangayDetails, setBarangayDetailsDraft, saveConfirmationContact, setConfirmationContactDraft, setShowConfirmationContact, deleteActiveJson, setShowJsonDeleteConfirmation, setPendingDelete, confirmDelete }}
+      />
+
+      <SyncBarangaysDialog
+        open={showSyncDialog}
+        onClose={() => setShowSyncDialog(false)}
+        barangays={barangays}
+        activeJson={activeJson}
+        onExportSelected={exportSelectedBarangays}
+        onMergeImported={mergeImportedBarangays}
       />
 
       <footer className="app-footer"><span>Baguio City · Barangay collection-site review</span><span>Changes stay in this browser until you export the JSON.</span></footer>
